@@ -47,13 +47,13 @@ const U = {
   updated: L('Last updated', 'Ultimo aggiornamento'),
   notMojang: L('Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', 'Non è un prodotto ufficiale Minecraft. Non approvato né associato a Mojang o Microsoft.'),
   // gems
-  gemsLead: L('Thirteen gems, and only one of each exists. Eleven are won in the Rift\'s gem vaults; the two Chromatic gems turn up only at events. Carry one and it\'s yours: F for its power, Sneak + F for its other one.',
-              'Tredici gemme, e ne esiste una sola per tipo. Undici si vincono nei caveau delle gemme della Rift; le due Cromatiche compaiono solo agli eventi. Portane una ed è tua: F per il suo potere, Shift + F per l\'altro.'),
+  gemsLead: L('Twelve gems, and only one of each exists. Eleven are won in the Rift\'s gem vaults; the Chromatic gem turns up only at events. Carry one and it\'s yours: F for its power, Sneak + F for its other one.',
+              'Dodici gemme, e ne esiste una sola per tipo. Undici si vincono nei caveau delle gemme della Rift; la Cromatica compare solo agli eventi. Portane una ed è tua: F per il suo potere, Shift + F per l\'altro.'),
   gemRules: L('How gems work', 'Come funzionano le gemme'),
   gemTiersT: L('Tiers', 'Rarità'),
   gemOpens: L('vaults open {d}', 'caveau aperti {d}'),
   gemNoVault: L('no vault — only at events', 'nessun caveau — solo agli eventi'),
-  gemList: L('The thirteen', 'Le tredici'),
+  gemList: L('The twelve', 'Le dodici'),
   gifts: L('Always on', 'Sempre attivo'),
   power1: L('Power', 'Potere'), power2: L('Second power', 'Secondo potere'),
   vault: L('Vault', 'Caveau'),
@@ -90,7 +90,7 @@ const U = {
   livesLoot: L('Lives, death and loot', 'Vite, morte e bottino'),
   modifiers: L('Loot modifiers', 'Modificatori del bottino'),
   challenges: L('Challenges', 'Sfide'),
-  gemVaults: L('The 13 gem vaults', 'I 13 caveau delle gemme'),
+  gemVaults: L('The 11 gem vaults', 'Gli 11 caveau delle gemme'),
   keyVis: L('Key recipe', 'Ricetta della chiave'),
   riftBosses: L('Rift bosses', 'Boss della Rift'),
   riftCmds: L('Your record', 'Il tuo registro'),
@@ -114,8 +114,8 @@ const U = {
   bossesLead: L('Named bosses, fought one at a time in an arena of their own, escalating through phases. Some phases need teamwork — smash crystals, break weak points, hit the vulnerability window. A boss bar and a soundtrack that shifts from calm to intense come with them.',
                 'Boss con un nome, affrontati uno alla volta nella loro arena, con fasi sempre più dure. Alcune fasi richiedono gioco di squadra — distruggi cristalli, rompi punti deboli, colpisci nella finestra giusta. Con loro arrivano una barra della vita e una colonna sonora che passa dal calmo all\'intenso.'),
   guardians: L('The gem guardians', 'I guardiani delle gemme'),
-  guardiansT: L('Thirteen, one at the end of each gem vault. Each fights with the very gem it guards — learn the gem and you know the fight.',
-                'Tredici, uno in fondo a ogni caveau. Ognuno combatte con la gemma stessa che custodisce — conosci la gemma e conosci lo scontro.'),
+  guardiansT: L('Eleven, one at the end of each gem vault. Each fights with the very gem it guards — learn the gem and you know the fight.',
+                'Undici, uno in fondo a ogni caveau. Ognuno combatte con la gemma stessa che custodisce — conosci la gemma e conosci lo scontro.'),
   // pvp
   pvpLead: L('PvP is on — with rules. Teams for your crew, bounties with real items, and a daily hour where nobody can hide.',
              'Il PvP è attivo — con regole. Team per il tuo gruppo, taglie con oggetti veri e un\'ora al giorno in cui nessuno può nascondersi.'),
@@ -502,8 +502,8 @@ PAGES.rift = () => `
     </div>`)}
 
   ${section(u('gemVaults'), `
-    <p>${t(L('Thirteen sealed, themed dungeons, one for each gem (the two Chromatic gems have none). At the end of each: a guardian that fights with the very gem it guards, and a ritual that gives that gem\'s one real copy to whoever performs it. Each vault is conquered once — until its gem is lost.',
-             'Tredici dungeon sigillati e a tema, uno per gemma (le due Cromatiche non ne hanno). In fondo a ognuno: un guardiano che combatte con la gemma stessa che custodisce, e un rituale che dà l\'unica copia vera di quella gemma a chi lo compie. Ogni caveau si conquista una volta — finché la sua gemma non va persa.'))}</p>
+    <p>${t(L('Eleven sealed, themed dungeons, one for each gem (the Chromatic gem has none). At the end of each: a guardian that fights with the very gem it guards, and a ritual that gives that gem\'s one real copy to whoever performs it. Each vault is conquered once — until its gem is lost.',
+             'Undici dungeon sigillati e a tema, uno per gemma (la Cromatica non ne ha). In fondo a ognuno: un guardiano che combatte con la gemma stessa che custodisce, e un rituale che dà l\'unica copia vera di quella gemma a chi lo compie. Ogni caveau si conquista una volta — finché la sua gemma non va persa.'))}</p>
     <p>${t(L('A key is a frame around the gem\'s own item — the rarer the gem, the costlier the frame (Gem Shards and Clusters come from Gem Ore, Rift Cores from red rifts and bosses). Every key is in your recipe book from the start, but the tiers open as the season goes on: Rare after 1 day, Epic after 3, Legendary after 7, Mythic after 14. A key to a gem that\'s already in the world can\'t be made or used. Right-click it to go in — up to 4 nearby go with you.',
              'Una chiave è una cornice intorno all\'oggetto proprio della gemma — più la gemma è rara, più la cornice costa (Frammenti e Grappoli di gemma vengono dal minerale di gemma, i Nuclei della Rift dalle rift rosse e dai boss). Ogni chiave è nel ricettario dall\'inizio, ma le rarità si aprono durante la stagione: Rare dopo 1 giorno, Epiche dopo 3, Leggendarie dopo 7, Mitiche dopo 14. La chiave di una gemma già nel mondo non si può fare né usare. Tasto destro per entrare — fino a 4 vicini vengono con te.'))}</p>
     <p>${t(L('A Mythic key comes out dormant: carry it in the overworld for 20 minutes to attune it, under a beam of light that everyone can see — and come for. Log out and it starts over; die and the key drops. When a Mythic vault opens, its breach stays open behind you: up to 4 others can follow you in, and inside, PvP is on. Whoever finishes the ritual gets the gem.',

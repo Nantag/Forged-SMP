@@ -18,7 +18,7 @@ export const SITE = {
   season:   3,
   // When Season 3 starts (empty = not announced yet: the site says "starting soon").
   launch:   '',
-  updated:  '2026-11-14',
+  updated:  '2026-11-25',
 };
 
 // ── News (newest first) ─────────────────────────────────────────────────────
@@ -34,8 +34,8 @@ export const NEWS = [
     date: '2026-10-24',
     title: L('Season 3', 'Stagione 3'),
     body: L(
-      'A new world, and it opens up a piece at a time: one hour of grace, then PvP and the Rift, then the Nether and the border out to its full size. Races and race weapons are gone — <a href="#/gems">thirteen gems</a> took their place, one of each, won in the Rift\'s gem vaults. The <a href="#/forge">Forge</a> is a block you craft now, with a Cold Forge and runes later on. New <a href="#/items">Starsteel and Riftborn gear, reworked relics and new potions</a>, and rule 8 for everything one of a kind.',
-      'Un mondo nuovo, che si apre un pezzo alla volta: un\'ora di tregua, poi PvP e Rift, poi il Nether e il confine fino alla sua misura piena. Le razze e le armi di razza non ci sono più — al loro posto <a href="#/gems">tredici gemme</a>, una per tipo, vinte nei caveau delle gemme della Rift. La <a href="#/forge">Forgia</a> ora è un blocco che si crafta, con la Forgia Fredda e le rune più avanti. Nuovo <a href="#/items">equipaggiamento Starsteel e Riftborn, reliquie riviste e nuove pozioni</a>, e la regola 8 per tutto ciò che è unico.'),
+      'A new world, and it opens up a piece at a time: one hour of grace, then PvP and the Rift, then the Nether and the border out to its full size. Races and race weapons are gone — <a href="#/gems">twelve gems</a> took their place, one of each, won in the Rift\'s gem vaults. The <a href="#/forge">Forge</a> is a block you craft now, with a Cold Forge and runes later on. New <a href="#/items">Starsteel and Riftborn gear, reworked relics and new potions</a>, and rule 8 for everything one of a kind.',
+      'Un mondo nuovo, che si apre un pezzo alla volta: un\'ora di tregua, poi PvP e Rift, poi il Nether e il confine fino alla sua misura piena. Le razze e le armi di razza non ci sono più — al loro posto <a href="#/gems">dodici gemme</a>, una per tipo, vinte nei caveau delle gemme della Rift. La <a href="#/forge">Forgia</a> ora è un blocco che si crafta, con la Forgia Fredda e le rune più avanti. Nuovo <a href="#/items">equipaggiamento Starsteel e Riftborn, reliquie riviste e nuove pozioni</a>, e la regola 8 per tutto ciò che è unico.'),
   },
 ];
 
@@ -45,8 +45,8 @@ export const PILLARS = [
     text: L('One hour of grace, then something new every few days for two weeks: PvP and the Rift, the Nether, the Forge and Starsteel, red rifts, the gem vaults tier by tier.',
             'Un\'ora di tregua, poi qualcosa di nuovo ogni pochi giorni per due settimane: PvP e Rift, il Nether, la Forgia e lo Starsteel, le rift rosse, i caveau delle gemme una rarità alla volta.') },
   { icon: '💎', page: 'gems', title: L('Gems', 'Gemme'),
-    text: L('Thirteen gems, and only one of each exists. Win them in the Rift\'s gem vaults — and keep them.',
-            'Tredici gemme, e ne esiste una sola per tipo. Vincile nei caveau delle gemme della Rift — e tienile.') },
+    text: L('Twelve gems, and only one of each exists. Win them in the Rift\'s gem vaults — and keep them.',
+            'Dodici gemme, e ne esiste una sola per tipo. Vincile nei caveau delle gemme della Rift — e tienile.') },
   { icon: '🕳️', page: 'rift', title: L('The Rift', 'La Rift'),
     text: L('Rare portals into instanced dungeons for parties of up to 4, built fresh every time. Red rifts drag you in.',
             'Portali rari verso dungeon istanziati per gruppi fino a 4, generati da zero ogni volta. Le rift rosse ti trascinano dentro.') },
@@ -185,11 +185,6 @@ export const GEMS = [
          'Riavvolgi: torni dov\'eri 3 secondi fa, con la vita che avevi allora. Premi di nuovo subito per uno Scatto di rapidità.'),
     sf: L('Stasis: a short field where foes slow down and shots hang in the air — and when it ends, half of what you dealt inside lands again.',
           'Stasi: un breve campo dove i nemici rallentano e i colpi restano sospesi in aria — e alla fine, metà del danno che hai fatto dentro arriva di nuovo.') },
-  { id: 'gem:prism', key: 'prism', tier: 'chromatic', icon: '🌈', name: 'Prism Gem', theme: L('every colour', 'ogni colore'),
-    gifts: L(['Holds three colours at a time, drawn from the Legendary, Epic and Rare gems — and it is whichever one it\'s turned to: that gem\'s gifts and powers.', 'Right-click it in your inventory for three new colours, once an hour.'],
-             ['Contiene tre colori alla volta, presi dalle gemme Leggendarie, Epiche e Rare — ed è quello a cui è rivolta: doni e poteri di quella gemma.', 'Tasto destro nell\'inventario per tre colori nuovi, una volta all\'ora.']),
-    f: L('F / Sneak + F: the powers of the colour it\'s turned to. Q (in hand): Spectrum Shift to the next colour. Sneak + Q: White Light — the first power of all three colours, one after another.',
-         'F / Shift + F: i poteri del colore a cui è rivolta. Q (in mano): Cambio di spettro al colore successivo. Shift + Q: Luce bianca — il primo potere di tutti e tre i colori, uno dopo l\'altro.') },
   { id: 'gem:nil', key: 'null', tier: 'chromatic', icon: '⚫', name: 'Null Gem', theme: L('no colour', 'nessun colore'),
     gifts: L(['Nullfield: anyone within 2 blocks of you loses their gem\'s passives, and its second power won\'t answer (your teammates are spared).', 'Hollow: no harmful effect can take you.'],
              ['Campo nullo: chi è entro 2 blocchi da te perde i passivi della sua gemma, e il suo secondo potere non risponde (i compagni sono risparmiati).', 'Vuoto: nessun effetto negativo ha presa su di te.']),
@@ -496,7 +491,7 @@ export const FAQ = [
   [L('When does everything open?', 'Quando si apre tutto?'),
    L('A piece at a time over the first two weeks — see "The season" on the Rules page. The in-game guide (/guide) gets a new page each time something opens.', 'Un pezzo alla volta nelle prime due settimane — vedi "La stagione" nella pagina Regole. La guida in gioco (/guide) riceve una pagina nuova ogni volta che si apre qualcosa.')],
   [L('What happened to races and the race weapons?', 'Che fine hanno fatto le razze e le armi di razza?'),
-   L('They\'re gone — no rolls, no race items. The thirteen gems took their place: one of each, won in the Rift\'s gem vaults.', 'Non ci sono più — niente tiri, niente oggetti di razza. Al loro posto ci sono le tredici gemme: una per tipo, vinte nei caveau delle gemme della Rift.')],
+   L('They\'re gone — no rolls, no race items. The twelve gems took their place: one of each, won in the Rift\'s gem vaults.', 'Non ci sono più — niente tiri, niente oggetti di razza. Al loro posto ci sono le dodici gemme: una per tipo, vinte nei caveau delle gemme della Rift.')],
   [L('Do I lose my items if I die in the Rift?', 'Perdo gli oggetti se muoio nella Rift?'),
    L('No — a killing blow knocks you down, a teammate can pick you up, and bleeding out only costs a life. Losing the whole rift (everyone out of lives, or time runs out) costs everything you carry. Your XP stays.', 'No — un colpo letale ti mette a terra, un compagno può rialzarti, e dissanguarti costa solo una vita. Perdere la rift intera (tutti senza vite o tempo scaduto) ti costa tutto ciò che porti. L\'XP resta.')],
   [L('I stopped playing for a week — where\'s my gem?', 'Ho smesso di giocare per una settimana — dov\'è la mia gemma?'),

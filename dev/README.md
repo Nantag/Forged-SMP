@@ -6,10 +6,10 @@ The full Season 3 site, served at `/dev/` until the season starts. Every page is
   shows the day. The Rules page has the season timeline (grace, PvP and the Rift, the Nether, the border, the Forge,
   Tracking Hour, red rifts and calamity, the gem vault tiers, the Cold Forge) and counts down to each step once the
   launch date is set. The End is shown as closed.
-- **Gems:** the fifteen gems with the live status of every one-of-a-kind item.
-- **Rift:** rare portals, downed and revive, red rifts, the 13 gem vaults and their keys.
+- **Gems:** the twelve gems with the live status of every one-of-a-kind item.
+- **Rift:** rare portals, downed and revive, red rifts, the 11 gem vaults and their keys.
 - **Forge:** the crafted Forge and Cold Forge blocks and their recipes, grades, buffs, frost techniques and runes.
-- **Bosses:** the rift bosses and the 13 gem guardians.
+- **Bosses:** the rift bosses and the 11 gem guardians.
 - **Items:** Starsteel & Riftborn, the reworked relics, the new potions.
 
 Hidden on purpose: the anomaly rift and its step on the timeline are glitched; HATE and staff events aren't mentioned.
