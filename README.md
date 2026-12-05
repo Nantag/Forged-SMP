@@ -1,30 +1,20 @@
-# Forged SMP — website
+# Forged SMP site - Season 3
 
-Public site for **Forged SMP**, a story-driven Minecraft survival server. Static HTML/CSS/ES modules, no build step. English-only; the Italian copy is kept in the code and comes back by setting `MULTILANG = true` in `js/app.js`.
+The Season 3 site, at the root. Season 2's site is kept at `/s2/`; `/dev/` (the old preview address) redirects here.
 
-## Run locally
+- **Home / Rules:** "Season 3" in the hero; until `SITE.launch` is set it says "starting soon", then counts down, then
+  shows the day. The Rules page has the season timeline (grace, PvP and the Rift, the Nether, the border, the Forge,
+  Tracking Hour, red rifts and calamity, the gem vault tiers, the Cold Forge) and counts down to each step once the
+  launch date is set. The End is shown as closed.
+- **Gems:** the twelve gems with the live status of every one-of-a-kind item.
+- **Rift:** rare portals, downed and revive, red rifts, the 11 gem vaults and their keys.
+- **Forge:** the crafted Forge and Cold Forge blocks and their recipes, grades, buffs, frost techniques and runes.
+- **Bosses:** the rift bosses and the 11 gem guardians.
+- **Items:** Starsteel & Riftborn, the reworked relics, the new potions.
 
-```bash
-python3 -m http.server 8080   # then open http://localhost:8080
-```
+Hidden on purpose: the anomaly rift and its step on the timeline are glitched; HATE and staff events aren't mentioned.
 
-(ES modules don't load from `file://`, so use any local HTTP server.)
+Live status reads `items.json` (version 2) from `Nantag/forged-smp-data`, which the server's WeaponTracker plugin
+writes (`website.path: items.json`). It names who has each item, never where it is.
 
-## Deploy (GitHub Pages)
-
-Settings → Pages → *Deploy from a branch* → pick the branch and `/ (root)`. `.nojekyll` is already in place. Pages use hash routes (`#/races`, `#/rift` …), so no 404 setup is needed.
-
-## Editing content
-
-**Every game fact lives in [`js/data.js`](js/data.js)**: races, weapons, bosses, rift numbers, forge grades and buffs, items, commands, FAQ, news. Each text is `{ en, it }`.
-
-- **Server address:** set `SITE.ip`. Until then the site says "address on Discord". Once set, the live player count shows up automatically (via api.mcsrvstat.us).
-- **Live weapon status:** `SITE.weaponStatus` is the `weapons.json` the server's WeaponTracker plugin writes to the `Nantag/forged-smp-data` repository. The Weapons page reads it and shows, on each card, who owns that weapon and whether they carry it or have stashed it, or whether it's destroyed or unclaimed. Where a weapon is is never in the file, so the site can't show it. Each race's `id` in `RACES` is its name on the server, which is how the two are matched. Set `weaponStatus` to `''` to hide it; while the file doesn't exist yet the page simply shows no status.
-- **News:** add an entry at the top of `NEWS`.
-- After changing numbers, bump `SITE.updated` (shown in the footer).
-
-Page layout and interface text (headings, buttons) live in [`js/app.js`](js/app.js); styles in [`css/style.css`](css/style.css).
-
-## Spoilers
-
-The site intentionally keeps story content off the public pages: The Anomaly, its weapon, boss and weapon rift are shown redacted. Don't add hidden or scripted mechanics here.
+Before the start: set `SITE.launch` in `js/data.js` (e.g. `'2026-12-12T18:30:00+01:00'`) and the hero counts down to it.
