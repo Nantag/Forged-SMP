@@ -183,6 +183,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px)
   filter: drop-shadow(0 0 30px rgba(255,122,26,.35));
 }
 .hero-title::before, .hero-title::after { -webkit-text-fill-color: currentColor; }
+.hero-logo { margin: .2rem auto .4rem; max-width: min(980px, 94vw); filter: drop-shadow(0 0 30px rgba(255,122,26,.35)); animation: heat 6s ease-in-out infinite; }
+.hero-logo img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .tagline { font-family: var(--mono); color: var(--cyan); letter-spacing: .08em; margin: 1rem 0 .6rem; font-size: clamp(.9rem, 2.4vw, 1.05rem); }
 .hero-intro { color: var(--text2); max-width: 620px; margin: 0 auto 2rem; }
 .hero-row { display: flex; gap: 1rem; justify-content: center; align-items: stretch; flex-wrap: wrap; }

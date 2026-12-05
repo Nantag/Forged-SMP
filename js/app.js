@@ -298,7 +298,7 @@ PAGES.home = () => `
   <section class="hero">
     <div class="embers" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
     <p class="eyebrow">${u('eyebrow')}</p>
-    <h1 class="hero-title glitch" data-text="FORGED SMP">FORGED SMP</h1>
+    <h1 class="hero-logo"><img src="img/logo-s3.png" width="1024" height="138" alt="Forged SMP Season 3" /></h1>
     <p class="tagline">${u('tagline')}</p>
     <p class="hero-intro">${u('intro')}</p>
     <div class="hero-row">

@@ -37,6 +37,7 @@ const TXT = {
   close:      L('Continue', 'Continua'),
   connecting: L('> connecting to forged smp', '> connessione a forged smp'),
   season:     L('SEASON 3', 'STAGIONE 3'),
+  logoAlt:    L('Forged SMP Season 3', 'Forged SMP Stagione 3'),
   dayN:       L('Day {d}', 'Giorno {d}'),
   soon:       L('Coming soon', 'In arrivo'),
   startsInS:  L('Starts in {t}', 'Inizia tra {t}'),
@@ -421,7 +422,7 @@ function introScreen() {
       <div class="fx-flash" aria-hidden="true"></div>
       <div class="fx-start-inner">
         <p class="fx-type" data-text="${C.esc(tx('connecting'))}"></p>
-        <h1 class="fx-big" data-text="${C.esc(tx('season'))}">${C.esc(tx('season'))}</h1>
+        <h1 class="fx-big"><img src="img/logo-s3.png" alt="${C.esc(tx('logoAlt'))}" /></h1>
         <p class="fx-begun">${C.esc(sub)}</p>
         <p class="fx-line">${C.esc(line)}</p>
         ${ipHtml()}
@@ -463,7 +464,6 @@ function launchScreen(preview = false) {
     const at = C.launchAt();
     const d = at && !preview ? dayOf(now) : 1;
     const grace = at && !preview ? now - at < HOUR : true;
-    const word = tx('season');
     const el = overlay('fx-launch', `
       <div class="fx-molten" aria-hidden="true"></div>
       <div class="fx-cracks" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
@@ -471,7 +471,7 @@ function launchScreen(preview = false) {
       <div class="fx-flash" aria-hidden="true"></div>
       <div class="fx-start-inner">
         <p class="fx-kicker fx-lit">${C.esc(tx('forged'))}</p>
-        <h1 class="fx-forge" aria-label="${C.esc(word)}">${[...word].map((ch, i) => `<span style="--i:${i}">${ch === ' ' ? '&nbsp;' : C.esc(ch)}</span>`).join('')}</h1>
+        <h1 class="fx-forge"><img src="img/logo-s3.png" alt="${C.esc(tx('logoAlt'))}" /></h1>
         <p class="fx-begun">${C.esc(tx('begun'))}</p>
         <p class="fx-line">${C.esc(tx('dayN', { d }))} — ${C.esc(grace ? tx('graceLine') : tx('openLine'))}</p>
         ${ipHtml()}
