@@ -4,6 +4,7 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME,
 } from './data.js';
+import { initFx, mountFx } from './fx.js';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -912,6 +913,7 @@ function route() {
   MOUNT[page]?.();
   bindCopy();
   document.querySelectorAll('.page-head h1.decode, .block h2.decode').forEach((h, i) => setTimeout(() => decode(h), i * 40));
+  mountFx();
   if (anchor) document.getElementById(anchor)?.scrollIntoView();
   else window.scrollTo(0, 0);
   closeMenu();
@@ -951,3 +953,4 @@ function discordIcon() {
 
 addEventListener('hashchange', route);
 route();
+initFx({ SEASON, SITE, t, esc, launchAt });
