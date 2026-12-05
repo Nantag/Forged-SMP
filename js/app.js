@@ -2,9 +2,9 @@ import {
   SITE, NEWS, PILLARS, GEM_TIERS, GEMS, OTHER_UNIQUES, GUARDIANS, RIFT_BOSSES, SEASON,
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
-  DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME,
-} from './data.js?v=20261205f';
-import { initFx, mountFx, sparks } from './fx.js?v=20261205f';
+  DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS,
+} from './data.js?v=20261205g';
+import { initFx, mountFx, sparks } from './fx.js?v=20261205g';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -348,6 +348,24 @@ const gemTierBadge = key => `<span class="rarity" style="--c:${GEM_TIER[key].col
 // starts at its own point in the loop, so the shine doesn't cross every gem at once.
 const gemImg = (g, size = 64, cls = '') =>
   `<span class="gem-sprite ${cls}" role="img" aria-label="${esc(g.name)}" style="--s:${size}px;background-image:url(img/gems/${g.key}.png?v=1);animation-delay:-${(GEMS.indexOf(g) * .53 % 1.6).toFixed(2)}s"></span>`;
+// What a gem's powers hit for, and the weapons' numbers (data.js: GEM_DAMAGE, WEAPON_STATS).
+const hearts = hp => `${+(hp / 2).toFixed(2)}❤`;
+const dmgList = key => GEM_DAMAGE[key] ? `<ul class="dmg-list">${GEM_DAMAGE[key].map(([n, v, p, note]) => `
+  <li><b>${esc(n)}</b><span class="dmg-v">${esc(v)}</span>${p ? `<span class="dmg-p" title="${esc(t(L('Goes straight through armour and Protection', 'Passa dritto attraverso armatura e Protezione')))}">${p}% ${esc(t(L('through armour', 'attraverso l\'armatura')))}</span>` : ''}<small>${esc(t(note))}</small></li>`).join('')}</ul>` : '';
+const weaponRow = name => WEAPON_STATS.find(w => w[0] === name);
+const weaponLine = w => `<p class="weapon-line"><span class="dmg-v">${hearts(w[1])}</span> ${esc(t(L('damage', 'danni')))} · ${w[2]} ${esc(t(L('attack speed', 'velocità d\'attacco')))} · ≈${hearts(w[1] * w[2])} ${esc(t(L('a second', 'al secondo')))}${w[3] ? `<br>${esc(t(w[3]))}` : ''}</p>`;
+const weaponTable = () => `
+  <div class="card weapon-table-card">
+    <h3>⚔️ ${esc(t(L('Weapon damage', 'Danni delle armi')))}</h3>
+    <div class="table-wrap"><table class="weapon-table">
+      <thead><tr><th>${esc(t(L('Weapon', 'Arma')))}</th><th>${esc(t(L('Damage', 'Danni')))}</th><th>${esc(t(L('Speed', 'Velocità')))}</th><th>${esc(t(L('A second', 'Al secondo')))}</th><th>${esc(t(L('Passive', 'Passiva')))}</th></tr></thead>
+      <tbody>${WEAPON_STATS.map(([n, d, sp, pas]) => `
+        <tr class="${n.startsWith('Diamond') ? 'is-ref' : n.startsWith('Riftborn') ? 'is-rift' : 'is-star'}">
+          <td>${TEX[n] ? mcImg(TEX[n], 24, n) : ''} ${esc(n)}</td><td><b>${hearts(d)}</b> <span class="muted">(${d})</span></td><td>${sp}</td>
+          <td>≈${hearts(d * sp)}</td><td>${pas ? esc(t(pas)) : '<span class="muted">—</span>'}</td></tr>`).join('')}
+      </tbody></table></div>
+    <p class="muted small">${esc(t(L('❤ = hearts, before armour, enchantments and the Forge. Diamond for comparison — netherite is disabled.', '❤ = cuori, prima di armatura, incantesimi e Forgia. Il diamante per confronto — la netherite è disattivata.')))}</p>
+  </div>`;
 const gemOpensText = tier => tier.opensDay ? fillIn(u('gemOpens'), { d: afterLabel(tier.opensDay * 24) }) : u('gemNoVault');
 
 PAGES.gems = () => {
@@ -399,6 +417,7 @@ PAGES.gems = () => {
             <div><dt>${u('gifts')}</dt><dd>${list(g.gifts)}</dd></div>
             <div><dt>${u('power1')} <kbd>F</kbd></dt><dd>${esc(t(g.f))}</dd></div>
             ${g.sf ? `<div class="own"><dt>${u('power2')} <kbd>⇧ + F</kbd></dt><dd>${esc(t(g.sf))}</dd></div>` : ''}
+            ${GEM_DAMAGE[g.key] ? `<div class="dmg"><dt>${esc(t(L('Damage', 'Danni')))}</dt><dd>${dmgList(g.key)}</dd></div>` : ''}
           </dl>
         </article>`;
       }).join('')}
@@ -570,6 +589,8 @@ const TEX = {
   'Riftborn Helmet': 'riftborn_helmet', 'Riftborn Chestplate': 'riftborn_chestplate', 'Riftborn Leggings': 'riftborn_leggings',
   'Riftborn Boots': 'riftborn_boots', 'Riftborn Sword': 'riftborn_sword', 'Riftborn Axe': 'riftborn_axe', 'Riftborn Pickaxe': 'riftborn_pickaxe',
   'Helmet': 'diamond_helmet', 'Chestplate': 'diamond_chestplate', 'Leggings': 'diamond_leggings', 'Boots': 'diamond_boots',
+  'Starsteel Sword': 'starsteel_sword', 'Starsteel Axe': 'starsteel_axe', 'Starsteel Pickaxe': 'starsteel_pickaxe',
+  'Diamond Sword': 'diamond_sword', 'Diamond Axe': 'diamond_axe', 'Diamond Pickaxe': 'diamond_pickaxe',
   'Sword': 'diamond_sword', 'Axe': 'diamond_axe', 'Pickaxe': 'diamond_pickaxe', 'Weapon': 'diamond_sword',
 };
 const texName = n => typeof n === 'string' ? n : n && n.en;
@@ -748,7 +769,7 @@ PAGES.items = () => `
           <h3>${esc(name)}</h3>
           <p>${redacted ? `<span class="redact-text">${esc(t(desc))}</span>` : esc(t(desc))}</p>
         </div>`).join('')}
-    </div>`)).join('')}
+    </div>${g.name.en.startsWith('Starsteel') ? weaponTable() : ''}`)).join('')}
 `;
 
 PAGES.join = () => `
@@ -1015,7 +1036,7 @@ function inspectData(el) {
     return {
       name: g.name, color: tier.color, art: s => gemImg(g, s),
       sub: `${gemTierBadge(g.tier)} · ${esc(t(g.theme))}`,
-      body: `${list(g.gifts)}<p><kbd>F</kbd> ${esc(t(g.f))}</p>${g.sf ? `<p><kbd>⇧ + F</kbd> ${esc(t(g.sf))}</p>` : ''}`,
+      body: `${list(g.gifts)}<p><kbd>F</kbd> ${esc(t(g.f))}</p>${g.sf ? `<p><kbd>⇧ + F</kbd> ${esc(t(g.sf))}</p>` : ''}${dmgList(g.key)}`,
     };
   }
   const card = el.closest('.card'), name = card.querySelector('h3').textContent, img = el.querySelector('img');
@@ -1024,7 +1045,7 @@ function inspectData(el) {
     name, glitch: card.classList.contains('is-glitch'),
     color: (ITEM_COLOR.find(([re]) => re.test(name)) || [, '#ffb04a'])[1],
     art: s => `<img class="mc-ico" src="${img.getAttribute('src')}" width="${s}" height="${s}" alt="" draggable="false">`,
-    sub: '', body: ps.length ? `<p>${ps[ps.length - 1].innerHTML}</p>` : '',
+    sub: '', body: (ps.length ? `<p>${ps[ps.length - 1].innerHTML}</p>` : '') + (weaponRow(name) ? weaponLine(weaponRow(name)) : ''),
   };
 }
 

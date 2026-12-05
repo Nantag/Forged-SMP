@@ -725,3 +725,25 @@ kbd { background: var(--panel2); border: 1px solid var(--line2); border-bottom-w
   [data-inspect] { transform: none; }
   .inspect-spin, .inspect-rays, .inspect-shadow, .inspect.in .inspect-stage { animation: none; }
 }
+
+/* ── Damage: the gems' powers and the weapons' numbers ── */
+.dmg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.dmg-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; line-height: 1.35; }
+.dmg-list b { color: var(--text); font-weight: 600; }
+.dmg-v { font: 700 .92rem var(--mono); color: #ff6b6b; text-shadow: 0 0 10px rgba(255,80,80,.25); }
+.dmg-p { font: 600 .66rem var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--c, var(--ember2));
+  border: 1px solid color-mix(in srgb, var(--c, var(--ember2)) 40%, transparent); border-radius: 5px; padding: .05rem .35rem; cursor: help; }
+.dmg-list small { flex-basis: 100%; color: var(--muted); font-size: .8rem; }
+.inspect-text .dmg-list { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.weapon-line { margin-top: .5rem !important; }
+.weapon-table-card { margin-top: 1rem; }
+.weapon-table-card .table-wrap { overflow-x: auto; margin: .6rem 0; }
+.weapon-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.weapon-table th { white-space: nowrap; text-align: left; font: 600 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: .4rem .6rem; border-bottom: 1px solid var(--line2); }
+.weapon-table td { padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.weapon-table td:first-child, .weapon-table td:nth-child(2) { white-space: nowrap; font-weight: 600; }
+.weapon-table td:first-child .mc-ico { width: 24px; height: 24px; margin-right: .35rem; }
+.weapon-table td:nth-child(2) b { color: #ff6b6b; font-family: var(--mono); }
+.weapon-table tr.is-ref td { color: var(--muted); }
+.weapon-table tr.is-star td:first-child { color: #8fd8ff; }
+.weapon-table tr.is-rift td:first-child { color: #c99bff; }

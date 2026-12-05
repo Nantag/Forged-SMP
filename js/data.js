@@ -171,8 +171,8 @@ export const GEMS = [
     sf: L('Warden\'s Call: a sonic boom down your sight — and Darkness and a glow for everyone around.',
           'Richiamo del Warden: un boato sonico dove guardi — e Oscurità e bagliore per chiunque sia intorno.') },
   { id: 'gem:sanguine', key: 'briar', tier: 'mythic', icon: '🌹', name: 'Briar Gem', theme: L('thorns', 'spine'),
-    gifts: L(['Barbed: your hits always land as critical hits.', 'Thorned: your hits on a Thorned foe deal more.', 'Deep Roots: Strength from potions and beacons lasts four times as long.', 'Barkskin: no single blow takes more than 6 hearts from you.'],
-             ['Spinato: i tuoi colpi sono sempre critici.', 'Spinoso: i tuoi colpi su un nemico Spinoso fanno di più.', 'Radici profonde: la Forza di pozioni e beacon dura quattro volte tanto.', 'Corteccia: nessun colpo singolo ti toglie più di 6 cuori.']),
+    gifts: L(['Barbed: your hits always land as critical hits.', 'Thorned: your hits on a Thorned foe deal more.', 'Deep Roots: Strength from potions and beacons lasts four times as long.', 'Barkskin: no single blow takes more than 8 hearts from you.'],
+             ['Spinato: i tuoi colpi sono sempre critici.', 'Spinoso: i tuoi colpi su un nemico Spinoso fanno di più.', 'Radici profonde: la Forza di pozioni e beacon dura quattro volte tanto.', 'Corteccia: nessun colpo singolo ti toglie più di 8 cuori.']),
     f: L('Thornwheel (2 charges): a wheel of thorns that bounces off walls and Thorns whoever it cuts.',
          'Ruota di spine (2 cariche): una ruota di spine che rimbalza sui muri e rende Spinoso chi taglia.'),
     sf: L('Bindweed: leap and crash down, up to three times — everyone you crash into shares the damage the others take. Crash into them all three times, then press again: they Bloom.',
@@ -194,6 +194,85 @@ export const GEMS = [
 ];
 
 // The other things that exist only once (their live status comes from the same file).
+// What each gem's powers hit for (HonoredOne's config, jar defaults). Hearts, before armour; `p` is the share that
+// goes straight through armour and Protection. [name, value, p, note]
+export const GEM_DAMAGE = {
+  magma: [
+    ['Searing', '+15%', 0, L('your hits on a burning foe', 'i tuoi colpi su un nemico in fiamme')],
+    ['Magma Bolt', '2.5❤', 50, L('+1❤ splash; the crust burns 0.75❤ a second', '+1❤ attorno; la crosta brucia 0.75❤ al secondo')],
+    ['Eruption', '4.5❤', 60, L('each geyser; +2❤ on the Melted', 'ogni geyser; +2❤ su chi è Fuso')],
+  ],
+  venom: [
+    ['Toxic Edge', '0.2❤/s', 100, L('per Venom stack, up to 4 (0.8❤ a second)', 'per carica di Veleno, fino a 4 (0.8❤ al secondo)')],
+    ['Spit', '2❤', 40, L('and 2 Venom stacks', 'e 2 cariche di Veleno')],
+    ['Rupture', '1.25❤', 70, L('per Venom stack — 5❤ on a full 4', 'per carica di Veleno — 5❤ con tutte e 4')],
+  ],
+  fortune: [
+    ['Harvest Arc', '6❤', 40, L('to mobs — only 1.5❤ to players', 'ai mob — solo 1.5❤ ai giocatori')],
+  ],
+  rime: [
+    ['Shatter', '1.4❤', 60, L('breaking a frozen foe; the shards chill everyone near', 'rompendo un nemico congelato; le schegge rallentano chi è vicino')],
+    ['Ice Lance', '2❤', 50, L('each; the Glacial Spear bursts for 1.5❤', 'ognuna; la Lancia glaciale esplode per 1.5❤')],
+    ['Frostdive', '3❤', 50, L('leaping off the skating lane', 'saltando giù dalla pista di ghiaccio')],
+    ['Glacier Wall', '7❤', 60, L('when it bursts — and freezes them', 'quando esplode — e li congela')],
+  ],
+  tempest: [
+    ['Skyfighter', '+30%', 0, L('your hits from the air', 'i tuoi colpi in aria')],
+    ['Thunderclap', '3.5❤', 60, L('half of it chains to 2 more', 'metà rimbalza su altri 2')],
+    ['Gale Dash', '3❤', 50, L('+1❤ as a Thunder Dash', '+1❤ come Scatto del tuono')],
+    ['Thunderfall', '4❤', 60, L('+1❤ per Static charge spent', '+1❤ per carica di Statica spesa')],
+    ['Eye of the Storm', '7❤', 60, L('+1❤ per shot it turned (up to +2❤)', '+1❤ per colpo respinto (fino a +2❤)')],
+  ],
+  umbral: [
+    ['Ambush', '+40%', 0, L('and 2.25❤ more on top (70% through armour)', 'e altri 2.25❤ in più (70% attraverso l\'armatura)')],
+    ['Backstab', '+20%', 0, L('blows to the back, on top', 'colpi alle spalle, in aggiunta')],
+    ['Umbral Cut', '3.5❤', 60, L('and blinded for a moment', 'e accecato per un attimo')],
+  ],
+  lumen: [
+    ['Mending Ray', '2.5❤', 50, L('to a foe — or heals a teammate 2.5❤', 'a un nemico — o cura un compagno di 2.5❤')],
+    ['Guardian Light', '2❤', 0, L('the second ray at a foe: a blinding flash', 'il secondo raggio su un nemico: un lampo accecante')],
+    ['Sanctuary Slam', '3❤', 50, L('landing a Lightstep; heals 3❤ round you', 'all\'arrivo di un Passo di luce; cura 3❤ attorno')],
+    ['Sanctuary', '6❤', 60, L('to foes inside when it collapses; teammates healed 3❤', 'ai nemici dentro quando crolla; compagni curati di 3❤')],
+  ],
+  echo: [
+    ['Shatterwave', '2❤', 70, L('half of it ripples onto those near', 'metà si propaga su chi è vicino')],
+    ['Sonic Lunge', '2.5❤', 50, L('and again on the way back', 'e di nuovo al ritorno')],
+    ['Warden\'s Call', '7❤', 75, L('a sonic boom down a line', 'un boato sonico in linea')],
+  ],
+  briar: [
+    ['Barbed', '×1.15', 0, L('every full swing lands as a crit', 'ogni colpo pieno è un critico')],
+    ['Thorned', '+20%', 0, L('a Thorned foe takes more from everything', 'un nemico Spinato subisce di più da tutto')],
+    ['Thornwheel', '3❤', 50, L('bounces up to 4 times', 'rimbalza fino a 4 volte')],
+    ['Bindweed', '2.75❤', 50, L('per crash, up to 3 — and the linked share half of what each takes', 'per schianto, fino a 3 — e i legati condividono metà di ciò che subisce ognuno')],
+    ['Bloom', '4❤', 70, L('paralysed 2 s, then +30% from every blow for 4 s', 'paralizzati 2 s, poi +30% da ogni colpo per 4 s')],
+  ],
+  anchor: [
+    ['Harpoon', '2.25❤', 50, L('each', 'ciascuno')],
+    ['Drop from above', '3–6❤', 55, L('more the higher you fall from; 5❤ for a second one within 2.5 s', 'di più quanto più cadi dall\'alto; 5❤ per un secondo entro 2.5 s')],
+    ['Undertow', '100%', 30, L('of the parried blow sent back; heals you 2.5❤', 'del colpo parato rimandato indietro; ti cura di 2.5❤')],
+    ['Keelhaul', '6❤', 70, L('35% of it to those near; their armour wears 4× as fast for 3 s', 'il 35% a chi è vicino; la loro armatura si consuma 4× per 3 s')],
+  ],
+  chrono: [
+    ['Afterimage', '50%', 50, L('every 4th blow in a row lands again (at most 3❤)', 'ogni 4° colpo di fila arriva di nuovo (al massimo 3❤)')],
+    ['Rewind', '30%', 50, L('of what you dealt in those 3 s lands again (at most 4❤ a foe)', 'di ciò che hai inflitto in quei 3 s arriva di nuovo (al massimo 4❤ a nemico)')],
+    ['Stasis', '50%', 50, L('of what you dealt inside lands again when it ends (at most 4❤)', 'di ciò che hai inflitto dentro arriva di nuovo alla fine (al massimo 4❤)')],
+  ],
+};
+
+// Starsteel and Riftborn tools (Armory's config): damage and attack speed as the tooltip shows them.
+export const WEAPON_STATS = [
+  // [name, damage (HP), speed, passive]
+  ['Diamond Sword', 7, 1.6, null],
+  ['Starsteel Sword', 8, 1.6, L('Starfall: every 3rd hit in a row on one foe +1❤', 'Caduta stellare: ogni 3° colpo di fila sullo stesso nemico +1❤')],
+  ['Riftborn Sword', 9, 1.6, L('Rift Hunger: 10% of each hit comes back as health', 'Fame della Rift: il 10% di ogni colpo torna come salute')],
+  ['Diamond Axe', 9, 1.0, null],
+  ['Starsteel Axe', 10, 1.0, L('Meteor Cleave: a full hit slows them 1.5 s', 'Fendente meteora: un colpo pieno li rallenta 1.5 s')],
+  ['Riftborn Axe', 11, 1.1, L('Rift Rend: a full hit withers them 3 s', 'Squarcio della Rift: un colpo pieno li avvizzisce 3 s')],
+  ['Diamond Pickaxe', 5, 1.2, null],
+  ['Starsteel Pickaxe', 5.5, 1.2, L('mines faster; Starsteel Shards 1.5× as often', 'scava più veloce; frammenti di Starsteel 1.5× più spesso')],
+  ['Riftborn Pickaxe', 6, 1.2, L('Veinbreak: takes up to 8 more blocks of the vein; Starsteel Shards 2× as often', 'Spaccavena: prende fino a 8 blocchi in più della vena; frammenti di Starsteel 2× più spesso')],
+];
+
 export const OTHER_UNIQUES = [
   { id: 'relic:dragon_egg',   icon: '🥚', name: 'Dragon Egg', note: L('[ENTRY REDACTED]', '[VOCE OSCURATA]'), redacted: true },
   { id: 'riftborn:helmet',     icon: '🪖', name: 'Riftborn Helmet',     note: L('Riftborn · forged', 'Riftborn · forgiato') },
