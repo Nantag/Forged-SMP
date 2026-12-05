@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME,
-} from './data.js?v=20261205c';
-import { initFx, mountFx } from './fx.js?v=20261205c';
+} from './data.js?v=20261205d';
+import { initFx, mountFx } from './fx.js?v=20261205d';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -294,6 +294,9 @@ function seasonLine() {
 // ── Pages ────────────────────────────────────────────────────────────────────
 const PAGES = {};
 
+// The home page's cards: a texture for each page they lead to.
+const PILLAR_TEX = { rules: 'clock', rift: 'rift_core', forge: 'smithing_table', items: 'starsteel_ingot', pvp: 'diamond_sword', bosses: 'nether_star' };
+
 PAGES.home = () => `
   <section class="hero">
     <div class="embers" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
@@ -315,7 +318,7 @@ PAGES.home = () => `
     <div class="grid g3">
       ${PILLARS.map(p => `
         <a class="card card-link pillar" href="#/${p.page}">
-          <div class="pillar-icon" aria-hidden="true">${p.icon}</div>
+          <div class="pillar-icon ${PILLAR_TEX[p.page] || p.page === 'gems' ? 'has-tex' : ''}" aria-hidden="true">${p.page === 'gems' ? gemImg(GEM.magma, 48) : PILLAR_TEX[p.page] ? mcImg(PILLAR_TEX[p.page], 44) : p.icon}</div>
           <h3>${t(p.title)}</h3>
           <p>${t(p.text)}</p>
         </a>`).join('')}
@@ -406,7 +409,7 @@ PAGES.gems = () => {
     <div class="grid g3">
       ${OTHER_UNIQUES.map(o => `
         <div class="card item ${o.redacted ? 'is-glitch' : ''}">
-          <div class="item-icon" aria-hidden="true">${o.icon}</div>
+          <div class="item-icon ${TEX[o.name] ? 'has-tex' : ''}" aria-hidden="true">${ico(o.icon, o.name, 48)}</div>
           <h3>${esc(o.name)}</h3>
           <p class="muted small">${o.redacted ? `<span class="redact-text">${esc(t(o.note))}</span>` : esc(t(o.note))}</p>
           <div class="w-status" data-item-status="${esc(o.id)}" hidden></div>
@@ -427,7 +430,7 @@ PAGES.rift = () => `
       <div class="card"><h3>🗝️ ${t(L('Rift Key: join to help', 'Rift Key: entra per aiutare'))}</h3>
         <p>${t(L('A Rift Key lets you — and allies within 8 blocks — enter a rift someone else has already started, to help them. It can\'t open a rift on its own. A 60-minute key cooldown applies. Craft: 2 Echo Shards + an Ender Eye + an Amethyst Shard, shapeless.',
                  'Una Rift Key fa entrare te — e gli alleati entro 8 blocchi — in una rift già avviata da altri, per aiutarli. Da sola non apre rift. Si applica un cooldown di 60 minuti. Craft: 2 Frammenti di eco + un Occhio di ender + un Frammento di ametista, senza forma.'))}</p>
-        <div class="shapeless" aria-label="Rift Key recipe"><span>🔷</span><span>🔷</span><span>👁️</span><span>💜</span><b>→</b><span>🗝️</span></div></div>
+        <div class="shapeless" aria-label="Rift Key recipe"><span title="Echo Shard">${ico('🔷', 'Echo Shard')}</span><span title="Echo Shard">${ico('🔷', 'Echo Shard')}</span><span title="Eye of Ender">${ico('👁️', 'Eye of Ender')}</span><span title="Amethyst Shard">${ico('💜', 'Amethyst Shard')}</span><b>→</b><span title="Rift Key">${ico('🗝️', 'Rift Key')}</span></div></div>
     </div>`)}
 
   ${section(u('kinds'), `
@@ -548,14 +551,40 @@ PAGES.rift = () => `
     </div>`)}
 `;
 
-const craftGrid = (rows, keys, out) => `
-  <div class="craft"><div class="craft-3">${rows.flat().map(i => `<div class="slot" title="${esc(t((keys.find(k => k[0] === i) || [, ''])[1]))}">${i}</div>`).join('')}</div>
-    <div class="craft-arrow">→</div><div class="slot out">${out}</div></div>
-  <div class="craft-legend">${keys.map(([i, n]) => `<span>${i} ${esc(t(n))}</span>`).join('')}</div>`;
+// Item icons: the real textures (the server's pack for custom items, the game's own for vanilla ones),
+// looked up by the item's English name. Anything without one keeps its emoji.
+const TEX = {
+  'Netherite Scrap': 'netherite_scrap', 'Anvil': 'anvil', 'Obsidian': 'obsidian', 'Smithing Table': 'smithing_table',
+  'Diamond Block': 'diamond_block', 'Blast Furnace': 'blast_furnace', 'Blue Ice': 'blue_ice', 'Netherite Ingot': 'netherite_ingot',
+  'Forge': 'smithing_table', 'Cold Forge': 'smithing_table', 'Nether Star': 'nether_star', 'Gem Cluster': 'gem_cluster', 'Eye of Ender': 'ender_eye', 'Rift Core': 'rift_core',
+  'Blaze Rod': 'blaze_rod', 'Pufferfish': 'pufferfish', 'Emerald Block': 'emerald_block', 'Breeze Rod': 'breeze_rod',
+  'Totem of Undying': 'totem_of_undying', 'Echo Shard': 'echo_shard', 'Sniffer Egg': 'sniffer_egg', 'Heart of the Sea': 'heart_of_the_sea',
+  'Recovery Compass': 'recovery_compass', 'Amethyst Shard': 'amethyst_shard', 'Rift Key': 'echo_shard',
+  'Starsteel': 'starsteel_ingot', 'Riftborn': 'riftborn_chestplate', 'Gem Shard & Gem Cluster': 'gem_cluster',
+  'Blast Boots': 'diamond_boots', 'Dragon Egg': 'dragon_egg', 'Vanishing Cap': 'vanishing_cap', 'The Stopped Clock': 'clock',
+  'Combat Potion': 'combat_potion', 'Potion of Haste': 'haste_potion', 'Potion of Armor Resistance': 'armor_potion',
+  'Potion of Fragility': 'fragility_splash', 'Elixir of Flight': 'flight_potion', 'Potion of Concealment': 'concealment_potion',
+  'Powder of Petrification': 'gunpowder', 'Phoenix Feather': 'feather', 'Wifi Crafting Table / Ender Chest': 'crafting_table',
+  'Wifi Portal': 'flint_and_steel', 'Tracker': 'compass', 'Sight Vial': 'spyglass', 'Super Bundle': 'bundle', 'Bedrock Drill': 'observer',
+  'Bear Trap': 'tripwire_hook', 'Landmine': 'tnt', 'Fake Trapper': 'iron_shovel',
+  'Riftborn Helmet': 'riftborn_helmet', 'Riftborn Chestplate': 'riftborn_chestplate', 'Riftborn Leggings': 'riftborn_leggings',
+  'Riftborn Boots': 'riftborn_boots', 'Riftborn Sword': 'riftborn_sword', 'Riftborn Axe': 'riftborn_axe', 'Riftborn Pickaxe': 'riftborn_pickaxe',
+  'Helmet': 'diamond_helmet', 'Chestplate': 'diamond_chestplate', 'Leggings': 'diamond_leggings', 'Boots': 'diamond_boots',
+  'Sword': 'diamond_sword', 'Axe': 'diamond_axe', 'Pickaxe': 'diamond_pickaxe', 'Weapon': 'diamond_sword',
+};
+const texName = n => typeof n === 'string' ? n : n && n.en;
+const mcImg = (file, size, alt = '') => `<img class="mc-ico" src="img/mc/${file}.png?v=1" width="${size}" height="${size}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
+// The icon for an item: its texture if it has one, its emoji if not.
+const ico = (emoji, name, size = 32) => { const f = TEX[texName(name)]; return f ? mcImg(f, size, texName(name)) : emoji; };
+
+const craftGrid = (rows, keys, out, outName = 'Forge') => `
+  <div class="craft"><div class="craft-3">${rows.flat().map(i => { const n = (keys.find(k => k[0] === i) || [, ''])[1]; return `<div class="slot" title="${esc(t(n))}">${ico(i, n, 40)}</div>`; }).join('')}</div>
+    <div class="craft-arrow">→</div><div class="slot out" title="${esc(outName)}">${ico(out, outName, 40)}</div></div>
+  <div class="craft-legend">${keys.map(([i, n]) => `<span>${ico(i, n, 20)} ${esc(t(n))}</span>`).join('')}</div>`;
 
 const tabGroup = (group, sets) => `
   <div class="tabs" role="tablist" data-group="${group}">
-    ${sets.map((b, i) => `<button type="button" role="tab" class="tab ${i === 0 ? 'on' : ''}" data-tab="${i}" aria-selected="${i === 0}">${b.icon} ${esc(t(b.slot))}</button>`).join('')}
+    ${sets.map((b, i) => `<button type="button" role="tab" class="tab ${i === 0 ? 'on' : ''}" data-tab="${i}" aria-selected="${i === 0}">${ico(b.icon, b.slot, 20)} ${esc(t(b.slot))}</button>`).join('')}
   </div>
   <div class="tab-table" id="tab-${group}"></div>`;
 
@@ -610,7 +639,7 @@ PAGES.forge = () => `
 
   ${section(u('coldForge'), `
     <div class="grid g2">
-      <div class="card cold">${craftGrid(FORGE.coldRecipe, FORGE.coldKey, '❄️')}</div>
+      <div class="card cold">${craftGrid(FORGE.coldRecipe, FORGE.coldKey, '❄️', 'Cold Forge')}</div>
       <div class="card cold">
         ${list(L([
           'The recipe unlocks <b>nine days into the season</b>: a Forge, ringed with Netherite Ingots and Blue Ice, and a Nether Star.',
@@ -715,7 +744,7 @@ PAGES.items = () => `
     <div class="grid g3">
       ${g.items.map(([icon, name, desc, redacted]) => `
         <div class="card item ${redacted ? 'is-glitch' : ''}">
-          <div class="item-icon" aria-hidden="true">${icon}</div>
+          <div class="item-icon ${TEX[name] ? 'has-tex' : ''}" aria-hidden="true">${ico(icon, name, 48)}</div>
           <h3>${esc(name)}</h3>
           <p>${redacted ? `<span class="redact-text">${esc(t(desc))}</span>` : esc(t(desc))}</p>
         </div>`).join('')}
@@ -834,13 +863,13 @@ MOUNT.rift = () => {
   const render = key => {
     const v = GEM_VAULT[key], g = GEMS.find(x => x.key === key), tier = GEM_TIER[g.tier], F = GEM_KEY_FRAMES[g.tier];
     const cells = [F.corner, F.vert, F.corner, F.side, { icon: v.centre[0], name: v.centre[1], centre: true }, F.side, F.corner, F.vert, F.corner];
-    grid.innerHTML = `<div class="craft-3">${cells.map(c => `<div class="slot ${c.centre ? 'centre' : ''}" title="${esc(t(c.name))}" style="--c:${tier.color}">${c.icon}</div>`).join('')}</div>`
-      + `<div class="craft-arrow">→</div><div class="slot out" style="--c:${tier.color}" title="${esc(g.name.replace(' Gem', ''))} Key">🗝️</div>`;
-    legend.innerHTML = [F.corner, F.vert, F.side].map(c => `<span>${c.icon} ${esc(t(c.name))}</span>`).join('');
+    grid.innerHTML = `<div class="craft-3">${cells.map(c => `<div class="slot ${c.centre ? 'centre' : ''}" title="${esc(t(c.name))}" style="--c:${tier.color}">${ico(c.icon, c.name, 40)}</div>`).join('')}</div>`
+      + `<div class="craft-arrow">→</div><div class="slot out" style="--c:${tier.color}" title="${esc(g.name.replace(' Gem', ''))} Key">${mcImg(g.tier === 'mythic' ? 'ominous_trial_key' : 'trial_key', 40, 'Key')}</div>`;
+    legend.innerHTML = [F.corner, F.vert, F.side].map(c => `<span>${ico(c.icon, c.name, 20)} ${esc(t(c.name))}</span>`).join('');
     info.innerHTML = `
       <p class="eyebrow" style="color:${tier.color}">${esc(g.name)} · ${esc(t(tier.name))}</p>
       <h3>${esc(v.dungeon)}</h3>
-      <p><b>${t(L('Centre item', 'Oggetto centrale'))}:</b> ${v.centre[0]} ${esc(t(v.centre[1]))}</p>
+      <p><b>${t(L('Centre item', 'Oggetto centrale'))}:</b> ${ico(v.centre[0], v.centre[1], 20)} ${esc(t(v.centre[1]))}</p>
       ${v.note ? `<p>${esc(t(v.note))}</p>` : ''}
       <p class="muted small">${t(L('Guardian', 'Guardiano'))}: ${esc(v.guardian)} · <a href="#/gems/gem-${g.key}">${esc(g.name)}</a></p>`;
   };
