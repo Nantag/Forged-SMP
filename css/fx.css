@@ -128,23 +128,12 @@ body.fx-shake .fx-start-inner { animation: shake .45s; }
 /* mute button on every screen */
 .fx-mute { position: absolute; top: 14px; right: 14px; z-index: 5; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line2); background: rgba(19,17,26,.8); color: var(--text); font-size: 1.05rem; cursor: pointer; }
 .fx-mute:hover { border-color: var(--ember); }
-.fx-hint { font: 600 .78rem var(--mono); color: var(--muted); margin-top: 1rem; animation: blink 1.6s ease-in-out infinite; }
 
-/* CLICK TO ENTER (the browser needs a click before a page may make sound) */
-.fx-gate { background: #030205; }
+/* the ??? step's broken screen before its unlock (the click lets the glitch be heard) */
+.fx-gate { background: #050208; }
 .fx-gate-btn { display: flex; flex-direction: column; align-items: center; gap: .9rem; background: none; border: 0; color: var(--text); cursor: pointer; font: inherit; padding: 2rem; }
-.fx-gate-mark { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; font-size: 2rem; color: var(--ember2); border: 2px solid rgba(255,122,26,.6); box-shadow: 0 0 30px rgba(255,122,26,.35), inset 0 0 20px rgba(255,122,26,.15); animation: gatePulse 1.8s ease-in-out infinite; padding-left: .2rem; }
-.fx-gate-label { font: 700 clamp(1rem, 3.4vw, 1.4rem) var(--display); letter-spacing: .3em; text-transform: uppercase; }
-.fx-gate-sub { font: 600 .74rem var(--mono); color: var(--muted); letter-spacing: .1em; }
-.fx-gate-btn:hover .fx-gate-mark, .fx-gate-btn:focus-visible .fx-gate-mark { background: rgba(255,122,26,.12); }
-@keyframes gatePulse { 50% { box-shadow: 0 0 55px rgba(255,122,26,.6), inset 0 0 26px rgba(255,122,26,.3); transform: scale(1.05); } }
-@keyframes blink { 50% { opacity: .35; } }
-.fx-gate.is-seal { background: rgba(5,4,8,.88); }
-.fx-gate.is-seal .fx-gate-mark { padding-left: 0; }
-.fx-gate.is-seal .fx-gate-label { letter-spacing: .08em; text-transform: none; font-size: clamp(1rem, 3vw, 1.25rem); max-width: 26ch; text-align: center; }
-.fx-gate.is-corrupt { background: #050208; }
-.fx-gate.is-corrupt .fx-gate-mark { color: #ff9cf0; border-color: rgba(181,108,255,.7); box-shadow: 0 0 30px rgba(181,108,255,.45); animation: tear 1.8s steps(1) infinite; padding-left: 0; }
-.fx-gate.is-corrupt .fx-gate-label { color: #ff9cf0; text-shadow: -2px 0 var(--cyan), 2px 0 var(--corrupt); letter-spacing: .08em; text-transform: none; animation: jitter 2s infinite steps(1); }
+.fx-gate-mark { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; font-size: 2rem; color: #ff9cf0; border: 2px solid rgba(181,108,255,.7); box-shadow: 0 0 30px rgba(181,108,255,.45); animation: tear 1.8s steps(1) infinite; }
+.fx-gate-label { font: 700 clamp(1rem, 3vw, 1.25rem) var(--display); color: #ff9cf0; text-shadow: -2px 0 var(--cyan), 2px 0 var(--corrupt); letter-spacing: .08em; max-width: 26ch; text-align: center; animation: jitter 2s infinite steps(1); }
 
 /* LAUNCH: three strikes, the screen breaks, the title is forged */
 .fx-launch { background: #020103; overflow: hidden; }
