@@ -18,11 +18,18 @@ export const SITE = {
   season:   3,
   // When Season 3 starts (empty = not announced yet: the site says "starting soon").
   launch:   '',
-  updated:  '2026-11-25',
+  updated:  '2026-12-05',
 };
 
 // ── News (newest first) ─────────────────────────────────────────────────────
 export const NEWS = [
+  {
+    date: '2026-12-05',
+    title: L('Smarter fighters', 'Combattenti più svegli'),
+    body: L(
+      'The combat AI behind the <a href="#/bosses">rift bosses and the gem guardians</a> has been rebuilt from the ground up. They read your combos and break out of them, throw pearls that land where they mean them to, lead their shots, get the shield up faster and see a mace dive coming. Same rules as you — they just play better.',
+      'L\'IA di combattimento dietro i <a href="#/bosses">boss della Rift e i guardiani delle gemme</a> è stata rifatta da zero. Leggono le tue combo e ne escono, lanciano perle che arrivano dove vogliono, anticipano i tiri, alzano lo scudo più in fretta e vedono arrivare un colpo di mazza dall\'alto. Stesse regole tue — giocano solo meglio.'),
+  },
   {
     date: '2026-11-11',
     title: L('Season 3, slimmed down', 'Stagione 3, alleggerita'),
