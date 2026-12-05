@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME,
-} from './data.js?v=20261205b';
-import { initFx, mountFx } from './fx.js?v=20261205b';
+} from './data.js?v=20261205c';
+import { initFx, mountFx } from './fx.js?v=20261205c';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -341,11 +341,31 @@ PAGES.home = () => `
 
 const gemTierBadge = key => `<span class="rarity" style="--c:${GEM_TIER[key].color};color:${GEM_TIER[key].color}">${esc(t(GEM_TIER[key].name))}</span>`;
 
+// A gem's own texture from the resource pack: a 16-frame strip, a shine sweeping across it. Each one
+// starts at its own point in the loop, so the shine doesn't cross every gem at once.
+const gemImg = (g, size = 64, cls = '') =>
+  `<span class="gem-sprite ${cls}" role="img" aria-label="${esc(g.name)}" style="--s:${size}px;background-image:url(img/gems/${g.key}.png?v=1);animation-delay:-${(GEMS.indexOf(g) * .53 % 1.6).toFixed(2)}s"></span>`;
+const gemOpensText = tier => tier.opensDay ? fillIn(u('gemOpens'), { d: afterLabel(tier.opensDay * 24) }) : u('gemNoVault');
+
 PAGES.gems = () => {
   const order = GEM_TIERS.map(g => g.key);
   const sorted = [...GEMS].sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
   return `
   ${head(u('gems'), u('gemsLead'), `${GEMS.length} · ONE OF EACH`)}
+
+  <div class="gem-shelf" aria-label="${esc(u('gemTiersT'))}">
+    ${GEM_TIERS.map(tier => `
+      <div class="shelf-tier" style="--c:${tier.color};--n:${GEMS.filter(g => g.tier === tier.key).length}">
+        <div class="shelf-row">
+          ${GEMS.filter(g => g.tier === tier.key).map((g, i) => `
+            <a class="shelf-gem" href="#/gems/gem-${g.key}" style="--d:${(i * .45).toFixed(2)}s">
+              ${gemImg(g, 64)}<span class="shelf-name">${esc(g.name.replace(' Gem', ''))}</span>
+            </a>`).join('')}
+        </div>
+        <div class="shelf-label"><b>${esc(t(tier.name))}</b><span>${gemOpensText(tier)}</span></div>
+      </div>`).join('')}
+  </div>
+
   ${section(u('gemRules'), `
     <div class="grid g2 rule-cards">
       <div class="card rule good"><h3>☝️ ${t(L('One at a time', 'Una alla volta'))}</h3><p>${t(L('Only one gem works: the one in your hand (main hand first, then off hand) — or, with none in hand, the first gem on your hotbar. Gems deeper in your bag do nothing. Switching is easy.', 'Funziona una gemma sola: quella in mano (prima la mano principale, poi la secondaria) — oppure, senza gemme in mano, la prima gemma della hotbar. Quelle più in fondo all\'inventario non fanno niente. Cambiarla è facile.'))}</p></div>
@@ -354,26 +374,22 @@ PAGES.gems = () => {
       <div class="card rule"><h3>🪞 ${t(L('Copies crumble', 'Le copie si sbriciolano'))}</h3><p>${t(L('There is only one of each. Any copy that isn\'t the real one crumbles to dust.', 'Ce n\'è una sola per tipo. Qualsiasi copia che non sia quella vera si sbriciola in polvere.'))}</p></div>
     </div>`)}
 
-  ${section(u('gemTiersT'), `
-    <div class="grid g3">
-      ${GEM_TIERS.map(tier => `
-        <div class="card" style="--c:${tier.color}">
-          <h3 style="color:${tier.color}">${esc(t(tier.name))}</h3>
-          <p>${GEMS.filter(g => g.tier === tier.key).map(g => `${g.icon} <a href="#/gems/gem-${g.key}">${esc(g.name.replace(' Gem', ''))}</a>`).join(' · ')}</p>
-          <p class="muted small">${tier.opensDay ? fillIn(u('gemOpens'), { d: afterLabel(tier.opensDay * 24) }) : u('gemNoVault')}</p>
-        </div>`).join('')}
-    </div>`)}
-
   ${section(u('gemList'), `
     <p class="w-live" id="gem-live" hidden></p>
     <div class="grid g2 weapon-grid">
       ${sorted.map(g => {
         const tier = GEM_TIER[g.tier], v = GEM_VAULT[g.key];
         return `
-        <article class="card weapon gem" id="gem-${g.key}" style="--c:${tier.color}">
-          <div class="weapon-top">
-            <div class="race-icon" aria-hidden="true">${g.icon}</div>
-            <div><h3>${esc(g.name)}</h3><span class="muted small">${gemTierBadge(g.tier)} · ${esc(t(g.theme))}</span></div>
+        <article class="card weapon gem gem-card" id="gem-${g.key}" style="--c:${tier.color}">
+          <div class="gem-hero">
+            <div class="gem-stage">${gemImg(g, 96)}</div>
+            <div class="gem-id">
+              <h3>${esc(g.name)}</h3>
+              <span class="muted small">${gemTierBadge(g.tier)} · ${esc(t(g.theme))}</span>
+              <p class="gem-vault">${v
+                ? `${u('vault')}: <a href="#/rift">${esc(v.dungeon)}</a><br><span>${t(L('Guarded by', 'Custodita da'))} <a href="#/bosses">${esc(v.guardian)}</a></span>`
+                : esc(u('gemNoVault'))}</p>
+            </div>
           </div>
           <div class="w-status" data-item-status="${esc(g.id)}" hidden></div>
           <dl class="abilities">
@@ -381,7 +397,6 @@ PAGES.gems = () => {
             <div><dt>${u('power1')} <kbd>F</kbd></dt><dd>${esc(t(g.f))}</dd></div>
             ${g.sf ? `<div class="own"><dt>${u('power2')} <kbd>⇧ + F</kbd></dt><dd>${esc(t(g.sf))}</dd></div>` : ''}
           </dl>
-          <p class="muted small">${u('vault')}: ${v ? `<a href="#/rift">${esc(v.dungeon)}</a>` : u('gemNoVault')}</p>
         </article>`;
       }).join('')}
     </div>`)}
@@ -520,7 +535,7 @@ PAGES.rift = () => `
         <div class="key-races" role="group" aria-label="Gem">
           ${GEM_VAULTS.map((v, i) => {
             const g = GEMS.find(x => x.key === v.gem);
-            return `<button type="button" class="key-race ${i === 0 ? 'on' : ''}" data-key="${v.gem}" title="${esc(g.name)}" style="--c:${GEM_TIER[g.tier].color}">${g.icon}</button>`;
+            return `<button type="button" class="key-race ${i === 0 ? 'on' : ''}" data-key="${v.gem}" title="${esc(g.name)}" style="--c:${GEM_TIER[g.tier].color}">${gemImg(g, 32)}</button>`;
           }).join('')}
         </div>
         <div id="key-info"></div>
@@ -662,7 +677,7 @@ PAGES.bosses = () => `
         const g = GEM[b.gem], tier = GEM_TIER[g.tier], v = GEM_VAULT[b.gem];
         return `
         <article class="card boss" style="--c:${tier.color}">
-          <div class="boss-sigil" aria-hidden="true">${g.icon}</div>
+          <div class="boss-sigil" aria-hidden="true">${gemImg(g, 128)}</div>
           <p class="eyebrow"><a href="#/gems/gem-${g.key}">${esc(g.name)}</a> · ${esc(t(tier.name))}</p>
           <h3>${esc(b.name)}</h3>
           <p class="boss-title">${esc(t(b.title))}</p>

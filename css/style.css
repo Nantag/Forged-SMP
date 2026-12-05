@@ -535,3 +535,88 @@ kbd { background: var(--panel2); border: 1px solid var(--line2); border-bottom-w
 .season-when { font: 600 .78rem var(--mono); color: var(--ember2); margin: 0 0 .2rem; text-transform: uppercase; letter-spacing: .04em; }
 .season-step h3 { margin: 0 0 .25rem; }
 .season-step p:last-child { margin: 0; color: var(--text2); }
+
+/* ── Gems: the textures from the resource pack ─────────────────────────────
+   Each texture is a 16-frame strip (128 px frames, 2 ticks each in game = 1.6 s a loop). */
+.gem-sprite {
+  --s: 64px;
+  display: inline-block; flex-shrink: 0; vertical-align: middle;
+  width: var(--s); height: var(--s);
+  background-repeat: no-repeat; background-size: var(--s) calc(var(--s) * 16);
+  image-rendering: pixelated;
+  animation: gem-shine 1.6s steps(16) infinite;
+}
+@keyframes gem-shine { from { background-position: 0 0; } to { background-position: 0 calc(var(--s) * -16); } }
+@keyframes gem-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+/* The shelf: every gem at a glance, by tier */
+.gem-shelf { display: flex; flex-wrap: wrap; gap: .8rem; margin: .4rem 0 2.6rem; }
+.shelf-tier {
+  --n: 3;
+  flex: var(--n) 1 0; min-width: calc(var(--n) * 76px + 1.4rem);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); border-radius: var(--radius);
+  background:
+    radial-gradient(70% 55% at 50% 82%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--c) 6%, transparent), transparent 60%), var(--panel);
+  padding: 1.2rem .7rem .8rem;
+  display: flex; flex-direction: column; align-items: center;
+}
+.shelf-row { display: flex; justify-content: center; gap: .2rem; flex-wrap: wrap; }
+.shelf-gem {
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  padding: .3rem .25rem .2rem; border-radius: 10px; color: var(--text2);
+  transition: transform .2s, background .2s;
+}
+.shelf-gem .gem-sprite {
+  animation: gem-shine 1.6s steps(16) infinite, gem-bob 3.2s ease-in-out infinite;
+  animation-delay: 0s, var(--d);
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 10px color-mix(in srgb, var(--c) 35%, transparent));
+  transition: filter .2s;
+}
+.shelf-name { font: 600 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.shelf-gem:hover { text-decoration: none; transform: translateY(-4px); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.shelf-gem:hover .shelf-name { color: var(--c); }
+.shelf-gem:hover .gem-sprite { filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 18px color-mix(in srgb, var(--c) 70%, transparent)); }
+.shelf-label { margin-top: auto; padding-top: .7rem; text-align: center; display: flex; flex-direction: column; gap: .1rem; }
+.shelf-label b { font: 700 .8rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c); }
+.shelf-label span { font-size: .78rem; color: var(--muted); }
+
+/* The gem cards */
+.gem-card {
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 0% 0%, color-mix(in srgb, var(--c) 13%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.02), transparent 40%), var(--panel);
+  transition: border-color .2s, box-shadow .2s;
+}
+.gem-card:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent), 0 14px 34px rgba(0,0,0,.35); }
+.gem-card:target { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 30px color-mix(in srgb, var(--c) 30%, transparent); }
+.gem-hero { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; }
+.gem-stage {
+  width: 118px; height: 118px; flex-shrink: 0; display: grid; place-items: center; border-radius: 16px;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--c) 30%, transparent), transparent),
+    var(--bg2);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line));
+}
+.gem-stage .gem-sprite { filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }
+.gem-id h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.gem-id .gem-vault { margin: .55rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.45; }
+.gem-id .gem-vault span { color: var(--muted); }
+
+/* Elsewhere: the vault-key buttons and the guardians' faded sigil */
+.key-race { display: grid; place-items: center; padding: 0; }
+.boss-sigil .gem-sprite { opacity: 1; }
+.boss-sigil { opacity: .12; right: -18px; top: -18px; }
+
+@media (max-width: 560px) {
+  .gem-stage { width: 92px; height: 92px; }
+  .gem-stage .gem-sprite { --s: 72px !important; }
+  .shelf-tier { flex-basis: 100%; min-width: 0; padding: .9rem .5rem .7rem; }
+  .shelf-gem .gem-sprite { --s: 48px !important; }
+  .shelf-name { font-size: .62rem; letter-spacing: .04em; }
+  .gem-shelf { gap: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gem-sprite, .shelf-gem .gem-sprite { animation: none; }
+}
