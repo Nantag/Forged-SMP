@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME,
-} from './data.js?v=20261205d';
-import { initFx, mountFx } from './fx.js?v=20261205d';
+} from './data.js?v=20261205e';
+import { initFx, mountFx } from './fx.js?v=20261205e';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -48,13 +48,13 @@ const U = {
   updated: L('Last updated', 'Ultimo aggiornamento'),
   notMojang: L('Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', 'Non è un prodotto ufficiale Minecraft. Non approvato né associato a Mojang o Microsoft.'),
   // gems
-  gemsLead: L('Twelve gems, and only one of each exists. Eleven are won in the Rift\'s gem vaults; the Chromatic gem turns up only at events. Carry one and it\'s yours: F for its power, Sneak + F for its other one.',
-              'Dodici gemme, e ne esiste una sola per tipo. Undici si vincono nei caveau delle gemme della Rift; la Cromatica compare solo agli eventi. Portane una ed è tua: F per il suo potere, Shift + F per l\'altro.'),
+  gemsLead: L('Eleven gems, and only one of each exists, each won in its own vault in the Rift. Carry one and it\'s yours: F for its power, Sneak + F for its other one.',
+              'Undici gemme, e ne esiste una sola per tipo, ognuna vinta nel suo caveau nella Rift. Portane una ed è tua: F per il suo potere, Shift + F per l\'altro.'),
   gemRules: L('How gems work', 'Come funzionano le gemme'),
   gemTiersT: L('Tiers', 'Rarità'),
   gemOpens: L('vaults open {d}', 'caveau aperti {d}'),
   gemNoVault: L('no vault — only at events', 'nessun caveau — solo agli eventi'),
-  gemList: L('The twelve', 'Le dodici'),
+  gemList: L('The eleven', 'Le undici'),
   gifts: L('Always on', 'Sempre attivo'),
   power1: L('Power', 'Potere'), power2: L('Second power', 'Secondo potere'),
   vault: L('Vault', 'Caveau'),
@@ -521,8 +521,8 @@ PAGES.rift = () => `
     </div>`)}
 
   ${section(u('gemVaults'), `
-    <p>${t(L('Eleven sealed, themed dungeons, one for each gem (the Chromatic gem has none). At the end of each: a guardian that fights with the very gem it guards, and a ritual that gives that gem\'s one real copy to whoever performs it. Each vault is conquered once — until its gem is lost.',
-             'Undici dungeon sigillati e a tema, uno per gemma (la Cromatica non ne ha). In fondo a ognuno: un guardiano che combatte con la gemma stessa che custodisce, e un rituale che dà l\'unica copia vera di quella gemma a chi lo compie. Ogni caveau si conquista una volta — finché la sua gemma non va persa.'))}</p>
+    <p>${t(L('Eleven sealed, themed dungeons, one for each gem. At the end of each: a guardian that fights with the very gem it guards, and a ritual that gives that gem\'s one real copy to whoever performs it. Each vault is conquered once — until its gem is lost.',
+             'Undici dungeon sigillati e a tema, uno per gemma. In fondo a ognuno: un guardiano che combatte con la gemma stessa che custodisce, e un rituale che dà l\'unica copia vera di quella gemma a chi lo compie. Ogni caveau si conquista una volta — finché la sua gemma non va persa.'))}</p>
     <p>${t(L('A key is a frame around the gem\'s own item — the rarer the gem, the costlier the frame (Gem Shards and Clusters come from Gem Ore, Rift Cores from red rifts and bosses). Every key is in your recipe book from the start, but the tiers open as the season goes on: Rare after 1 day, Epic after 3, Legendary after 7, Mythic after 14. A key to a gem that\'s already in the world can\'t be made or used. Right-click it to go in — up to 4 nearby go with you.',
              'Una chiave è una cornice intorno all\'oggetto proprio della gemma — più la gemma è rara, più la cornice costa (Frammenti e Grappoli di gemma vengono dal minerale di gemma, i Nuclei della Rift dalle rift rosse e dai boss). Ogni chiave è nel ricettario dall\'inizio, ma le rarità si aprono durante la stagione: Rare dopo 1 giorno, Epiche dopo 3, Leggendarie dopo 7, Mitiche dopo 14. La chiave di una gemma già nel mondo non si può fare né usare. Tasto destro per entrare — fino a 4 vicini vengono con te.'))}</p>
     <p>${t(L('A Mythic key comes out dormant: carry it in the overworld for 20 minutes to attune it, under a beam of light that everyone can see — and come for. Log out and it starts over; die and the key drops. When a Mythic vault opens, its breach stays open behind you: up to 4 others can follow you in, and inside, PvP is on. Whoever finishes the ritual gets the gem.',
