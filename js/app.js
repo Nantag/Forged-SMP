@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME,
-} from './data.js?v=20261205e';
-import { initFx, mountFx } from './fx.js?v=20261205e';
+} from './data.js?v=20261205f';
+import { initFx, mountFx, sparks } from './fx.js?v=20261205f';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -385,7 +385,7 @@ PAGES.gems = () => {
         return `
         <article class="card weapon gem gem-card" id="gem-${g.key}" style="--c:${tier.color}">
           <div class="gem-hero">
-            <div class="gem-stage">${gemImg(g, 96)}</div>
+            <div class="gem-stage" data-inspect="gem:${g.key}" role="button" tabindex="0" aria-label="${esc(g.name)}">${gemImg(g, 96)}</div>
             <div class="gem-id">
               <h3>${esc(g.name)}</h3>
               <span class="muted small">${gemTierBadge(g.tier)} · ${esc(t(g.theme))}</span>
@@ -409,7 +409,7 @@ PAGES.gems = () => {
     <div class="grid g3">
       ${OTHER_UNIQUES.map(o => `
         <div class="card item ${o.redacted ? 'is-glitch' : ''}">
-          <div class="item-icon ${TEX[o.name] ? 'has-tex' : ''}" aria-hidden="true">${ico(o.icon, o.name, 48)}</div>
+          ${itemIcon(o.icon, o.name)}
           <h3>${esc(o.name)}</h3>
           <p class="muted small">${o.redacted ? `<span class="redact-text">${esc(t(o.note))}</span>` : esc(t(o.note))}</p>
           <div class="w-status" data-item-status="${esc(o.id)}" hidden></div>
@@ -564,9 +564,9 @@ const TEX = {
   'Blast Boots': 'diamond_boots', 'Dragon Egg': 'dragon_egg', 'Vanishing Cap': 'vanishing_cap', 'The Stopped Clock': 'clock',
   'Combat Potion': 'combat_potion', 'Potion of Haste': 'haste_potion', 'Potion of Armor Resistance': 'armor_potion',
   'Potion of Fragility': 'fragility_splash', 'Elixir of Flight': 'flight_potion', 'Potion of Concealment': 'concealment_potion',
-  'Powder of Petrification': 'gunpowder', 'Phoenix Feather': 'feather', 'Wifi Crafting Table / Ender Chest': 'crafting_table',
+  'Phoenix Feather': 'feather', 'Wifi Crafting Table / Ender Chest': 'crafting_table',
   'Wifi Portal': 'flint_and_steel', 'Tracker': 'compass', 'Sight Vial': 'spyglass', 'Super Bundle': 'bundle', 'Bedrock Drill': 'observer',
-  'Bear Trap': 'tripwire_hook', 'Landmine': 'tnt', 'Fake Trapper': 'iron_shovel',
+  'Landmine': 'tnt', 'Fake Trapper': 'iron_shovel',
   'Riftborn Helmet': 'riftborn_helmet', 'Riftborn Chestplate': 'riftborn_chestplate', 'Riftborn Leggings': 'riftborn_leggings',
   'Riftborn Boots': 'riftborn_boots', 'Riftborn Sword': 'riftborn_sword', 'Riftborn Axe': 'riftborn_axe', 'Riftborn Pickaxe': 'riftborn_pickaxe',
   'Helmet': 'diamond_helmet', 'Chestplate': 'diamond_chestplate', 'Leggings': 'diamond_leggings', 'Boots': 'diamond_boots',
@@ -744,7 +744,7 @@ PAGES.items = () => `
     <div class="grid g3">
       ${g.items.map(([icon, name, desc, redacted]) => `
         <div class="card item ${redacted ? 'is-glitch' : ''}">
-          <div class="item-icon ${TEX[name] ? 'has-tex' : ''}" aria-hidden="true">${ico(icon, name, 48)}</div>
+          ${itemIcon(icon, name)}
           <h3>${esc(name)}</h3>
           <p>${redacted ? `<span class="redact-text">${esc(t(desc))}</span>` : esc(t(desc))}</p>
         </div>`).join('')}
@@ -946,6 +946,7 @@ function renderChrome(page) {
 }
 
 function route() {
+  closeInspect();
   cleanupFns.forEach(f => f()); cleanupFns = [];
   const [, raw = '', anchor] = (location.hash || '#/').match(/^#\/?([^#/]*)(?:\/(.*))?/) || [];
   const name = raw === 'weapons' ? 'gems' : raw; // the old weapons page is the gems page now
@@ -994,6 +995,107 @@ document.getElementById('lang').addEventListener('click', () => {
 function discordIcon() {
   return `<svg class="i-discord" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>`;
 }
+
+// ── The item viewer: every textured item and gem can be picked up and looked at ──────────────
+// Hover: the icon tilts toward the cursor. Click (or Enter): it opens big, spinning like a dropped
+// item, with sparks in its own colour; click it again for more.
+const itemIcon = (emoji, name) => TEX[texName(name)]
+  ? `<div class="item-icon has-tex" data-inspect="item" role="button" tabindex="0" aria-label="${esc(name)}">${ico(emoji, name, 48)}</div>`
+  : `<div class="item-icon" aria-hidden="true">${emoji}</div>`;
+const ITEM_COLOR = [[/^Riftborn/, '#b56cff'], [/^Starsteel/, '#8fd8ff'], [/Gem Shard|Gem Cluster/, '#ff5fa2'],
+  [/Rift Core|Rift Key/, '#35f2e0'], [/Potion|Splash|Catalyst/, '#ff6fd0'], [/Phoenix/, '#ff7a1a']];
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mixHex = (c, w, k) => '#' + hex(c).map((v, i) => Math.round(v + ((w ? 255 : 0) - v) * k).toString(16).padStart(2, '0')).join('');
+const palOf = c => ['#ffffff', mixHex(c, 1, .55), c, c, mixHex(c, 0, .35)];
+
+function inspectData(el) {
+  const [kind, key] = el.dataset.inspect.split(':');
+  if (kind === 'gem') {
+    const g = GEMS.find(x => x.key === key), tier = GEM_TIER[g.tier];
+    return {
+      name: g.name, color: tier.color, art: s => gemImg(g, s),
+      sub: `${gemTierBadge(g.tier)} · ${esc(t(g.theme))}`,
+      body: `${list(g.gifts)}<p><kbd>F</kbd> ${esc(t(g.f))}</p>${g.sf ? `<p><kbd>⇧ + F</kbd> ${esc(t(g.sf))}</p>` : ''}`,
+    };
+  }
+  const card = el.closest('.card'), name = card.querySelector('h3').textContent, img = el.querySelector('img');
+  const ps = card.querySelectorAll('p');
+  return {
+    name, glitch: card.classList.contains('is-glitch'),
+    color: (ITEM_COLOR.find(([re]) => re.test(name)) || [, '#ffb04a'])[1],
+    art: s => `<img class="mc-ico" src="${img.getAttribute('src')}" width="${s}" height="${s}" alt="" draggable="false">`,
+    sub: '', body: ps.length ? `<p>${ps[ps.length - 1].innerHTML}</p>` : '',
+  };
+}
+
+let inspectEl = null;
+function closeInspect() {
+  if (!inspectEl) return;
+  const el = inspectEl; inspectEl = null;
+  el.classList.add('out');
+  setTimeout(() => el.remove(), 220);
+  el._from?.focus({ preventScroll: true });
+}
+function openInspect(from) {
+  closeInspect();
+  const d = inspectData(from), big = matchMedia('(max-width: 560px)').matches ? 150 : 200;
+  // a few copies stacked a pixel apart give the flat texture some thickness while it turns
+  const layers = Array.from({ length: 7 }, (_, i) => `<div class="inspect-layer" style="--z:${i - 3}">${d.art(big)}</div>`).join('');
+  const el = document.createElement('div');
+  el.className = `inspect ${d.glitch ? 'is-glitch' : ''}`;
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', d.name);
+  el.style.setProperty('--c', d.color);
+  el.innerHTML = `
+    <div class="inspect-rays" aria-hidden="true"></div>
+    <button type="button" class="inspect-x" aria-label="${esc(t(L('Close', 'Chiudi')))}">✕</button>
+    <div class="inspect-body">
+      <button type="button" class="inspect-stage" aria-label="${esc(d.name)}">
+        <div class="inspect-spin" style="--b:${big}px">${layers}</div>
+        <div class="inspect-shadow" aria-hidden="true"></div>
+      </button>
+      <h2 class="inspect-name">${esc(d.name)}</h2>
+      ${d.sub ? `<p class="inspect-sub">${d.sub}</p>` : ''}
+      <div class="inspect-text">${d.body}</div>
+      <p class="inspect-hint">${esc(t(L('Click the item · Esc to close', 'Clicca l\'oggetto · Esc per chiudere')))}</p>
+    </div>`;
+  el._from = from;
+  document.body.appendChild(el);
+  inspectEl = el;
+  const stage = el.querySelector('.inspect-stage');
+  const pop = n => {
+    const r = stage.getBoundingClientRect();
+    sparks(r.left + r.width / 2, r.top + r.height * .45, n, d.glitch ? { pal: 'corrupt', speed: 6, lift: 1.5 } : { colors: palOf(d.color), speed: 6, lift: 1.5, size: 2 });
+  };
+  requestAnimationFrame(() => { el.classList.add('in'); setTimeout(() => pop(46), 140); });
+  stage.addEventListener('click', e => {
+    e.stopPropagation();
+    stage.classList.remove('punch'); void stage.offsetWidth; stage.classList.add('punch');
+    pop(28);
+  });
+  el.querySelector('.inspect-x').addEventListener('click', closeInspect);
+  el.addEventListener('click', e => { if (!e.target.closest('.inspect-stage, .inspect-text a')) closeInspect(); });
+  stage.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-inspect]');
+  if (el) { e.preventDefault(); openInspect(el); }
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeInspect();
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[data-inspect]')) { e.preventDefault(); openInspect(e.target); }
+});
+// the tilt toward the cursor
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest?.('[data-inspect]');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 30}deg`);
+  el.style.setProperty('--rx', `${(.5 - (e.clientY - r.top) / r.height) * 30}deg`);
+}, { passive: true });
+document.addEventListener('pointerout', e => {
+  const el = e.target.closest?.('[data-inspect]');
+  if (el && !el.contains(e.relatedTarget)) { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); }
+}, { passive: true });
 
 addEventListener('hashchange', route);
 route();

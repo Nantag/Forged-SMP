@@ -448,7 +448,6 @@ export const ITEM_GROUPS = [
     ['🕶️', 'Potion of Concealment', L('An ink sac on an Awkward Potion. You vanish from the Locator Bar (Tracking Hour included), a Tracker\'s compass and the Echo Gem\'s senses — 2:00, or 5:00 with Redstone. Milk or dying ends it. Drink, splash or lingering.', 'Una sacca d\'inchiostro su una Pozione Strana. Sparisci dalla Locator Bar (anche durante la Tracking Hour), dalla bussola di un Tracker e dai sensi della Gemma Echo — 2:00, o 5:00 con la Redstone. Il latte o la morte la fanno finire. Da bere, splash o persistente.')],
   ]},
   { name: L('Consumables', 'Consumabili'), items: [
-    ['🪨', 'Powder of Petrification', L('Smelt a pufferfish. Right-click: everyone within 3 blocks is rooted, blinded and can\'t jump for 2 seconds.', 'Cuoci un pesce palla. Tasto destro: chi è entro 3 blocchi viene bloccato, accecato e non può saltare per 2 secondi.')],
     ['🪶', 'Phoenix Feather', L('Found in rift vaults. Revives a fallen teammate or restores a spent life. Does nothing outside a rift.', 'Si trova nei caveau delle rift. Rianima un compagno caduto o restituisce una vita. Fuori dalle rift non fa niente.')],
   ]},
   { name: L('Tools', 'Strumenti'), items: [
@@ -461,7 +460,6 @@ export const ITEM_GROUPS = [
     ['🪨', 'Bedrock Drill', L('Craft a Drill Core, set it on a bedrock block and box it in with four iron blocks, then right-click: 30 seconds later that bedrock is gone — and most of the machine with it.', 'Crafta un Drill Core, mettilo su un blocco di bedrock e chiudilo con quattro blocchi di ferro, poi tasto destro: 30 secondi dopo quella bedrock non c\'è più — e con lei quasi tutta la macchina.')],
   ]},
   { name: L('Traps', 'Trappole'), items: [
-    ['🪤', 'Bear Trap', L('Crafted. Planted at your feet, armed for 5 minutes: whoever steps on it is rooted, hurt and glows — and you\'re told where. A faint wisp of sparks gives it away to anyone who looks. Never goes off on you.', 'Si crafta. Piazzata ai tuoi piedi, armata per 5 minuti: chi ci passa viene bloccato, ferito e brilla — e tu sai dove. Un debole filo di scintille la rivela a chi guarda bene. Non scatta mai su di te.')],
     ['💣', 'Landmine', L('Crafted. Planted at your feet, armed until something sets it off: a click, then a TNT-strength blast that breaks blocks. A faint wisp of smoke gives it away. Never goes off on you.', 'Si crafta. Piazzata ai tuoi piedi, armata finché qualcosa non la fa scattare: un clic, poi un\'esplosione da TNT che rompe i blocchi. Un debole filo di fumo la rivela. Non scatta mai su di te.')],
     ['🥄', 'Fake Trapper', L('Looks like an iron shovel. Mark two corners on soft ground (up to 6 blocks); 5 s later it arms. Anyone who steps in — even you — drops through. A redstone-powered area won\'t spring.', 'Sembra una pala di ferro. Segna due angoli su terreno morbido (fino a 6 blocchi); dopo 5 s si arma. Chiunque ci passi — anche tu — ci cade dentro. Se l\'area riceve redstone non scatta.')],
   ]},

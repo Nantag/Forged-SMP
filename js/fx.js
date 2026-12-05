@@ -92,7 +92,7 @@ const PAL = {
 function burst(x, y, n, o = {}) {
   if (RM) return;
   canvas();
-  const pal = PAL[o.pal || 'ember'];
+  const pal = o.colors || PAL[o.pal || 'ember'];
   for (let i = 0; i < n; i++) {
     const a = o.up ? -Math.PI / 2 + (Math.random() - .5) * (o.spread ?? 1.6) : Math.random() * Math.PI * 2;
     const v = (o.speed ?? 5) * (.35 + Math.random() * .9);
@@ -105,6 +105,8 @@ function burst(x, y, n, o = {}) {
   }
   if (!running) { running = true; requestAnimationFrame(frame); }
 }
+// For the rest of the site (the item viewer): the same sparks, in any colours.
+export function sparks(x, y, n, o = {}) { burst(x, y, n, o); }
 function frame() {
   cx.clearRect(0, 0, W, H);
   cx.globalCompositeOperation = 'lighter';
