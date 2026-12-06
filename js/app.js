@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207b';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207b';
+} from './data.js?v=20261207c';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207c';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -1188,17 +1188,16 @@ MOUNT.credits = () => {
   };
   addEventListener('keydown', onPatchKey);
   cleanupFns.push(() => { removeEventListener('keydown', onPatchKey); clearEgg(); });
-  // An easter egg on the maker's card: click him 7 times fast, or type "f3", and the game's debug screen opens on him,
-  // hitbox and all.
+  // An easter egg on the maker's card: click him 7 times fast, or type "f3". The debug screen opens on him, a chat box
+  // opens on the page, and he runs his own commands on it: creative, midnight, a thunderstorm, a lightning bolt on
+  // himself, a /reload that blinks every card, and back to survival with a thud.
   const mk = document.querySelector('.cr-maker'), mkStage = mk?.querySelector('.mstage');
   if (mk && mkStage) {
-    const f3 = mk.querySelector('.mf3');
-    let clicks = [], off;
-    const debug = () => {
-      const on = !mk.classList.contains('debug');
-      mk.classList.toggle('debug', on);
-      clearTimeout(off);
-      if (!on) return;
+    const f3 = mk.querySelector('.mf3'), pageEl = document.querySelector('.page-credits');
+    let clicks = [], timers = [], running = false;
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const state = { mode: 'Survival', time: '6000 (day)', weather: 'clear' };
+    const drawF3 = () => {
       f3.textContent = [
         'Minecraft 26.2 (forged-smp/nantag)',
         `${Math.round(55 + Math.random() * 90)} fps T: inf vsync`,
@@ -1206,6 +1205,8 @@ MOUNT.credits = () => {
         'XYZ: 0.000 / 64.00000 / 0.000',
         'Facing: you (Towards the screen)',
         'Biome: forged:the_workshop',
+        `Mode: ${state.mode}  Time: ${state.time}`,
+        `Weather: ${state.weather}`,
         '',
         'Plugins: 40+ loaded, all written by him',
         'Bugs: 0 (known)  Fixed: lots',
@@ -1216,24 +1217,122 @@ MOUNT.credits = () => {
         'minecraft:player  nantag',
         '#op  #maker  #still_up',
       ].join(String.fromCharCode(10));
-      const r = mkStage.getBoundingClientRect();
-      sparks(r.left + r.width / 2, r.top + r.height / 2, 30, { colors: ['#ffffff', '#cfcfcf', '#7dffb4', '#1f9d55'], speed: 5, size: 1.5 });
-      off = setTimeout(() => mk.classList.remove('debug'), 15000);
+    };
+    const stop = () => {
+      timers.forEach(clearTimeout); timers = []; running = false;
+      mk.classList.remove('debug');
+      mkStage.classList.remove('flying', 'charged', 'landing');
+      document.body.classList.remove('mc-night', 'mc-storm');
+      pageEl?.classList.remove('quake1');
+      document.querySelectorAll('.mc-chat, .mc-sky, .mc-flash, .mc-bolt').forEach(e => e.remove());
+      document.querySelectorAll('.mc-reload').forEach(e => e.classList.remove('mc-reload'));
+      Object.assign(state, { mode: 'Survival', time: '6000 (day)', weather: 'clear' });
+    };
+    const center = (k = .3) => { const r = mkStage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * k]; };
+    const strike = () => {
+      const [x, y] = center(.22);
+      let d = `M ${(x + (Math.random() - .5) * 120).toFixed(0)} 0`;
+      for (let i = 1; i <= 10; i++) d += ` L ${(i === 10 ? x : x + (Math.random() - .5) * 80).toFixed(0)} ${(y * i / 10).toFixed(0)}`;
+      document.body.insertAdjacentHTML('beforeend', `<svg class="mc-bolt" aria-hidden="true" viewBox="0 0 ${innerWidth} ${innerHeight}"><path d="${d}"/></svg><div class="mc-flash" aria-hidden="true"></div>`);
+      sparks(x, y, 80, { colors: ['#ffffff', '#e6eeff', '#9fc0ff', '#6d8dff', '#7dffb4'], speed: 10, size: 2.4 });
+      mkStage.classList.add('charged');
+      later(500, () => document.querySelectorAll('.mc-bolt, .mc-flash').forEach(e => e.remove()));
+    };
+    const reload = () => {
+      document.querySelectorAll('.page-credits .card').forEach((c, i) => {
+        c.style.setProperty('--rd', `${i * 70}ms`);
+        c.classList.remove('mc-reload'); void c.offsetWidth; c.classList.add('mc-reload');
+      });
+    };
+    const land = () => {
+      mkStage.classList.remove('flying', 'charged');
+      later(350, () => {
+        mkStage.classList.add('landing');
+        pageEl?.classList.remove('quake1'); void pageEl?.offsetWidth; pageEl?.classList.add('quake1');
+        const [x, y] = center(.92);
+        sparks(x, y, 36, { colors: ['#8a8a8a', '#bdbdbd', '#5a5a5a', '#7dffb4'], speed: 5, lift: 2.5, size: 1.8 });
+      });
+    };
+    const STEPS = [
+      ['/gamemode creative', [['[nantag: Set own game mode to Creative Mode]', 'sys']], () => { state.mode = 'Creative'; mkStage.classList.add('flying'); }],
+      ['/time set midnight', [['[nantag: Set the time to 18000]', 'sys']], () => { state.time = '18000 (night)'; document.body.classList.add('mc-night'); }],
+      ['/weather thunder', [['[nantag: Set the weather to rain & thunder]', 'sys']], () => { state.weather = 'thunder'; document.body.classList.add('mc-storm'); }],
+      ['/summon minecraft:lightning_bolt ~ ~ ~', [['[nantag: Summoned new Lightning Bolt]', 'sys']], strike],
+      ['/reload confirm', [['Please note that this command is not supported and may cause issues.', 'warn'], ['Reload complete.', 'ok']], reload],
+      ['/gamemode survival', [['[nantag: Set own game mode to Survival Mode]', 'sys']], () => { Object.assign(state, { mode: 'Survival', time: '6000 (day)', weather: 'clear' }); document.body.classList.remove('mc-night', 'mc-storm'); land(); }],
+    ];
+    const show = () => {
+      if (running) { stop(); return; }
+      running = true;
+      mk.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      mk.classList.add('debug');
+      drawF3();
+      const [sx, sy] = center(.5);
+      sparks(sx, sy, 30, { colors: ['#ffffff', '#cfcfcf', '#7dffb4', '#1f9d55'], speed: 5, size: 1.5 });
+      document.body.insertAdjacentHTML('beforeend', `
+        <div class="mc-sky" aria-hidden="true"><div class="mc-stars"></div><div class="mc-rain"></div></div>
+        <div class="mc-chat" role="log" aria-live="polite"><div class="mc-lines"></div><div class="mc-input"><span></span></div></div>`);
+      const chat = document.querySelector('.mc-chat'), lines = chat.querySelector('.mc-lines'), input = chat.querySelector('.mc-input span');
+      const say = (text, cls) => lines.insertAdjacentHTML('beforeend', `<p class="${cls}">${esc(text)}</p>`);
+      let at = 900;
+      later(at - 300, () => chat.classList.add('typing'));
+      for (const [cmd, out, fx] of STEPS) {
+        for (let i = 0; i <= cmd.length; i++) later(at + i * 42, () => { input.textContent = cmd.slice(0, i); });
+        at += cmd.length * 42 + 380;
+        later(at, () => {
+          input.textContent = '';
+          fx(); drawF3();
+          out.forEach(([text, cls], k) => later(k * 550, () => say(text, cls)));
+        });
+        at += 1900 + (out.length - 1) * 550;
+      }
+      later(at, () => { chat.classList.remove('typing'); say('<nantag> gg', 'chat'); });
+      later(at + 3800, () => document.querySelectorAll('.mc-chat, .mc-sky').forEach(e => e.classList.add('out')));
+      later(at + 4400, stop);
     };
     mkStage.addEventListener('click', () => {
       const now = Date.now();
       clicks = clicks.filter(c => now - c < 2500).concat(now);
-      if (clicks.length >= 7) { clicks = []; debug(); }
+      if (clicks.length >= 7) { clicks = []; show(); }
     });
     let typed = '';
     const onKey = ev => {
       if (ev.target.closest?.('input, textarea')) return;
       typed = (typed + (ev.key || '').toLowerCase()).slice(-2);
-      if (typed === 'f3' || ev.key === 'F3') { if (ev.key === 'F3') ev.preventDefault(); typed = ''; debug(); }
+      if (typed === 'f3' || ev.key === 'F3') { if (ev.key === 'F3') ev.preventDefault(); typed = ''; show(); }
     };
     addEventListener('keydown', onKey);
-    cleanupFns.push(() => { removeEventListener('keydown', onKey); clearTimeout(off); });
+    cleanupFns.push(() => { removeEventListener('keydown', onKey); stop(); });
   }
+};
+
+// Something under the snow. About one wrong address in five (or one that goes looking) and the 404 doesn't stay one:
+// it gets cold, it snows, the floor cracks and the page falls through. Never named, never explained.
+MOUNT.notfound = () => {
+  const hash = (location.hash || '').toLowerCase();
+  if (!(Math.random() < .2 || /under|below|beneath|down|snow/.test(hash))) return;
+  const page = document.querySelector('.page-notfound'), box = page?.querySelector('.notfound');
+  if (!box) return;
+  const timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  cleanupFns.push(() => { timers.forEach(clearTimeout); document.querySelectorAll('.uw-snow, .uw-void').forEach(e => e.remove()); });
+  later(2600, () => {
+    document.body.insertAdjacentHTML('beforeend', `<div class="uw-void" aria-hidden="true"></div><div class="uw-snow" aria-hidden="true">${Array.from({ length: 46 }, (_, i) =>
+      `<i style="--x:${(i * 37 % 100)}%;--d:${(-(i * .53 % 7)).toFixed(2)}s;--t:${5 + i % 6}s;--s:${1 + i % 3}px;--w:${(i % 2 ? 1 : -1) * (8 + i % 14)}px"></i>`).join('')}</div>`);
+    page.classList.add('uw-cold');
+  });
+  later(5800, () => box.insertAdjacentHTML('beforeend',
+    '<svg class="uw-crack" viewBox="0 0 600 40" aria-hidden="true"><path d="M0 22 L70 18 L95 26 L150 14 L190 24 L240 16 L262 28 L300 20 L340 30 L372 15 L420 24 L470 12 L505 25 L560 17 L600 22"/></svg>'));
+  later(7400, () => page.classList.add('uw-fall'));
+  later(10200, () => page.insertAdjacentHTML('beforeend', `
+    <div class="uw-below">
+      <p class="uw-1">${esc(t(L('the snow was never the floor.', 'la neve non è mai stata il pavimento.')))}</p>
+      <p class="uw-2">${esc(t(L('it is warmer further down.', 'più giù fa più caldo.')))}<span aria-hidden="true">↓</span></p>
+      <div class="uw-deep">
+        <p class="uw-3">${esc(t(L('we kept a seat warm for you.', 'ti abbiamo tenuto un posto al caldo.')))}</p>
+        <a class="uw-up" href="#/">${esc(t(L('climb back up', 'risali')))}</a>
+      </div>
+    </div>`));
 };
 
 MOUNT.rift = () => {

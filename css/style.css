@@ -998,3 +998,84 @@ kbd { background: var(--panel2); border: 1px solid var(--line2); border-bottom-w
 .page-credits.quake2 { --q: 5px; animation: cr-quake-page .35s steps(2) 4; }
 .page-credits.quake3 { --q: 9px; animation: cr-quake-page .3s steps(2) 8; }
 .page-credits.quake3 .cr-card { box-shadow: 0 0 0 1px rgba(255,59,78,.5), 0 0 30px rgba(255,59,78,.25); }
+
+/* the maker's command show: a Minecraft chat box, night, a storm, a lightning bolt, a /reload and a landing */
+.mc-chat { position: fixed; left: 1rem; bottom: 1rem; z-index: 70; width: min(600px, calc(100vw - 2rem)); pointer-events: none;
+  font: 15px/1.45 var(--mono); color: #fff; text-shadow: 2px 2px 0 #3f3f3f; transition: opacity .5s; }
+.mc-chat.out { opacity: 0; }
+.mc-lines p { margin: 0; padding: 1px 6px; background: rgba(0,0,0,.5); animation: mc-line .2s ease-out; }
+@keyframes mc-line { from { opacity: 0; translate: 0 6px; } }
+.mc-lines .sys { color: #aaa; font-style: italic; }
+.mc-lines .warn { color: #ff5555; }
+.mc-lines .ok { color: #55ff55; }
+.mc-input { margin-top: 4px; min-height: 1.6em; padding: 1px 6px; background: rgba(0,0,0,.6); opacity: 0; transition: opacity .2s; }
+.mc-chat.typing .mc-input { opacity: 1; }
+.mc-input span::after { content: '_'; animation: mc-caret 1s steps(1) infinite; }
+@keyframes mc-caret { 50% { opacity: 0; } }
+.mc-sky { position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: 0; transition: opacity 1.4s;
+  background: linear-gradient(180deg, rgba(4,8,30,.72), rgba(10,14,40,.45)); }
+.mc-sky.out, body:not(.mc-night) .mc-sky { opacity: 0; }
+body.mc-night .mc-sky { opacity: 1; }
+.mc-stars { position: absolute; inset: 0; opacity: .8;
+  background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 42%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 47% 12%, #fff, transparent), radial-gradient(1px 1px at 63% 30%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 9%, #fff, transparent), radial-gradient(1px 1px at 88% 36%, #fff, transparent),
+    radial-gradient(1px 1px at 6% 62%, #fff, transparent), radial-gradient(1.5px 1.5px at 93% 70%, #fff, transparent);
+  animation: mc-twinkle 3s ease-in-out infinite alternate; }
+@keyframes mc-twinkle { to { opacity: .4; } }
+.mc-rain { position: absolute; inset: -20% 0 0; opacity: 0; transition: opacity 1s;
+  background: repeating-linear-gradient(100deg, transparent 0 9px, rgba(170,190,255,.22) 9px 10px, transparent 10px 23px);
+  background-size: 100% 140px; animation: mc-rain .45s linear infinite; }
+body.mc-storm .mc-rain { opacity: 1; }
+body.mc-storm .mc-sky { animation: mc-storm-flash 5s steps(1) infinite; }
+@keyframes mc-rain { to { background-position: -24px 140px; } }
+@keyframes mc-storm-flash { 0%, 100% { filter: none; } 62% { filter: brightness(2.2); } 64% { filter: none; } 66% { filter: brightness(1.7); } 68% { filter: none; } }
+.mc-flash { position: fixed; inset: 0; z-index: 72; background: #fff; pointer-events: none; animation: mc-flash .5s ease-out forwards; }
+@keyframes mc-flash { from { opacity: .95; } to { opacity: 0; } }
+.mc-bolt { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 73; pointer-events: none; }
+.mc-bolt path { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: bevel; filter: drop-shadow(0 0 6px #9fc0ff) drop-shadow(0 0 16px #6d8dff); }
+.cr-maker.debug { z-index: 46; }
+.mstage.flying .mlook { animation: mc-fly 2.2s ease-in-out infinite; }
+@keyframes mc-fly { 0%, 100% { translate: 0 calc(var(--fh) * -.14); } 50% { translate: 0 calc(var(--fh) * -.2); } }
+.mstage.flying .mshadow { scale: .55; opacity: .5; transition: scale .6s, opacity .6s; }
+.mstage.charged .maura { background: radial-gradient(closest-side, rgba(140,180,255,.75), transparent 78%); animation-duration: .5s; }
+.mstage.landing .mlook { animation: mc-land .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes mc-land { 0% { translate: 0 calc(var(--fh) * -.14); } 55% { translate: 0 0; scale: 1.08 .9; } 100% { translate: 0 0; scale: 1; } }
+.page-credits .card.mc-reload { animation: mc-reload .55s steps(5) var(--rd, 0ms) both; }
+@keyframes mc-reload { 0% { opacity: 1; } 20% { opacity: 0; filter: none; } 50% { opacity: .5; filter: invert(.9) hue-rotate(90deg); translate: 4px 0; }
+  70% { opacity: 0; translate: -3px 0; } 100% { opacity: 1; filter: none; translate: 0 0; } }
+
+/* a wrong address, now and then: cold, snow, a crack, and the page falls through */
+.page-notfound .notfound { transition: filter 3s; }
+.page-notfound.uw-cold .notfound { filter: grayscale(.85) brightness(1.15) hue-rotate(160deg); }
+.uw-void { position: fixed; inset: 0; z-index: 1; background: #000; opacity: 0; pointer-events: none; transition: opacity 2.5s ease-in 4.6s; }
+.page-notfound.uw-fall { position: relative; z-index: 2; }
+body:has(.page-notfound.uw-fall) .uw-void { opacity: 1; transition-delay: 0s; }
+.uw-snow { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.uw-snow i { position: absolute; top: -10px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #eef4ff;
+  box-shadow: 0 0 4px rgba(238,244,255,.8); opacity: .85; animation: uw-snow var(--t) linear var(--d) infinite; }
+@keyframes uw-snow { 0% { transform: translate(0, -10px); } 50% { transform: translate(var(--w), 52vh); } 100% { transform: translate(0, 108vh); } }
+.uw-crack { display: block; width: min(600px, 90%); margin: 1.2rem auto 0; overflow: visible; }
+.uw-crack path { fill: none; stroke: #dfe9ff; stroke-width: 2; stroke-dasharray: 700; stroke-dashoffset: 700; filter: drop-shadow(0 0 4px #9fc0ff);
+  animation: uw-crack 1.2s cubic-bezier(.6,0,.4,1) forwards; }
+@keyframes uw-crack { to { stroke-dashoffset: 0; } }
+.page-notfound.uw-fall .notfound > * { animation: uw-drop 1.5s cubic-bezier(.55,0,.9,.35) forwards; }
+.page-notfound.uw-fall .notfound > :nth-child(1) { --r: -14deg; animation-delay: .15s; }
+.page-notfound.uw-fall .notfound > :nth-child(2) { --r: 9deg; animation-delay: .35s; }
+.page-notfound.uw-fall .notfound > :nth-child(3) { --r: -6deg; animation-delay: .25s; }
+.page-notfound.uw-fall .notfound > :nth-child(4) { --r: 3deg; animation-delay: 0s; }
+@keyframes uw-drop { 10% { translate: 0 -6px; } 100% { translate: 0 120vh; rotate: var(--r, 8deg); opacity: 0; } }
+.uw-below { position: relative; z-index: 2; text-align: center; margin-top: -8rem; font-family: var(--mono); }
+.uw-below p { margin: 0; opacity: 0; }
+.uw-1 { color: #dfe9ff; font-size: .95rem; letter-spacing: .08em; animation: uw-in 3s ease forwards; }
+.uw-2 { color: #6f7a8f; font-size: .8rem; margin-top: 1.4rem !important; animation: uw-in 3s ease 3.5s forwards; }
+.uw-2 span { display: block; margin-top: .6rem; color: #8a5a3a; animation: uw-pulse 2.4s ease-in-out infinite; }
+@keyframes uw-in { to { opacity: 1; } }
+@keyframes uw-pulse { 50% { translate: 0 6px; opacity: .4; } }
+.uw-deep { margin-top: 170vh; padding-bottom: 30vh; }
+.uw-3 { color: #b4552a; font-size: .85rem; text-shadow: 0 0 10px rgba(255,90,30,.5); opacity: 1 !important; animation: uw-flicker 4s steps(1) infinite; }
+@keyframes uw-flicker { 0%, 100% { opacity: .9; } 42% { opacity: .4; } 44% { opacity: .9; } 71% { opacity: .55; } 73% { opacity: .9; } }
+.uw-up { display: inline-block; margin-top: 2.5rem; color: #4a4f5c; font-size: .75rem; letter-spacing: .1em; }
+.uw-up:hover { color: #9aa3b5; }
+.mhit { transition: opacity .2s, top .6s ease; }
+.mstage.flying .mhit { top: calc(50% - var(--fh) * .67 - 3px); }
