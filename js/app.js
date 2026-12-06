@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207d';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207d';
+} from './data.js?v=20261207e';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207e';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -1050,10 +1050,6 @@ const ARROW_ART = pixArt([
   '.WwW.......dgd..',
   'Ww.........d....',
 ], { W: '#f2f2f2', w: '#b5b5b5', b: '#7a5230', d: '#363636', g: '#8c8c8c', G: '#d6d6d6' });
-const MACE_ART = pixArt([
-  '....k....', '...kHk...', '....h....', '....H....', '....h....', '....h....', '....H....', '....h....', '....h....', '....H....',
-  '..sSSSs..', '.sMmmmMs.', 'SsmMmMmsS', '.smmmmms.', 'SsmMmMmsS', '.sMmmmMs.', '..sSSSs..',
-], { k: '#262626', H: '#a07a43', h: '#5b4026', s: '#2f343b', S: '#a9b2bc', m: '#5f6873', M: '#d3dbe4' });
 const HEART = ['..oo.oo..', '.offoffo.', 'ofhfffffo', 'offfffffo', '.offfffo.', '..offfo..', '...ofo...', '....o....'];
 const heartArt = upTo => pixArt(HEART.map((row, y) => [...row].map((ch, x) => ch === 'o' || ch === '.' ? ch : x > upTo ? 'e' : y >= 4 ? 'r' : ch).join('')),
   { o: '#160404', f: '#e3262f', h: '#ffc2c2', r: '#a8141c', e: '#3b1414' });
@@ -1171,7 +1167,6 @@ MOUNT.credits = () => {
   // ukingl_isback pulls out a mace, wind-charges up and smashes down hard enough to knock the other cards away.
   const root = document.documentElement;
   root.style.setProperty('--mc-arrow', ARROW_ART);
-  root.style.setProperty('--mc-mace', MACE_ART);
   let crewTimers = [];
   const crewLater = (ms, fn) => crewTimers.push(setTimeout(fn, ms));
   cleanupFns.push(() => { crewTimers.forEach(clearTimeout); crewTimers = []; document.querySelectorAll('.mc-arrow-fly, .mc-shock').forEach(e => e.remove()); });
