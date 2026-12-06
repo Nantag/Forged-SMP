@@ -717,4 +717,18 @@ export const CREDITS = {
     { ign: 'ukingl_isback', c: '#ff8a1f', fx: 'embers',
       roles: [L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore')] },
   ],
+  // the bottom of the page: all of them together, each saying thanks their own way
+  thanks: {
+    title: L('Thank you for playing', 'Grazie per aver giocato'),
+    text: L('From all of us, to everyone who logged in, fought, died and came back for more.',
+      'Da tutti noi, a chiunque sia entrato, abbia combattuto, sia morto e sia tornato per altro.'),
+    order: ['ItsSt4rDust', 'ukingl_isback', 'nantag', 'Keibongo', 'LuckyFirstGold'],
+    say: {
+      nantag: L('thank you for playing ♥', 'grazie per aver giocato ♥'),
+      ItsSt4rDust: L('it was balanced. mostly.', 'era bilanciato. quasi.'),
+      ukingl_isback: L('see you on the server', 'ci vediamo sul server'),
+      Keibongo: L('gg wp', 'gg wp'),
+      LuckyFirstGold: L('don\'t forget to subscribe', 'non dimenticare di iscriverti'),
+    },
+  },
 };

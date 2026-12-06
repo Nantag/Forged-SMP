@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207h';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207h';
+} from './data.js?v=20261207i';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207i';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -999,8 +999,26 @@ PAGES.credits = () => {
           <div class="cr-roles">${p.roles.map(roleChip).join('')}</div>
         </article>`).join('')}
     </div>`)}
+
+  <section class="block cr-thanks">
+    <article class="card cr-card cr-thanks-card">
+      <h2 class="cr-thanks-title">${esc(t(CREDITS.thanks.title))}</h2>
+      <p class="cr-thanks-text">${esc(t(CREDITS.thanks.text))}</p>
+      <div class="cr-thanks-row">
+        ${CREDITS.thanks.order.map((ign, i) => {
+          const p = [m, st, ...CREDITS.crew].find(x => x.ign === ign), [kind, item] = THANKS_POSE[ign];
+          return `<div class="cr-thanks-p ty-${kind}" style="--c:${p.c};--i:${i}"${item ? ` data-item="${item}"` : ''}>
+            <p class="cr-say"><b>&lt;${esc(ign)}&gt;</b> ${esc(t(CREDITS.thanks.say[ign]))}</p>
+            ${stage(p, 5, 8)}${crName(p)}
+          </div>`;
+        }).join('')}
+      </div>
+    </article>
+  </section>
 `;
 };
+// how each of them says thanks at the bottom of the page, and what they hold while doing it
+const THANKS_POSE = { nantag: ['wave'], ItsSt4rDust: ['bow'], LuckyFirstGold: ['cheer'], Keibongo: ['salute', 'sword'], ukingl_isback: ['pump', 'mace'] };
 
 const MOUNT = {};
 
@@ -1081,7 +1099,10 @@ function memeOn(card, [top, bottom]) {
   card.insertAdjacentHTML('beforeend', `<div class="cr-meme" aria-hidden="true"><b>${esc(t(top))}</b><b>${esc(t(bottom))}</b></div>`);
 }
 MOUNT.credits = () => {
-  document.querySelectorAll('.mstage').forEach(st => fillStage(st, st.dataset.ign));
+  document.querySelectorAll('.mstage').forEach(st => fillStage(st, st.dataset.ign).then(ok => {
+    const item = ok && st.closest('.cr-thanks-p')?.dataset.item;
+    if (item) st.querySelector('.p-arm-r > .mpr')?.insertAdjacentHTML('beforeend', `<b class="mmace${item === 'sword' ? ' sword' : ''}" aria-hidden="true"><i></i></b>`);
+  }));
   // they look at the cursor
   document.querySelectorAll('.cr-card').forEach(card => {
     card.addEventListener('pointermove', ev => {
@@ -1693,7 +1714,7 @@ MOUNT.credits = () => {
   if (!reduceMotion) {
     const idleTimers = [];
     document.querySelectorAll('.mstage').forEach(st => {
-      const act = IDLE[st.dataset.ign];
+      const act = !st.closest('.cr-thanks') && IDLE[st.dataset.ign];
       if (!act) return;
       const tick = () => {
         const r = st.getBoundingClientRect();
@@ -1706,6 +1727,19 @@ MOUNT.credits = () => {
       idleTimers.push(setTimeout(tick, 1800 + Math.random() * 5000));
     });
     cleanupFns.push(() => { idleTimers.forEach(clearTimeout); [...idleRuns.keys()].forEach(endIdle); });
+    const row = document.querySelector('.cr-thanks-row');
+    if (row) {
+      const people = [...row.querySelectorAll('.cr-thanks-p')];
+      const boom = setInterval(() => {
+        const r = row.getBoundingClientRect();
+        if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+        const c = people[Math.floor(Math.random() * people.length)].style.getPropertyValue('--c').trim();
+        const x = r.left + r.width * (.08 + Math.random() * .84), y = r.top - 10 - Math.random() * 70;
+        sparks(x, r.bottom, 10, { colors: ['#fff3c4', '#ffd27a'], up: true, spread: .25, speed: 9, gravity: .1, size: 1.2, decay: .04 });
+        setTimeout(() => sparks(x, y, 70, { colors: palOf(c).concat('#ffffff'), speed: 6.5, lift: .4, gravity: .06, size: 2, decay: .016 }), 380);
+      }, 1500);
+      cleanupFns.push(() => clearInterval(boom));
+    }
   }
 };
 

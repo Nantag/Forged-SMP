@@ -1277,3 +1277,46 @@ body.null-on > .topbar, body.null-on #app, body.null-on #footer { filter: graysc
 .idle-ring { position: absolute; z-index: 1; left: 50%; top: calc(50% + var(--fh) / 2 - 4px); width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
   pointer-events: none; scale: 1 .32; border: 2px solid rgba(255,220,180,.9); box-shadow: 0 0 12px #ff8a1f; animation: idle-ring .6s ease-out forwards; }
 @keyframes idle-ring { to { width: calc(var(--fh) * 1.4); height: calc(var(--fh) * 1.4); margin: calc(var(--fh) * -.7) 0 0 calc(var(--fh) * -.7); opacity: 0; } }
+
+/* the bottom of the page: everyone together, saying thanks */
+.cr-thanks-card { text-align: center; padding: 2.2rem 1.25rem 1.6rem; overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255,201,51,.08), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 60%, rgba(194,60,255,.08), transparent 70%), radial-gradient(ellipse 40% 50% at 80% 60%, rgba(255,138,31,.08), transparent 70%), var(--panel); }
+.cr-thanks-title { font: 800 clamp(2rem, 5.5vw, 3.6rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: .03em;
+  background: linear-gradient(90deg, #c23cff, #ff8a1f, #1f9d55, #d2601a, #ffc933, #c23cff) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text;
+  color: transparent; animation: ty-shine 6s linear infinite; filter: drop-shadow(0 0 18px rgba(255,201,51,.2)); }
+@keyframes ty-shine { to { background-position: -200% 0; } }
+.cr-thanks-text { color: var(--text2); max-width: 560px; margin: .7rem auto 0; }
+.cr-thanks-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 0; margin-top: 1.4rem; }
+.cr-thanks-p { position: relative; flex: 1 1 0; min-width: 150px; max-width: 230px; display: flex; flex-direction: column; align-items: center; padding-top: 2.4rem; }
+.cr-thanks-p .mstage { width: 100%; }
+.cr-thanks-p .cr-name { font: 700 .95rem var(--display); margin-top: -.6rem; }
+.cr-thanks-p .mturn { animation-duration: 9s; }
+.cr-say { position: absolute; top: 0; left: 50%; z-index: 3; margin: 0; padding: .3rem .55rem; max-width: 210px; translate: -50% 0;
+  font: 12px/1.35 var(--mono); color: #fff; text-shadow: 1px 1px 0 #3f3f3f; background: rgba(0,0,0,.6); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  opacity: 0; animation: ty-say 10s ease-out infinite; animation-delay: calc(var(--i) * 2s); width: max-content; max-width: min(200px, 100%); }
+.cr-say b { color: var(--c); font-weight: 700; }
+@keyframes ty-say { 0% { opacity: 0; translate: -50% 6px; } 2%, 17% { opacity: 1; translate: -50% 0; } 20%, 100% { opacity: 0; translate: -50% -4px; } }
+.ty-wave .p-arm-r > .mpr { animation: ty-wave 6s ease-in-out infinite; }
+@keyframes ty-wave { 0%, 8%, 52%, 100% { transform: rotateZ(4deg); } 14%, 26%, 38% { transform: rotateZ(158deg); } 20%, 32%, 44% { transform: rotateZ(126deg); } }
+.ty-bow .mjump { transform-origin: 0 calc(var(--fh) / 2); animation: ty-bow 6s ease-in-out infinite; }
+.ty-bow .p-arm-l > .mpr { animation: ty-bow-arm 6s ease-in-out infinite; }
+@keyframes ty-bow { 0%, 10%, 50%, 100% { transform: none; } 20%, 38% { transform: rotateX(-28deg); } }
+@keyframes ty-bow-arm { 0%, 10%, 50%, 100% { transform: rotateZ(-4deg); } 20%, 38% { transform: rotateY(-35deg) rotateX(75deg); } }
+.ty-cheer .p-arm-r > .mpr { animation: ty-cheer-r 6s ease-in-out infinite; }
+.ty-cheer .p-arm-l > .mpr { animation: ty-cheer-l 6s ease-in-out infinite; }
+.ty-cheer .mjump { animation: ty-hops 6s ease-in-out infinite; }
+@keyframes ty-cheer-r { 0%, 8%, 50%, 100% { transform: rotateZ(4deg); } 14%, 24%, 34% { transform: rotateZ(170deg); } 19%, 29%, 39% { transform: rotateZ(140deg); } }
+@keyframes ty-cheer-l { 0%, 8%, 50%, 100% { transform: rotateZ(-4deg); } 14%, 24%, 34% { transform: rotateZ(-140deg); } 19%, 29%, 39% { transform: rotateZ(-170deg); } }
+@keyframes ty-hops { 0%, 10%, 46%, 100% { transform: none; } 16%, 26%, 36% { transform: translateY(calc(var(--fh) * -.12)); } 21%, 31%, 41% { transform: none; } }
+.ty-salute .p-arm-r > .mpr { animation: ty-salute 6s cubic-bezier(.3,1.4,.5,1) infinite; }
+@keyframes ty-salute { 0%, 10%, 52%, 100% { transform: rotateZ(4deg); } 18%, 44% { transform: rotateZ(176deg); } }
+.ty-salute .mmace.sword i { animation: ty-glint 6s steps(1) infinite; }
+@keyframes ty-glint { 0%, 22%, 30%, 100% { filter: drop-shadow(0 0 3px rgba(120,220,255,.6)); } 24% { filter: brightness(1.8) drop-shadow(0 0 10px #bff3ff); } }
+.ty-pump .p-arm-r > .mpr { animation: ty-pump 6s ease-in-out infinite; }
+.ty-pump .mjump { animation: ty-hops 6s ease-in-out infinite; }
+@keyframes ty-pump { 0%, 8%, 50%, 100% { transform: rotateZ(4deg); } 14%, 24%, 34% { transform: rotateZ(172deg); } 19%, 29%, 39% { transform: rotateZ(138deg); } }
+.cr-thanks-p .mmace i { animation: none; }
+/* all on one 6 s beat, a little apart, like a stadium wave (after the poses, so their shorthand doesn't reset it) */
+.cr-thanks-row .cr-thanks-p .p-arm-r > .mpr, .cr-thanks-row .cr-thanks-p .p-arm-l > .mpr, .cr-thanks-row .cr-thanks-p .mjump { animation-delay: calc(var(--i) * .18s); }
+@media (max-width: 820px) { .cr-thanks-p { min-width: 96px; flex-basis: 30%; } .cr-say { font-size: 10.5px; max-width: 150px; } .cr-thanks-p .cr-name { font-size: .78rem; } }
