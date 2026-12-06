@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207f';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207f';
+} from './data.js?v=20261207g';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207g';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -959,8 +959,7 @@ PAGES.credits = () => {
 
   <section class="block">
     <article class="card cr-card cr-maker" style="--c:${m.c}">
-      ${stage(m, 8, 22, '<div class="mrays" aria-hidden="true"></div><div class="mring" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="mhit" aria-hidden="true"><i></i></div>')}
-      <pre class="mf3" aria-hidden="true"></pre>
+      ${stage(m, 8, 22, '<div class="mrays" aria-hidden="true"></div><div class="mring" aria-hidden="true"><i></i><i></i><i></i><i></i></div>')}
       <div class="cr-info">
         <p class="eyebrow">${esc(t(L('The maker', 'Il creatore')))}</p>
         <h2>${crName(m)}</h2>
@@ -1393,121 +1392,188 @@ MOUNT.credits = () => {
   };
   addEventListener('keydown', onPatchKey);
   cleanupFns.push(() => { removeEventListener('keydown', onPatchKey); clearEgg(); });
-  // An easter egg on the maker's card: click him 7 times fast, or type "f3". The debug screen opens on him, a chat box
-  // opens on the page, and he runs his own commands on it: creative, midnight, a thunderstorm, a lightning bolt on
-  // himself, a /reload that blinks every card, and back to survival with a thud.
+  // The maker's easter egg: click him 7 times fast, or type "f3" or "sudo". A hologram keyboard lights up under his hands,
+  // a console projects beside him, and he codes live: a plugin types itself, gradle builds it, a deploy goes out to every
+  // card on the page, and he tries to schedule some sleep. Click him again (or Escape) to close it.
   const mk = document.querySelector('.cr-maker'), mkStage = mk?.querySelector('.mstage');
   if (mk && mkStage) {
-    const f3 = mk.querySelector('.mf3'), pageEl = document.querySelector('.page-credits');
-    let clicks = [], timers = [], running = false;
-    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const state = { mode: 'Survival', time: '6000 (day)', weather: 'clear' };
-    const drawF3 = () => {
-      f3.textContent = [
-        'Minecraft 26.2 (forged-smp/nantag)',
-        `${Math.round(55 + Math.random() * 90)} fps T: inf vsync`,
-        '',
-        'XYZ: 0.000 / 64.00000 / 0.000',
-        'Facing: you (Towards the screen)',
-        'Biome: forged:the_workshop',
-        `Mode: ${state.mode}  Time: ${state.time}`,
-        `Weather: ${state.weather}`,
-        '',
-        'Plugins: 40+ loaded, all written by him',
-        'Bugs: 0 (known)  Fixed: lots',
-        'Sleep: unloaded',
-        'Coffee: ███████░░░ 70%',
-        '',
-        'Targeted Entity',
-        'minecraft:player  nantag',
-        '#op  #maker  #still_up',
-      ].join(String.fromCharCode(10));
-    };
-    const stop = () => {
-      timers.forEach(clearTimeout); timers = []; running = false;
-      mk.classList.remove('debug');
-      mkStage.classList.remove('flying', 'charged', 'landing');
-      document.body.classList.remove('mc-night', 'mc-storm');
-      pageEl?.classList.remove('quake1');
-      document.querySelectorAll('.mc-chat, .mc-sky, .mc-flash, .mc-bolt').forEach(e => e.remove());
-      document.querySelectorAll('.mc-reload').forEach(e => e.classList.remove('mc-reload'));
-      Object.assign(state, { mode: 'Survival', time: '6000 (day)', weather: 'clear' });
-    };
-    const center = (k = .3) => { const r = mkStage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * k]; };
-    const strike = () => {
-      const [x, y] = center(.22);
-      let d = `M ${(x + (Math.random() - .5) * 120).toFixed(0)} 0`;
-      for (let i = 1; i <= 10; i++) d += ` L ${(i === 10 ? x : x + (Math.random() - .5) * 80).toFixed(0)} ${(y * i / 10).toFixed(0)}`;
-      document.body.insertAdjacentHTML('beforeend', `<svg class="mc-bolt" aria-hidden="true" viewBox="0 0 ${innerWidth} ${innerHeight}"><path d="${d}"/></svg><div class="mc-flash" aria-hidden="true"></div>`);
-      sparks(x, y, 80, { colors: ['#ffffff', '#e6eeff', '#9fc0ff', '#6d8dff', '#7dffb4'], speed: 10, size: 2.4 });
-      mkStage.classList.add('charged');
-      later(500, () => document.querySelectorAll('.mc-bolt, .mc-flash').forEach(e => e.remove()));
-    };
-    const reload = () => {
-      document.querySelectorAll('.page-credits .card').forEach((c, i) => {
-        c.style.setProperty('--rd', `${i * 70}ms`);
-        c.classList.remove('mc-reload'); void c.offsetWidth; c.classList.add('mc-reload');
-      });
-    };
-    const land = () => {
-      mkStage.classList.remove('flying', 'charged');
-      later(350, () => {
-        mkStage.classList.add('landing');
-        pageEl?.classList.remove('quake1'); void pageEl?.offsetWidth; pageEl?.classList.add('quake1');
-        const [x, y] = center(.92);
-        sparks(x, y, 36, { colors: ['#8a8a8a', '#bdbdbd', '#5a5a5a', '#7dffb4'], speed: 5, lift: 2.5, size: 1.8 });
-      });
-    };
-    const STEPS = [
-      ['/gamemode creative', [['[nantag: Set own game mode to Creative Mode]', 'sys']], () => { state.mode = 'Creative'; mkStage.classList.add('flying'); }],
-      ['/time set midnight', [['[nantag: Set the time to 18000]', 'sys']], () => { state.time = '18000 (night)'; document.body.classList.add('mc-night'); }],
-      ['/weather thunder', [['[nantag: Set the weather to rain & thunder]', 'sys']], () => { state.weather = 'thunder'; document.body.classList.add('mc-storm'); }],
-      ['/summon minecraft:lightning_bolt ~ ~ ~', [['[nantag: Summoned new Lightning Bolt]', 'sys']], strike],
-      ['/reload confirm', [['Please note that this command is not supported and may cause issues.', 'warn'], ['Reload complete.', 'ok']], reload],
-      ['/gamemode survival', [['[nantag: Set own game mode to Survival Mode]', 'sys']], () => { Object.assign(state, { mode: 'Survival', time: '6000 (day)', weather: 'clear' }); document.body.classList.remove('mc-night', 'mc-storm'); land(); }],
+    let run = 0, open = false, clicks = [];
+    const STOP = Symbol('stop');
+    const wait = (ms, id) => new Promise((res, rej) => setTimeout(() => (id === run ? res() : rej(STOP)), ms));
+    const span = (cls, text) => cls ? `<span class="h${cls}">${esc(text)}</span>` : esc(text);
+    const CODE = [
+      [['k', 'package'], ['', ' dev.nantag.forged;']],
+      [],
+      [['k', 'public final class '], ['t', 'ForgedSMP'], ['k', ' extends '], ['t', 'JavaPlugin'], ['', ' {']],
+      [['a', '  @Override']],
+      [['k', '  public void '], ['f', 'onEnable'], ['', '() {']],
+      [['k', '    var '], ['', 'rift = '], ['t', 'Rift'], ['', '.'], ['f', 'open'], ['', '('], ['t', 'World'], ['', '.OVERWORLD);']],
+      [['', '    rift.'], ['f', 'spawn'], ['', '('], ['t', 'Boss'], ['', '.'], ['f', 'random'], ['', '(), '], ['t', 'Difficulty'], ['', '.UNFAIR);']],
+      [['', '    '], ['f', 'getServer'], ['', '().'], ['f', 'broadcast'], ['', '('], ['s', '"something is wrong."'], ['', ');']],
+      [['c', '    // TODO: sleep']],
+      [['', '  }']],
+      [['', '}']],
     ];
-    const show = () => {
-      if (running) { stop(); return; }
-      running = true;
-      mk.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
-      mk.classList.add('debug');
-      drawF3();
-      const [sx, sy] = center(.5);
-      sparks(sx, sy, 30, { colors: ['#ffffff', '#cfcfcf', '#7dffb4', '#1f9d55'], speed: 5, size: 1.5 });
-      document.body.insertAdjacentHTML('beforeend', `
-        <div class="mc-sky" aria-hidden="true"><div class="mc-stars"></div><div class="mc-rain"></div></div>
-        <div class="mc-chat" role="log" aria-live="polite"><div class="mc-lines"></div><div class="mc-input"><span></span></div></div>`);
-      const chat = document.querySelector('.mc-chat'), lines = chat.querySelector('.mc-lines'), input = chat.querySelector('.mc-input span');
-      const say = (text, cls) => lines.insertAdjacentHTML('beforeend', `<p class="${cls}">${esc(text)}</p>`);
-      let at = 900;
-      later(at - 300, () => chat.classList.add('typing'));
-      for (const [cmd, out, fx] of STEPS) {
-        for (let i = 0; i <= cmd.length; i++) later(at + i * 42, () => { input.textContent = cmd.slice(0, i); });
-        at += cmd.length * 42 + 380;
-        later(at, () => {
-          input.textContent = '';
-          fx(); drawF3();
-          out.forEach(([text, cls], k) => later(k * 550, () => say(text, cls)));
-        });
-        at += 1900 + (out.length - 1) * 550;
+    const TASKS = ['honoredone', 'armory', 'eclissi', 'season', 'rift', 'relics', 'forge', 'bossbattle'];
+    const keysOn = on => mkStage.querySelectorAll('.mkeys i').forEach(k => k.classList.toggle('on', on && Math.random() < .18));
+    let keyTimer = 0;
+    const typing = on => { clearInterval(keyTimer); keysOn(false); if (on) keyTimer = setInterval(() => keysOn(true), 70); };
+    const glyph = () => {
+      const r = mkStage.getBoundingClientRect(), c = mk.getBoundingClientRect();
+      const g = document.createElement('i');
+      g.className = 'holo-glyph';
+      g.textContent = '{}();<>/=01λ#&!*[]'[Math.floor(Math.random() * 18)];
+      g.style.left = `${r.left - c.left + r.width * (.2 + Math.random() * .6)}px`;
+      g.style.top = `${r.top - c.top + r.height * (.25 + Math.random() * .4)}px`;
+      g.style.setProperty('--dx', `${(Math.random() - .5) * 60}px`);
+      g.addEventListener('animationend', () => g.remove());
+      mk.appendChild(g);
+    };
+    let glyphTimer = 0;
+    const glyphs = on => { clearInterval(glyphTimer); if (on && !reduceMotion) glyphTimer = setInterval(glyph, 110); };
+    // the beam from the keyboard to the console
+    const beam = () => {
+      mk.querySelector('.holo-beam')?.remove();
+      const keys = mkStage.querySelector('.mkeys b'), panel = mk.querySelector('.holo-panel');
+      if (!keys || !panel) return;
+      const c = mk.getBoundingClientRect(), k = keys.getBoundingClientRect(), p = panel.getBoundingClientRect();
+      const kx = k.left + k.width / 2 - c.left, ky = k.top + k.height / 2 - c.top;
+      const side = p.left - c.left > kx + 30; // beside him, or (narrow screens) under him
+      const pts = side
+        ? [[kx, ky - 6], [p.left - c.left + 4, p.top - c.top + 10], [p.left - c.left + 4, p.bottom - c.top - 10], [kx, ky + 6]]
+        : [[kx - 10, ky], [p.left - c.left + 10, p.top - c.top + 4], [p.right - c.left - 10, p.top - c.top + 4], [kx + 10, ky]];
+      mk.insertAdjacentHTML('beforeend', `<svg class="holo-beam" aria-hidden="true" width="${c.width}" height="${c.height}">
+        <defs><linearGradient id="holo-g" gradientUnits="userSpaceOnUse" x1="${kx}" y1="${ky}" x2="${pts[1][0]}" y2="${(pts[1][1] + pts[2][1]) / 2}">
+          <stop offset="0" stop-color="#7dffb4" stop-opacity=".75"/><stop offset="1" stop-color="#1f9d55" stop-opacity=".08"/></linearGradient></defs>
+        <polygon points="${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="url(#holo-g)"/></svg>`);
+    };
+    // deploy: a line of light from the console to every other card, which gets scanned and patched
+    const deploy = async id => {
+      const p = mk.querySelector('.holo-panel').getBoundingClientRect();
+      const cards = [...document.querySelectorAll('.page-credits .cr-card')].filter(c => c !== mk);
+      document.body.insertAdjacentHTML('beforeend', `<svg class="holo-net" aria-hidden="true" viewBox="0 0 ${innerWidth} ${innerHeight}" width="${innerWidth}" height="${innerHeight}"></svg>`);
+      const net = document.querySelector('.holo-net');
+      for (const c of cards) {
+        const r = c.getBoundingClientRect();
+        const x1 = p.left + p.width * .5, y1 = p.bottom - 10, x2 = r.left + r.width / 2, y2 = r.top + 14;
+        net.insertAdjacentHTML('beforeend', `<path d="M${x1.toFixed(0)} ${y1.toFixed(0)} C${x1.toFixed(0)} ${((y1 + y2) / 2).toFixed(0)} ${x2.toFixed(0)} ${((y1 + y2) / 2).toFixed(0)} ${x2.toFixed(0)} ${y2.toFixed(0)}" pathLength="1"/>`);
+        setTimeout(() => {
+          if (id !== run) return;
+          c.querySelector('.holo-scan')?.remove();
+          c.insertAdjacentHTML('beforeend', '<div class="holo-scan" aria-hidden="true"><b>PATCHED ✓</b></div>');
+          c.querySelectorAll('.mstage').forEach(st => { st.classList.remove('hop'); void st.offsetWidth; if (!st.classList.contains('egg')) st.classList.add('hop'); });
+        }, 380);
+        await wait(140, id);
       }
-      later(at, () => { chat.classList.remove('typing'); say('<nantag> gg', 'chat'); });
-      later(at + 3800, () => document.querySelectorAll('.mc-chat, .mc-sky').forEach(e => e.classList.add('out')));
-      later(at + 4400, stop);
+      await wait(700, id);
+      net.classList.add('out');
+    };
+    const shut = () => {
+      run++;
+      open = false;
+      typing(false); glyphs(false);
+      mk.classList.remove('holo-mode');
+      mkStage.classList.remove('egg', 'holo-on');
+      mkStage.querySelector('.mkeys')?.remove();
+      mk.querySelectorAll('.holo, .holo-beam, .holo-glyph').forEach(e => e.remove());
+      document.querySelectorAll('.holo-net, .holo-scan').forEach(e => e.remove());
+    };
+    const close = async id => {
+      typing(false); glyphs(false);
+      mk.querySelector('.holo')?.classList.add('off');
+      mk.querySelector('.holo-beam')?.classList.add('off');
+      await wait(650, id);
+      shut();
+    };
+    const play = async () => {
+      if (open) { shut(); return; }
+      shut();
+      const id = run;
+      open = true;
+      mk.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      mk.classList.add('holo-mode');
+      mkStage.classList.add('egg', 'holo-on');
+      mkStage.querySelector('.mjump').insertAdjacentHTML('beforeend', `<div class="mkeys" style="--s:${mkStage.dataset.s}px" aria-hidden="true"><b>${'<i></i>'.repeat(36)}</b></div>`);
+      mk.insertAdjacentHTML('beforeend', `
+        <div class="holo" aria-hidden="true"><div class="holo-panel">
+          <i class="holo-c tl"></i><i class="holo-c tr"></i><i class="holo-c bl"></i><i class="holo-c br"></i>
+          <div class="holo-bar"><b>nantag@forged-smp</b><span>~/plugins/forged</span><em>● LIVE</em></div>
+          <div class="holo-tabs"><span class="on">ForgedSMP.java</span><span>Rift.java</span><span>plugin.yml</span></div>
+          <div class="holo-code"></div>
+          <div class="holo-term"></div>
+        </div></div>`);
+      const code = mk.querySelector('.holo-code'), term = mk.querySelector('.holo-term');
+      const say = (html, cls = '') => { term.insertAdjacentHTML('beforeend', `<p class="${cls}">${html}</p>`); term.scrollTop = term.scrollHeight; return term.lastElementChild; };
+      const prompt = async cmd => {
+        const line = say('<span class="hp">$</span> <span class="cmd"></span><span class="caret"></span>');
+        const out = line.querySelector('.cmd');
+        typing(true);
+        for (let i = 1; i <= cmd.length; i++) { out.textContent = cmd.slice(0, i); await wait(32, id); }
+        typing(false);
+        line.querySelector('.caret').remove();
+        await wait(200, id);
+      };
+      try {
+        await wait(500, id);
+        beam();
+        // boot
+        for (const [txt, ms] of [['FORGE//OS 26.2 · holo-term', 120], ['[ <b>OK</b> ] mounting ~/plugins (40+)', 160], ['[ <b>OK</b> ] linking brain → keyboard', 160], ['[ <b>OK</b> ] coffee.level = 0.7', 300]]) {
+          say(txt, 'boot'); await wait(ms, id);
+        }
+        term.innerHTML = '';
+        // the code types itself
+        typing(true); glyphs(true);
+        for (let n = 0; n < CODE.length; n++) {
+          code.insertAdjacentHTML('beforeend', `<div class="hl"><span class="hn">${n + 1}</span><span class="hx"></span></div>`);
+          const lc = code.lastElementChild.querySelector('.hx');
+          let done = '';
+          for (const [cls, text] of CODE[n]) {
+            for (let i = 2; i < text.length + 2; i += 2) { lc.innerHTML = done + span(cls, text.slice(0, i)) + '<span class="caret"></span>'; await wait(16, id); }
+            done += span(cls, text);
+          }
+          lc.innerHTML = done;
+          await wait(40, id);
+        }
+        typing(false); glyphs(false);
+        await wait(250, id);
+        code.classList.add('mini'); // the editor scrolls up, the terminal gets the room
+        code.scrollTop = code.scrollHeight;
+        // build
+        await prompt('./gradlew build');
+        for (const p of TASKS) { say(`&gt; Task :${p}:compileJava`, 'dim'); await wait(110, id); }
+        const bar = say('');
+        for (let i = 0; i <= 20; i++) { bar.textContent = `[${'█'.repeat(i)}${'░'.repeat(20 - i)}] ${i * 5}%`; await wait(35, id); }
+        say('BUILD SUCCESSFUL in 3.1s', 'good');
+        await wait(350, id);
+        // deploy
+        await prompt('./deploy --live --all');
+        say('pushing to forged-smp …', 'dim');
+        await deploy(id);
+        say('40+ plugins live · 0 known bugs', 'good');
+        await wait(500, id);
+        // and some rest
+        await prompt('sudo sleep 8h');
+        say('nantag is not in the sleepers file. This incident will be reported.', 'bad');
+        await wait(1700, id);
+        await prompt('exit');
+        await close(id);
+      } catch (e) { if (e !== STOP) throw e; }
     };
     mkStage.addEventListener('click', () => {
+      if (open) { shut(); clicks = []; return; }
       const now = Date.now();
       clicks = clicks.filter(c => now - c < 2500).concat(now);
-      if (clicks.length >= 7) { clicks = []; show(); }
+      if (clicks.length >= 7) { clicks = []; play(); }
     });
     let typed = '';
     const onKey = ev => {
       if (ev.target.closest?.('input, textarea')) return;
-      typed = (typed + (ev.key || '').toLowerCase()).slice(-2);
-      if (typed === 'f3' || ev.key === 'F3') { if (ev.key === 'F3') ev.preventDefault(); typed = ''; show(); }
+      if (ev.key === 'Escape' && open) { shut(); return; }
+      typed = (typed + (ev.key || '').toLowerCase()).slice(-4);
+      if (typed.endsWith('f3') || typed === 'sudo' || ev.key === 'F3') { if (ev.key === 'F3') ev.preventDefault(); typed = ''; play(); }
     };
     addEventListener('keydown', onKey);
-    cleanupFns.push(() => { removeEventListener('keydown', onKey); stop(); });
+    cleanupFns.push(() => { removeEventListener('keydown', onKey); shut(); });
   }
 };
 
