@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207c';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207c';
+} from './data.js?v=20261207d';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207d';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -1037,6 +1037,38 @@ const MEME = {
   star: [L('And that\'s why', 'Ed ecco perché'), L('ItsSt4rDust is the balancer', 'ItsSt4rDust fa il bilanciamento')],
 };
 const NERF = { size: 'nerf', who: 'ItsSt4rDust', c: '#c23cff', title: 'HOTFIX', lines: [L('Everyone: −45% size.', 'Tutti: −45% di taglia.'), L('Way too strong.', 'Decisamente troppo forti.')] };
+// Tiny pixel art for the crew eggs, drawn here: one character per pixel, '.' is empty.
+const pixArt = (rows, pal) => {
+  let px = '';
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) px += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[ch]}"/>`; }));
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${px}</svg>`)}")`;
+};
+const ARROW_ART = pixArt([
+  'Ww.........d....',
+  '.WwW.......dgd..',
+  '..bbbbbbbbbbggGd',
+  '.WwW.......dgd..',
+  'Ww.........d....',
+], { W: '#f2f2f2', w: '#b5b5b5', b: '#7a5230', d: '#363636', g: '#8c8c8c', G: '#d6d6d6' });
+const MACE_ART = pixArt([
+  '....k....', '...kHk...', '....h....', '....H....', '....h....', '....h....', '....H....', '....h....', '....h....', '....H....',
+  '..sSSSs..', '.sMmmmMs.', 'SsmMmMmsS', '.smmmmms.', 'SsmMmMmsS', '.sMmmmMs.', '..sSSSs..',
+], { k: '#262626', H: '#a07a43', h: '#5b4026', s: '#2f343b', S: '#a9b2bc', m: '#5f6873', M: '#d3dbe4' });
+const HEART = ['..oo.oo..', '.offoffo.', 'ofhfffffo', 'offfffffo', '.offfffo.', '..offfo..', '...ofo...', '....o....'];
+const heartArt = upTo => pixArt(HEART.map((row, y) => [...row].map((ch, x) => ch === 'o' || ch === '.' ? ch : x > upTo ? 'e' : y >= 4 ? 'r' : ch).join('')),
+  { o: '#160404', f: '#e3262f', h: '#ffc2c2', r: '#a8141c', e: '#3b1414' });
+const HEARTS = { full: heartArt(9), half: heartArt(4), empty: heartArt(-1) };
+// Cracks out from a point, for the mace.
+function crackSvg() {
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    let a = i / 10 * Math.PI * 2 + Math.random() * .5, x = 0, y = 0, len = 0;
+    const max = 55 + Math.random() * 42;
+    d += 'M0 0';
+    while (len < max) { const k = 9 + Math.random() * 11; a += (Math.random() - .5) * .9; x += Math.cos(a) * k; y += Math.sin(a) * k; len += k; d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+  }
+  return `<svg class="mcrack" viewBox="-100 -100 200 200" aria-hidden="true"><path class="k1" d="${d}"/><path class="k2" d="${d}"/></svg>`;
+}
 function patchNote(pt) {
   document.querySelector('.cr-patch')?.remove();
   const el = document.createElement('div');
@@ -1075,6 +1107,7 @@ MOUNT.credits = () => {
   });
   // click: a jump, a wave and a burst in their colour
   const hit = st => {
+    if (st.classList.contains('egg')) return;
     st.classList.remove('hop'); void st.offsetWidth; st.classList.add('hop');
     const r = st.getBoundingClientRect(), c = st.style.getPropertyValue('--c').trim();
     sparks(r.left + r.width / 2, r.top + r.height * .35, 40, { colors: palOf(c), speed: 6.5, lift: 2, size: 2 });
@@ -1134,6 +1167,183 @@ MOUNT.credits = () => {
     });
     cleanupFns.push(() => clearTimeout(back));
   });
+  // Two more on the crew, 5 quick clicks each. Keibongo stands in front of a skeleton farm: 40 arrows, until he drops.
+  // ukingl_isback pulls out a mace, wind-charges up and smashes down hard enough to knock the other cards away.
+  const root = document.documentElement;
+  root.style.setProperty('--mc-arrow', ARROW_ART);
+  root.style.setProperty('--mc-mace', MACE_ART);
+  let crewTimers = [];
+  const crewLater = (ms, fn) => crewTimers.push(setTimeout(fn, ms));
+  cleanupFns.push(() => { crewTimers.forEach(clearTimeout); crewTimers = []; document.querySelectorAll('.mc-arrow-fly, .mc-shock').forEach(e => e.remove()); });
+  const crewStage = ign => [...document.querySelectorAll('.cr-small .mstage')].find(s => s.dataset.ign === ign);
+  const onRapid = (st, n, fn) => {
+    let clicks = [];
+    st?.addEventListener('click', () => {
+      const now = Date.now();
+      clicks = clicks.filter(c => now - c < 2500).concat(now);
+      if (clicks.length >= n) { clicks = []; fn(st); }
+    });
+  };
+  const centerOf = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  // part: size (w, h, d), pivot (x, y) and the box's drop, as skinModel builds them
+  const volley = st => {
+    if (st.classList.contains('egg') || !st.querySelector('.mfig')) return;
+    const s = +st.dataset.s, card = st.closest('.card'), look = st.querySelector('.mlook'), jump = st.querySelector('.mjump');
+    const a = (st.querySelector('.p-arm-r .mb:not(.out) > .front')?.offsetWidth || 4 * s) / s;
+    const PARTS = { body: [8, 12, 4, 0], head: [8, 8, 8, -4], 'arm-r': [a, 12, 4, 4], 'arm-l': [a, 12, 4, 4], 'leg-r': [4, 12, 4, 6], 'leg-l': [4, 12, 4, 6] };
+    const POOL = ['body', 'body', 'body', 'body', 'body', 'leg-r', 'leg-l', 'leg-r', 'leg-l', 'arm-r', 'arm-l', 'arm-r', 'arm-l', 'head', 'head'];
+    const N = 40;
+    let hp = 20, landed = 0, lastDir = 1;
+    st.classList.add('egg');
+    st.insertAdjacentHTML('beforeend', `<div class="mhearts" aria-hidden="true">${'<i></i>'.repeat(10)}</div>`);
+    const hearts = st.querySelector('.mhearts');
+    const drawHearts = () => {
+      const shown = Math.ceil(hp);
+      hearts.querySelectorAll('i').forEach((h, i) => { h.style.backgroundImage = HEARTS[shown >= 2 * i + 2 ? 'full' : shown >= 2 * i + 1 ? 'half' : 'empty']; });
+      hearts.classList.toggle('low', shown <= 4);
+    };
+    drawHearts();
+    const fire = () => {
+      if (!st.isConnected) return;
+      const name = POOL[Math.floor(Math.random() * POOL.length)], [w, h, d, drop] = PARTS[name];
+      const part = st.querySelector(`.p-${name} > .mpr`);
+      if (!part) return;
+      const lx = (Math.random() - .5) * (w - 1) * s, ly = (drop + (Math.random() - .5) * (h - 1.6)) * s;
+      // in place first, unseen, to learn where on screen it is
+      part.insertAdjacentHTML('beforeend', `<b class="marrow" style="transform:translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,${(d / 2 * s + s * .3).toFixed(1)}px)"><i></i></b>`);
+      const stuck = part.lastElementChild;
+      const tr = stuck.getBoundingClientRect(), tx = tr.left, ty = tr.top;
+      const dir = Math.random() < .5 ? 1 : -1;
+      const sx = dir > 0 ? -70 : innerWidth + 70, sy = ty - 60 - Math.random() * 220;
+      const deg = Math.atan2(ty - sy, tx - sx) * 180 / Math.PI;
+      stuck.style.transform += ` rotateZ(${deg.toFixed(1)}deg) rotateY(38deg)`;
+      const land = () => {
+        if (!st.isConnected || st.classList.contains('dead')) return;
+        stuck.classList.add('in');
+        hp = Math.max(0, hp - .5); landed++; lastDir = dir;
+        st.classList.remove('hurt'); void st.offsetWidth; st.classList.add('hurt');
+        hearts.classList.remove('hit'); void hearts.offsetWidth; hearts.classList.add('hit');
+        look.animate([{ translate: '0 0' }, { translate: `${dir * 6}px -3px` }, { translate: '0 0' }], { duration: 240, easing: 'ease-out' });
+        sparks(tx, ty, 6, { colors: ['#7a0000', '#c21d1d', '#e84a4a', '#4a4a4a'], speed: 2.6, size: 1.3 });
+        drawHearts();
+        if (landed >= N) die();
+      };
+      if (reduceMotion) { land(); return; }
+      const fl = document.createElement('i');
+      fl.className = 'mc-arrow-fly';
+      document.body.appendChild(fl);
+      const T = (x, y) => `translate(${(x - 32).toFixed(1)}px, ${(y - 5).toFixed(1)}px) rotate(${deg.toFixed(1)}deg)`;
+      fl.animate([{ transform: T(sx, sy) }, { transform: T(tx, ty) }], { duration: Math.max(150, Math.hypot(tx - sx, ty - sy) / 3.4), easing: 'linear' })
+        .onfinish = () => { fl.remove(); land(); };
+    };
+    const die = () => {
+      st.classList.add('dead');
+      jump.animate([{ transform: 'none' }, { transform: `rotateZ(${lastDir * 90}deg)` }], { duration: reduceMotion ? 1 : 750, easing: 'cubic-bezier(.5,0,1,.6)', fill: 'forwards' });
+      crewLater(1100, () => {
+        const [x, y] = centerOf(st);
+        sparks(x, y + s * 8, 46, { colors: ['#ffffff', '#e6e6e6', '#bdbdbd', '#8f8f8f'], up: true, spread: 2.2, speed: 3.2, gravity: -.02, size: 2.6, decay: .015 });
+        st.classList.add('gone');
+      });
+      crewLater(1500, () => {
+        card.insertAdjacentHTML('beforeend', `
+          <div class="mc-died" role="status">
+            <b>${esc(t(L('You Died!', 'Sei morto!')))}</b>
+            <span>${esc(t(L('Keibongo was shot by Skeleton', 'Keibongo è stato trafitto da uno Scheletro')))}</span>
+            <span>${esc(t(L('Score', 'Punteggio')))}: <em>${N}</em></span>
+            <button type="button">${esc(t(L('Respawn', 'Rinasci')))}</button>
+          </div>`);
+        const box = card.querySelector('.mc-died');
+        box.querySelector('button').addEventListener('click', respawn);
+        crewLater(9000, respawn);
+      });
+    };
+    let respawned = false;
+    const respawn = () => {
+      if (respawned || !st.isConnected) return;
+      respawned = true;
+      card.querySelector('.mc-died')?.remove();
+      st.querySelectorAll('.marrow, .mhearts').forEach(e => e.remove());
+      jump.getAnimations().forEach(an => an.cancel());
+      st.classList.remove('dead', 'gone', 'hurt', 'egg');
+      const [x, y] = centerOf(st);
+      sparks(x, y, 40, { colors: palOf(st.style.getPropertyValue('--c').trim()), speed: 6, size: 2 });
+    };
+    let at = 250;
+    for (let i = 0; i < N; i++) { crewLater(at, fire); at += Math.max(55, 270 - i * 15); }
+  };
+  onRapid(crewStage('Keibongo'), 5, volley);
+
+  const smash = st => {
+    if (st.classList.contains('egg') || !st.querySelector('.mfig')) return;
+    const s = +st.dataset.s, fh = 32 * s, card = st.closest('.card'), pg = document.querySelector('.page-credits');
+    const jump = st.querySelector('.mjump'), arm = st.querySelector('.p-arm-r > .mpr'), shadow = st.querySelector('.mshadow');
+    if (!arm) return;
+    st.classList.add('egg', 'mace-up');
+    arm.insertAdjacentHTML('beforeend', '<b class="mmace" aria-hidden="true"><i></i></b>');
+    const feet = () => { const [x, y] = centerOf(st); return [x, y + fh / 2]; };
+    const ring = (cls, x, y) => {
+      document.body.insertAdjacentHTML('beforeend', `<div class="mc-shock ${cls}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" aria-hidden="true"></div>`);
+      const el = document.body.lastElementChild;
+      crewLater(1000, () => el.remove());
+    };
+    const LAUNCH = 450, AIR = 1500, HIT = LAUNCH + AIR * .9;
+    crewLater(LAUNCH, () => {
+      const [x, y] = feet();
+      ring('wind', x, y);
+      sparks(x, y, 44, { colors: ['#ffffff', '#e3f4ff', '#bfe3ff', '#9fb9d6'], speed: 6, lift: .6, size: 1.8, gravity: .03 });
+      if (reduceMotion) return;
+      const up = `translateY(${(-1.35 * fh).toFixed(0)}px)`;
+      jump.animate([
+        { transform: 'none', offset: 0, easing: 'ease-out' },
+        { transform: 'translateY(8px) scale3d(1.06,.9,1.06)', offset: .07, easing: 'cubic-bezier(.15,.85,.35,1)' },
+        { transform: up, offset: .5, easing: 'ease-in-out' },
+        { transform: `translateY(${(-1.42 * fh).toFixed(0)}px) rotateX(-12deg)`, offset: .72, easing: 'cubic-bezier(.7,0,1,.55)' },
+        { transform: 'translateY(0) scale3d(1.14,.8,1.14)', offset: .9, easing: 'ease-out' },
+        { transform: 'none', offset: 1 },
+      ], { duration: AIR });
+      shadow.animate([
+        { scale: '1', opacity: 1, offset: 0 }, { scale: '.3', opacity: .3, offset: .5 }, { scale: '.25', opacity: .25, offset: .72 },
+        { scale: '1.2', opacity: 1, offset: .9 }, { scale: '1', opacity: 1, offset: 1 },
+      ], { duration: AIR });
+    });
+    crewLater(LAUNCH + AIR * .76, () => st.classList.add('mace-slam'));
+    crewLater(HIT, () => {
+      if (!st.isConnected) return;
+      const [x, y] = feet();
+      pg?.classList.remove('mc-smashed'); void pg?.offsetWidth; pg?.classList.add('mc-smashed');
+      ring('', x, y);
+      crewLater(120, () => ring('late', x, y));
+      st.querySelector('.mturn').insertAdjacentHTML('beforebegin', crackSvg());
+      sparks(x, y, 70, { colors: ['#5a5a5a', '#8a8a8a', '#bdbdbd', '#3d3d3d'], speed: 7, lift: 3, size: 2.2 });
+      sparks(x, y, 50, { colors: palOf('#ff8a1f'), speed: 9, lift: 2.5, size: 2 });
+      sparks(x, y - fh * .5, 26, { colors: ['#ffffff', '#e9e9e9', '#fff3b0'], speed: 8, size: 1.6, gravity: .05 });
+      card.insertAdjacentHTML('beforeend', `<div class="mc-smash-txt" aria-hidden="true"><b>SMASH!</b><span>${esc(t(L('14 blocks fallen · 34 damage', '14 blocchi di caduta · 34 danni')))}</span></div>`);
+      if (reduceMotion) return;
+      card.animate([{ transform: 'none' }, { transform: 'translateY(7px) scale(1.012, .975)', offset: .15 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+      document.querySelectorAll('.page-credits .cr-card').forEach(c => {
+        if (c === card) return;
+        const [cx, cy] = centerOf(c), dx = cx - x, dy = cy - y, dist = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - dist / 1150);
+        if (!f) return;
+        const k = 80 * f, sg = Math.sign(dx) || 1;
+        c.animate([
+          { transform: 'none' },
+          { transform: `translate(${(dx / dist * k).toFixed(1)}px, ${(dy / dist * k * .5 - 30 * f).toFixed(1)}px) rotate(${(sg * 8 * f).toFixed(2)}deg)`, offset: .2 },
+          { transform: `translate(${(dx / dist * k * .15).toFixed(1)}px, 0) rotate(${(-sg * 1.6 * f).toFixed(2)}deg)`, offset: .58 },
+          { transform: 'none' },
+        ], { duration: 950, delay: dist * .22, easing: 'cubic-bezier(.2,.9,.3,1)' });
+        crewLater(dist * .22, () => c.querySelectorAll('.mstage:not(.egg)').forEach(o => { o.classList.remove('hop'); void o.offsetWidth; o.classList.add('hop'); }));
+      });
+    });
+    crewLater(HIT + 1900, () => st.querySelectorAll('.mmace, .mcrack').forEach(e => e.classList.add('out')));
+    crewLater(HIT + 2400, () => {
+      st.querySelectorAll('.mmace, .mcrack').forEach(e => e.remove());
+      card.querySelector('.mc-smash-txt')?.remove();
+      st.classList.remove('egg', 'mace-up', 'mace-slam');
+      pg?.classList.remove('mc-smashed');
+    });
+  };
+  onRapid(crewStage('ukingl_isback'), 5, smash);
   // ItsSt4rDust's easter egg: the Balancer tag (or typing "buff") plays season 1's balancing, "nerf" is the hotfix.
   const page = document.querySelector('.page-credits');
   let timers = [], playing = false;
