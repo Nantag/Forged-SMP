@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261206c';
-import { initFx, mountFx, sparks } from './fx.js?v=20261206c';
+} from './data.js?v=20261206d';
+import { initFx, mountFx, sparks } from './fx.js?v=20261206d';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -952,7 +952,7 @@ const roleChip = r => r.yt
   : `<span class="cr-role">${esc(t(r))}</span>`;
 
 PAGES.credits = () => {
-  const m = CREDITS.maker, e = CREDITS.eclissi;
+  const m = CREDITS.maker, st = CREDITS.star, e = CREDITS.eclissi;
   return `
   ${head(u('credits'), t(L('The people behind Forged SMP. Move over them, and click.', 'Le persone dietro Forged SMP. Passaci sopra, e clicca.')), 'FORGED SMP · CREDITS')}
 
@@ -965,6 +965,17 @@ PAGES.credits = () => {
         <p class="cr-title">${esc(t(m.title))}</p>
         <p>${esc(t(m.text))}</p>
       </div>
+    </article>
+    <article class="card cr-card cr-star" style="--c:${st.c}">
+      <div class="mshoot" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="cr-info">
+        <p class="eyebrow">${esc(t(L('The right hand', 'Il braccio destro')))}</p>
+        <h2>${crName(st)}</h2>
+        <p class="cr-title">${esc(t(st.title))}</p>
+        <p>${esc(t(st.text))}</p>
+        <div class="cr-roles">${st.roles.map(roleChip).join('')}</div>
+      </div>
+      ${stage(st, 7, 20, '<div class="mrays" aria-hidden="true"></div>')}
     </article>
   </section>
 
@@ -979,7 +990,7 @@ PAGES.credits = () => {
     </article>`)}
 
   ${section(esc(t(L('Thanks to', 'Grazie a'))), `
-    <div class="grid g4 cr-crew">
+    <div class="grid g3 cr-crew">
       ${CREDITS.crew.map(p => `
         <article class="card cr-card cr-small" style="--c:${p.c}">
           ${stage(p, 5, 12)}

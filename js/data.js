@@ -677,6 +677,14 @@ export const CREDITS = {
     text: L('Every plugin, every gem, every boss, every rift — built one at a time.',
             'Ogni plugin, ogni gemma, ogni boss, ogni rift — costruiti uno alla volta.'),
   },
+  // Here from day one, and balanced everything (there was a lot to balance): a card of their own, under the maker's.
+  star: {
+    ign: 'ItsSt4rDust', c: '#c23cff', fx: 'stardust',
+    title: L('Here since day one', 'Qui dal primo giorno'),
+    text: L('Balanced everything — and back then, everything needed it. Tested it all before anyone else had to suffer through it, gave half the ideas, and co-made Eclissi. If a fight feels fair, that was him.',
+            'Ha bilanciato tutto — e all\'inizio tutto ne aveva bisogno. Ha provato ogni cosa prima che toccasse agli altri soffrirci, ha dato metà delle idee e ha fatto Eclissi insieme a ukingl_isback. Se uno scontro sembra giusto, è merito suo.'),
+    roles: [L('Day one', 'Dal giorno uno'), L('Balancer', 'Bilanciamento'), L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore'), L('Co-made Eclissi', 'Co-autore di Eclissi')],
+  },
   eclissi: {
     name: 'Eclissi',
     text: L('The twin blades of the eclipse, made by these two.', 'Le lame gemelle dell\'eclissi, fatte da questi due.'),
@@ -690,8 +698,6 @@ export const CREDITS = {
       roles: [L('Honorable member', 'Membro d\'onore'), { yt: true, ...L('YouTuber', 'YouTuber') }] },
     { ign: 'Keibongo', c: '#d2601a', fx: 'pixels',
       roles: [L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore')] },
-    { ign: 'ItsSt4rDust', c: '#c23cff', fx: 'stardust',
-      roles: [L('QoL tester', 'Tester QoL'), L('Balancer', 'Bilanciamento'), L('Concept giver', 'Ideatore')] },
     { ign: 'ukingl_isback', c: '#ff8a1f', fx: 'embers',
       roles: [L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore')] },
   ],
