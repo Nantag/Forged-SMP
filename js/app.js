@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261206f';
-import { initFx, mountFx, sparks } from './fx.js?v=20261206f';
+} from './data.js?v=20261207a';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207a';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -950,7 +950,7 @@ const stage = (p, s, n, extra = '') => `
 const crName = p => `<span class="cr-name" style="--c:${p.c}" data-text="${esc(p.ign)}">${esc(p.ign)}</span>`;
 const roleChip = r => r.yt
   ? `<span class="cr-role yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>${esc(t(r))}</span>`
-  : `<span class="cr-role">${esc(t(r))}</span>`;
+  : `<span class="cr-role"${r.patch ? ' data-patch' : ''}>${esc(t(r))}</span>`;
 
 PAGES.credits = () => {
   const m = CREDITS.maker, st = CREDITS.star, e = CREDITS.eclissi;
@@ -1009,14 +1009,35 @@ MOUNT.home = () => { loadStatus(); tickCountdowns(); };
 MOUNT.rules = () => tickCountdowns();
 MOUNT.join = () => loadStatus();
 MOUNT.gems = () => loadItemStatus();
+// Puts a skin on a stage; false if it couldn't be had.
+async function fillStage(st, ign) {
+  const skin = await loadSkin(ign);
+  if (!st.isConnected) return false;
+  if (!skin) { st.classList.add('no-skin'); st.querySelector('.mjump').innerHTML = `<span class="mnone">${esc(ign[0])}</span>`; return false; }
+  st.classList.remove('no-skin');
+  st.querySelector('.mjump').innerHTML = skinModel(skin, +st.dataset.s);
+  requestAnimationFrame(() => st.classList.add('ready'));
+  return true;
+}
+// The stardust easter egg: the Balancer tag (or typing "nerf" / "buff") patches everyone on the page.
+const PATCHES = [
+  { key: 'nerf', title: 'PATCH 3.0.1', lines: [L('Everyone: −45% size.', 'Tutti: −45% di taglia.'), L('Way too strong.', 'Decisamente troppo forti.')], by: L('Balanced by ItsSt4rDust', 'Bilanciato da ItsSt4rDust') },
+  { key: 'buff', title: 'PATCH 3.0.2', lines: [L('Everyone: +45% size.', 'Tutti: +45% di taglia.'), L('Overcorrected.', 'Corretto un po\' troppo.')], by: L('Rebalanced by ItsSt4rDust', 'Ribilanciato da ItsSt4rDust') },
+  { key: '', title: 'HOTFIX 3.0.3', lines: [L('Everything reverted.', 'Tutto ripristinato.')], by: L('"It\'s fine now." — ItsSt4rDust', '"Ora va bene." — ItsSt4rDust') },
+];
+function patchNote(pt) {
+  document.querySelector('.cr-patch')?.remove();
+  const el = document.createElement('div');
+  el.className = 'cr-patch';
+  el.setAttribute('role', 'status');
+  el.innerHTML = `<b>${esc(pt.title)}</b>${pt.lines.map(l => `<span>${esc(t(l))}</span>`).join('')}<i>${esc(t(pt.by))}</i>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('in'));
+  setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 400); }, 5200);
+}
+
 MOUNT.credits = () => {
-  document.querySelectorAll('.mstage').forEach(async st => {
-    const skin = await loadSkin(st.dataset.ign);
-    if (!st.isConnected) return;
-    if (!skin) { st.classList.add('no-skin'); st.querySelector('.mjump').innerHTML = `<span class="mnone">${esc(st.dataset.ign[0])}</span>`; return; }
-    st.querySelector('.mjump').innerHTML = skinModel(skin, +st.dataset.s);
-    requestAnimationFrame(() => st.classList.add('ready'));
-  });
+  document.querySelectorAll('.mstage').forEach(st => fillStage(st, st.dataset.ign));
   // they look at the cursor
   document.querySelectorAll('.cr-card').forEach(card => {
     card.addEventListener('pointermove', ev => {
@@ -1062,6 +1083,64 @@ MOUNT.credits = () => {
     ec.addEventListener('click', boom);
     ec.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); boom(); } });
   });
+  // LuckyFirstGold's easter egg: 5 quick clicks and he glitches into HallowAngel32 (sajgonek27's skin), halo and all.
+  document.querySelectorAll('.cr-small').forEach(card => {
+    const st = card.querySelector('.mstage'), nm = card.querySelector('.cr-name');
+    const p = CREDITS.crew.find(x => x.ign === st.dataset.ign);
+    if (!p?.alt) return;
+    let clicks = [], back, busy = false;
+    const swap = async toAlt => {
+      if (busy) return;
+      busy = true;
+      clearTimeout(back);
+      card.classList.add('glitching');
+      await new Promise(r => setTimeout(r, 420));
+      const to = toAlt ? p.alt : p;
+      card.classList.toggle('angel', toAlt);
+      [card, st, nm].forEach(el => el.style.setProperty('--c', to.c));
+      nm.textContent = nm.dataset.text = toAlt ? p.alt.name : p.ign;
+      st.setAttribute('aria-label', nm.textContent);
+      st.querySelector('.mfx').className = `mfx fx-${to.fx}`;
+      st.classList.toggle('fx-gold', !toAlt);
+      if (toAlt && !st.querySelector('.mhalo')) st.insertAdjacentHTML('beforeend', '<div class="mhalo" aria-hidden="true"></div>');
+      await fillStage(st, toAlt ? p.alt.skin : p.ign);
+      card.classList.remove('glitching');
+      const r = st.getBoundingClientRect();
+      sparks(r.left + r.width / 2, r.top + r.height * .3, 50, { colors: toAlt ? ['#ffffff', '#ffd6dc', '#ff3b4e', '#8a0f1d', '#1a1a1a'] : palOf(p.c), speed: 7, size: 2 });
+      if (toAlt) back = setTimeout(() => swap(false), 30000);
+      busy = false;
+    };
+    st.addEventListener('click', () => {
+      const now = Date.now();
+      clicks = clicks.filter(c => now - c < 2500).concat(now);
+      if (clicks.length >= 5) { clicks = []; swap(!card.classList.contains('angel')); }
+    });
+    cleanupFns.push(() => clearTimeout(back));
+  });
+  // ItsSt4rDust's easter egg: the Balancer tag, or typing "nerf" / "buff", patches everyone on the page.
+  const page = document.querySelector('.page-credits');
+  let patch = 0;
+  const applyPatch = key => {
+    const i = key == null ? patch % PATCHES.length : PATCHES.findIndex(x => x.key === key);
+    const pt = PATCHES[i];
+    patch = i + 1;
+    if (pt.key) page.dataset.patch = pt.key; else delete page.dataset.patch;
+    patchNote(pt);
+    const chip = document.querySelector('.cr-role[data-patch]');
+    if (chip) {
+      const r = chip.getBoundingClientRect();
+      sparks(r.left + r.width / 2, r.top + r.height / 2, 34, { colors: palOf('#c23cff'), speed: 5, size: 1.6 });
+    }
+  };
+  document.querySelector('.cr-role[data-patch]')?.addEventListener('click', () => applyPatch());
+  let typed4 = '';
+  const onPatchKey = ev => {
+    if (ev.target.closest?.('input, textarea')) return;
+    typed4 = (typed4 + (ev.key || '').toLowerCase()).slice(-4);
+    if (typed4 === 'nerf' || typed4 === 'buff') { applyPatch(typed4); typed4 = ''; }
+  };
+  addEventListener('keydown', onPatchKey);
+  cleanupFns.push(() => { removeEventListener('keydown', onPatchKey); document.querySelector('.cr-patch')?.remove(); });
   // An easter egg on the maker's card: click him 7 times fast, or type "f3", and the game's debug screen opens on him,
   // hitbox and all.
   const mk = document.querySelector('.cr-maker'), mkStage = mk?.querySelector('.mstage');

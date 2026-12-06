@@ -697,7 +697,7 @@ export const CREDITS = {
     title: L('Here since day one', 'Qui dal primo giorno'),
     text: L('Balanced everything — and back then, everything needed it. Tested it all before anyone else had to suffer through it, gave half the ideas, and co-made Eclissi. If a fight feels fair, that was him.',
             'Ha bilanciato tutto — e all\'inizio tutto ne aveva bisogno. Ha provato ogni cosa prima che toccasse agli altri soffrirci, ha dato metà delle idee e ha fatto Eclissi insieme a ukingl_isback. Se uno scontro sembra giusto, è merito suo.'),
-    roles: [L('Day one', 'Dal giorno uno'), L('Balancer', 'Bilanciamento'), L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore'), L('Co-made Eclissi', 'Co-autore di Eclissi')],
+    roles: [L('Day one', 'Dal giorno uno'), { patch: true, ...L('Balancer', 'Bilanciamento') }, L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore'), L('Co-made Eclissi', 'Co-autore di Eclissi')],
   },
   eclissi: {
     name: 'Eclissi',
@@ -709,7 +709,9 @@ export const CREDITS = {
   },
   crew: [
     { ign: 'LuckyFirstGold', c: '#ffc933', fx: 'gold',
-      roles: [L('Honorable member', 'Membro d\'onore'), { yt: true, ...L('YouTuber', 'YouTuber') }] },
+      roles: [L('Honorable member', 'Membro d\'onore'), { yt: true, ...L('YouTuber', 'YouTuber') }],
+      // easter egg: click him 5 times fast and he turns into his other name (it has no skin of its own: sajgonek27's is worn)
+      alt: { name: 'HallowAngel32', skin: 'sajgonek27', c: '#ff3b4e', fx: 'feathers' } },
     { ign: 'Keibongo', c: '#d2601a', fx: 'pixels',
       roles: [L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore')] },
     { ign: 'ukingl_isback', c: '#ff8a1f', fx: 'embers',
