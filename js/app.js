@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261206b';
-import { initFx, mountFx, sparks } from './fx.js?v=20261206b';
+} from './data.js?v=20261206c';
+import { initFx, mountFx, sparks } from './fx.js?v=20261206c';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -871,16 +871,25 @@ PAGES.notfound = () => `
 
 // ── Page behaviour ───────────────────────────────────────────────────────────
 // ── Credits: everyone in 3D, built from their own Minecraft skin ─────────────
-// The skin is looked up by in-game name (mc-heads, then minotar), so a new skin shows up by itself.
-const SKIN_SRC = [n => `https://mc-heads.net/skin/${encodeURIComponent(n)}`, n => `https://minotar.net/skin/${encodeURIComponent(n)}`];
+// The skin is looked up by in-game name, so a new skin shows up by itself. First Mojang's own skin and arm model
+// (through playerdb, which a browser may read); then minotar and mc-heads, guessing thin arms from the empty pixels.
 const skins = {};
+const loadImg = url => { const img = new Image(); img.crossOrigin = 'anonymous'; img.src = url; return img.decode().then(() => img); };
 function loadSkin(ign) {
   return skins[ign] ??= (async () => {
-    for (const src of SKIN_SRC) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.src = src(ign);
-      try { await img.decode(); } catch { continue; }
+    try {
+      const res = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(ign)}`);
+      const p = (await res.json())?.data?.player;
+      const prop = p?.properties?.find(x => x.name === 'textures');
+      const skin = prop && JSON.parse(atob(prop.value)).textures?.SKIN;
+      if (skin?.url) {
+        const img = await loadImg(skin.url.replace(/^http:/, 'https:'));
+        return { url: img.src, slim: skin.metadata?.model === 'slim', legacy: img.naturalHeight === 32 };
+      }
+    } catch { /* try the others */ }
+    for (const url of [`https://minotar.net/skin/${encodeURIComponent(ign)}`, `https://mc-heads.net/skin/${encodeURIComponent(ign)}`]) {
+      let img;
+      try { img = await loadImg(url); } catch { continue; }
       const legacy = img.naturalHeight === 32;
       let slim = false;
       try { // thin ("Alex") arms leave these pixels empty
@@ -888,7 +897,7 @@ function loadSkin(ign) {
         const x = c.getContext('2d'); x.drawImage(img, 0, 0);
         slim = !legacy && x.getImageData(54, 20, 1, 1).data[3] === 0 && x.getImageData(55, 31, 1, 1).data[3] === 0;
       } catch { /* unreadable: wide arms */ }
-      return { url: img.src, slim, legacy };
+      return { url, slim, legacy };
     }
     return null;
   })();
@@ -978,7 +987,7 @@ PAGES.credits = () => {
           <div class="cr-roles">${p.roles.map(roleChip).join('')}</div>
         </article>`).join('')}
     </div>`)}
-  <p class="muted tiny cr-skins">${esc(t(L('Skins from mc-heads.net, looked up by in-game name.', 'Skin da mc-heads.net, cercate per nome in gioco.')))}</p>
+  <p class="muted tiny cr-skins">${esc(t(L('Skins straight from Minecraft, looked up by in-game name.', 'Skin direttamente da Minecraft, cercate per nome in gioco.')))}</p>
 `;
 };
 

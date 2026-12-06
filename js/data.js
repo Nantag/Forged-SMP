@@ -688,7 +688,7 @@ export const CREDITS = {
   crew: [
     { ign: 'LuckyFirstGold', c: '#ffc933', fx: 'gold',
       roles: [L('Honorable member', 'Membro d\'onore'), { yt: true, ...L('YouTuber', 'YouTuber') }] },
-    { ign: 'Keibongo', c: '#35f2e0', fx: 'pixels',
+    { ign: 'Keibongo', c: '#d2601a', fx: 'pixels',
       roles: [L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore')] },
     { ign: 'ItsSt4rDust', c: '#c23cff', fx: 'stardust',
       roles: [L('QoL tester', 'Tester QoL'), L('Balancer', 'Bilanciamento'), L('Concept giver', 'Ideatore')] },

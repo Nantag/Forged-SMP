@@ -795,6 +795,7 @@ kbd { background: var(--panel2); border: 1px solid var(--line2); border-bottom-w
 .mstage.ready .mfig { opacity: 1; }
 .mf { position: absolute; left: 0; top: 0; background-image: var(--skin); background-repeat: no-repeat;
   background-size: calc(64 * var(--s)) calc(var(--sh) * var(--s)); image-rendering: pixelated; backface-visibility: hidden; }
+.mb:not(.out) > .mf { background-color: #000; } /* the game draws the base layer solid */
 .mb:not(.out) > .side { filter: brightness(.8); }
 .mb:not(.out) > .back { filter: brightness(.88); }
 .mb:not(.out) > .bottom { filter: brightness(.6); }
