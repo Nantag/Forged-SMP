@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207e';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207e';
+} from './data.js?v=20261207f';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207f';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -1513,7 +1513,87 @@ MOUNT.credits = () => {
 
 // Something under the snow. About one wrong address in five (or one that goes looking) and the 404 doesn't stay one:
 // it gets cold, it snows, the floor cracks and the page falls through. Never named, never explained.
+// /null (or /null.html, which 404.html sends here as #/null.html). The site forgets its words one by one, and someone
+// with no name joins. He stands far off in the dark and turns his head to follow the cursor. Go near him and he's gone,
+// and the words come back. All but the tab's title.
+function nullSkin() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0b0b0d';
+  g.fillRect(0, 0, 64, 64);
+  [[32, 0, 32, 16], [0, 32, 56, 16], [0, 48, 16, 16], [48, 48, 16, 16]].forEach(([x, y, w, h]) => g.clearRect(x, y, w, h)); // no outer layer
+  g.fillStyle = '#ffffff';
+  g.fillRect(9, 12, 2, 1); g.fillRect(13, 12, 2, 1); // the eyes
+  return { url: c.toDataURL(), slim: false, legacy: false };
+}
+function nullEgg() {
+  const box = document.querySelector('.page-notfound .notfound'), h1 = box?.querySelector('h1');
+  if (!h1) return;
+  const timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  // every word on the page, the header and footer too
+  const words = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.nodeValue.trim() && !n.parentElement.closest('script, style, #toast, .notfound h1') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+  });
+  while (walk.nextNode()) words.push([walk.currentNode, walk.currentNode.nodeValue]);
+  for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
+  const set = ([n, orig], v) => {
+    n.nodeValue = v ? orig.replace(/\S[\s\S]*\S|\S/, 'null') : orig;
+    if (n.parentElement?.dataset.text != null) n.parentElement.dataset.text = n.nodeValue.trim();
+  };
+  const head = v => { h1.textContent = h1.dataset.text = v; h1.classList.remove('null-flip'); void h1.offsetWidth; h1.classList.add('null-flip'); };
+  let onMove = null, gone = false;
+  const restoreAll = () => { words.forEach(w => set(w, false)); };
+  cleanupFns.push(() => {
+    timers.forEach(clearTimeout);
+    if (onMove) { removeEventListener('pointermove', onMove); removeEventListener('pointerdown', onMove); }
+    restoreAll();
+    document.body.classList.remove('null-on');
+    document.querySelectorAll('.null-fig, .null-chat, .null-dark').forEach(e => e.remove());
+  });
+  later(1400, () => { head('null'); document.title = 'null'; });
+  later(2600, () => {
+    document.body.insertAdjacentHTML('beforeend', '<div class="null-dark" aria-hidden="true"></div>');
+    requestAnimationFrame(() => document.body.classList.add('null-on'));
+  });
+  const step = Math.max(25, Math.min(110, 4200 / Math.max(1, words.length)));
+  words.forEach((w, i) => later(3200 + i * step, () => set(w, true)));
+  const arrive = 3200 + words.length * step + 900;
+  later(arrive, () => {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="mc-chat null-chat" role="log" aria-live="polite"><div class="mc-lines"><p class="join">null joined the game</p></div></div>
+      <div class="mstage ready null-fig" style="--c:#000;--fh:96px" data-s="3" aria-hidden="true">
+        <div class="mturn"><div class="mlook"><div class="mjump">${skinModel(nullSkin(), 3)}</div></div></div>
+      </div>`);
+    const fig = document.querySelector('.null-fig');
+    fig.classList.add('looking');
+    onMove = ev => {
+      if (gone) return;
+      const r = fig.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height * .3);
+      fig.style.setProperty('--hy', `${Math.max(-55, Math.min(55, dx / 6)).toFixed(1)}deg`);
+      fig.style.setProperty('--hx', `${Math.max(-30, Math.min(30, -dy / 8)).toFixed(1)}deg`);
+      if (Math.hypot(dx, dy) < 190) leave();
+    };
+    addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('pointerdown', onMove, { passive: true });
+    later(26000, leave);
+  });
+  const leave = () => {
+    if (gone) return;
+    gone = true;
+    document.querySelector('.null-fig')?.remove(); // no smoke, no sound: just not there any more
+    document.querySelector('.null-chat .mc-lines')?.insertAdjacentHTML('beforeend', '<p class="join">null left the game</p>');
+    document.body.classList.remove('null-on');
+    [...words].reverse().forEach((w, i) => later(700 + i * step * .5, () => set(w, false)));
+    later(700 + words.length * step * .5 + 400, () => head('404'));
+    later(6000, () => document.querySelector('.null-chat')?.classList.add('out'));
+    later(7000, () => document.querySelectorAll('.null-chat, .null-dark').forEach(e => e.remove()));
+  };
+}
 MOUNT.notfound = () => {
+  if (/^#\/null(\.html?)?\/?$/i.test(location.hash || '')) { nullEgg(); return; }
   const hash = (location.hash || '').toLowerCase();
   if (!(Math.random() < .2 || /under|below|beneath|down|snow/.test(hash))) return;
   const page = document.querySelector('.page-notfound'), box = page?.querySelector('.notfound');

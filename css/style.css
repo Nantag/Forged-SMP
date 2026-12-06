@@ -1144,3 +1144,18 @@ body:has(.page-notfound.uw-fall) .uw-void { opacity: 1; transition-delay: 0s; }
   -webkit-text-stroke: 2px #3a1400; paint-order: stroke fill; text-shadow: 3px 3px 0 #6b2300, 0 0 22px #ff8a1f; }
 .mc-smash-txt span { display: block; margin-top: .45rem; font: .78rem var(--mono); color: #ffd9b0; text-shadow: 1px 1px 0 #000; }
 @keyframes mc-smash-txt { 0% { opacity: 0; scale: 2.6; } 12% { opacity: 1; scale: 1; } 78% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; translate: -50% -24px; } }
+
+/* /null: the words go, the lights go, someone stands far off and watches */
+.notfound h1.null-flip { animation: null-flip .5s steps(5); }
+@keyframes null-flip { 0% { opacity: 0; translate: -6px 0; } 40% { opacity: 1; translate: 4px 0; filter: invert(1); } 60% { opacity: .3; } 100% { opacity: 1; translate: 0 0; } }
+.null-dark { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity 3s ease;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0,0,0,.25), rgba(0,0,0,.92)); }
+body.null-on .null-dark { opacity: 1; }
+body > .topbar, #app, #footer { transition: filter 3s ease; }
+body.null-on > .topbar, body.null-on #app, body.null-on #footer { filter: grayscale(1) brightness(.75); }
+.null-fig { position: fixed; right: 9vw; bottom: 12vh; z-index: 41; width: 120px; cursor: default; pointer-events: none; filter: brightness(.85) blur(.3px); }
+.null-fig .mturn { animation: none; transform: rotateY(-22deg); }
+.null-fig .p-arm-r > .mpr, .null-fig .p-arm-l > .mpr { animation: none; }
+.null-fig .p-head > .mpr { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.null-chat { z-index: 71; }
+.mc-lines .join { color: #ffff55; }
