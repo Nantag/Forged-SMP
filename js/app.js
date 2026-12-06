@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261206e';
-import { initFx, mountFx, sparks } from './fx.js?v=20261206e';
+} from './data.js?v=20261206f';
+import { initFx, mountFx, sparks } from './fx.js?v=20261206f';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -586,6 +586,7 @@ const TEX = {
   'Phoenix Feather': 'feather', 'Wifi Crafting Table / Ender Chest': 'crafting_table',
   'Wifi Portal': 'flint_and_steel', 'Tracker': 'compass', 'Sight Vial': 'spyglass', 'Super Bundle': 'bundle', 'Bedrock Drill': 'observer',
   'Landmine': 'tnt', 'Fake Trapper': 'iron_shovel',
+  'Alba': 'alba', 'Tramonto': 'tramonto', 'Eclissi': 'eclissi', 'Polvere di Stelle': 'polvere_di_stelle', 'Stella Cadente': 'stella_cadente', "Sigillo dell'Eclissi": 'sigillo_eclissi',
   'Riftborn Helmet': 'riftborn_helmet', 'Riftborn Chestplate': 'riftborn_chestplate', 'Riftborn Leggings': 'riftborn_leggings',
   'Riftborn Boots': 'riftborn_boots', 'Riftborn Sword': 'riftborn_sword', 'Riftborn Axe': 'riftborn_axe', 'Riftborn Pickaxe': 'riftborn_pickaxe',
   'Helmet': 'diamond_helmet', 'Chestplate': 'diamond_chestplate', 'Leggings': 'diamond_leggings', 'Boots': 'diamond_boots',
@@ -958,7 +959,8 @@ PAGES.credits = () => {
 
   <section class="block">
     <article class="card cr-card cr-maker" style="--c:${m.c}">
-      ${stage(m, 8, 22, '<div class="mrays" aria-hidden="true"></div><div class="mring" aria-hidden="true"><i></i><i></i><i></i><i></i></div>')}
+      ${stage(m, 8, 22, '<div class="mrays" aria-hidden="true"></div><div class="mring" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="mhit" aria-hidden="true"><i></i></div>')}
+      <pre class="mf3" aria-hidden="true"></pre>
       <div class="cr-info">
         <p class="eyebrow">${esc(t(L('The maker', 'Il creatore')))}</p>
         <h2>${crName(m)}</h2>
@@ -998,7 +1000,6 @@ PAGES.credits = () => {
           <div class="cr-roles">${p.roles.map(roleChip).join('')}</div>
         </article>`).join('')}
     </div>`)}
-  <p class="muted tiny cr-skins">${esc(t(L('Skins straight from Minecraft, looked up by in-game name.', 'Skin direttamente da Minecraft, cercate per nome in gioco.')))}</p>
 `;
 };
 
@@ -1061,6 +1062,52 @@ MOUNT.credits = () => {
     ec.addEventListener('click', boom);
     ec.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); boom(); } });
   });
+  // An easter egg on the maker's card: click him 7 times fast, or type "f3", and the game's debug screen opens on him,
+  // hitbox and all.
+  const mk = document.querySelector('.cr-maker'), mkStage = mk?.querySelector('.mstage');
+  if (mk && mkStage) {
+    const f3 = mk.querySelector('.mf3');
+    let clicks = [], off;
+    const debug = () => {
+      const on = !mk.classList.contains('debug');
+      mk.classList.toggle('debug', on);
+      clearTimeout(off);
+      if (!on) return;
+      f3.textContent = [
+        'Minecraft 26.2 (forged-smp/nantag)',
+        `${Math.round(55 + Math.random() * 90)} fps T: inf vsync`,
+        '',
+        'XYZ: 0.000 / 64.00000 / 0.000',
+        'Facing: you (Towards the screen)',
+        'Biome: forged:the_workshop',
+        '',
+        'Plugins: 40+ loaded, all written by him',
+        'Bugs: 0 (known)  Fixed: lots',
+        'Sleep: unloaded',
+        'Coffee: ███████░░░ 70%',
+        '',
+        'Targeted Entity',
+        'minecraft:player  nantag',
+        '#op  #maker  #still_up',
+      ].join(String.fromCharCode(10));
+      const r = mkStage.getBoundingClientRect();
+      sparks(r.left + r.width / 2, r.top + r.height / 2, 30, { colors: ['#ffffff', '#cfcfcf', '#7dffb4', '#1f9d55'], speed: 5, size: 1.5 });
+      off = setTimeout(() => mk.classList.remove('debug'), 15000);
+    };
+    mkStage.addEventListener('click', () => {
+      const now = Date.now();
+      clicks = clicks.filter(c => now - c < 2500).concat(now);
+      if (clicks.length >= 7) { clicks = []; debug(); }
+    });
+    let typed = '';
+    const onKey = ev => {
+      if (ev.target.closest?.('input, textarea')) return;
+      typed = (typed + (ev.key || '').toLowerCase()).slice(-2);
+      if (typed === 'f3' || ev.key === 'F3') { if (ev.key === 'F3') ev.preventDefault(); typed = ''; debug(); }
+    };
+    addEventListener('keydown', onKey);
+    cleanupFns.push(() => { removeEventListener('keydown', onKey); clearTimeout(off); });
+  }
 };
 
 MOUNT.rift = () => {
@@ -1210,7 +1257,7 @@ const itemIcon = (emoji, name) => TEX[texName(name)]
   ? `<div class="item-icon has-tex" data-inspect="item" role="button" tabindex="0" aria-label="${esc(name)}">${ico(emoji, name, 48)}</div>`
   : `<div class="item-icon" aria-hidden="true">${emoji}</div>`;
 const ITEM_COLOR = [[/^Riftborn/, '#b56cff'], [/^Starsteel/, '#8fd8ff'], [/Gem Shard|Gem Cluster/, '#ff5fa2'],
-  [/Rift Core|Rift Key/, '#35f2e0'], [/Potion|Splash|Catalyst/, '#ff6fd0'], [/Phoenix/, '#ff7a1a']];
+  [/Rift Core|Rift Key/, '#35f2e0'], [/^Alba/, '#ffd27a'], [/^Tramonto/, '#8a5cff'], [/Eclissi|Polvere|Stella Cadente/, '#c23cff'], [/Potion|Splash|Catalyst/, '#ff6fd0'], [/Phoenix/, '#ff7a1a']];
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const mixHex = (c, w, k) => '#' + hex(c).map((v, i) => Math.round(v + ((w ? 255 : 0) - v) * k).toString(16).padStart(2, '0')).join('');
 const palOf = c => ['#ffffff', mixHex(c, 1, .55), c, c, mixHex(c, 0, .35)];
