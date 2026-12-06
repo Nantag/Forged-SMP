@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207a';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207a';
+} from './data.js?v=20261207b';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207b';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -1019,23 +1019,40 @@ async function fillStage(st, ign) {
   requestAnimationFrame(() => st.classList.add('ready'));
   return true;
 }
-// The stardust easter egg: the Balancer tag (or typing "nerf" / "buff") patches everyone on the page.
-const PATCHES = [
-  { key: 'nerf', title: 'PATCH 3.0.1', lines: [L('Everyone: −45% size.', 'Tutti: −45% di taglia.'), L('Way too strong.', 'Decisamente troppo forti.')], by: L('Balanced by ItsSt4rDust', 'Bilanciato da ItsSt4rDust') },
-  { key: 'buff', title: 'PATCH 3.0.2', lines: [L('Everyone: +45% size.', 'Tutti: +45% di taglia.'), L('Overcorrected.', 'Corretto un po\' troppo.')], by: L('Rebalanced by ItsSt4rDust', 'Ribilanciato da ItsSt4rDust') },
-  { key: '', title: 'HOTFIX 3.0.3', lines: [L('Everything reverted.', 'Tutto ripristinato.')], by: L('"It\'s fine now." — ItsSt4rDust', '"Ora va bene." — ItsSt4rDust') },
+// The stardust easter egg, and the meme behind it: in season 1, nantag's fix for an overpowered ability was a counter
+// that was even more overpowered. Then ItsSt4rDust showed up. The Balancer tag (or typing "buff") plays it out;
+// typing "nerf" is the hotfix on its own.
+const ESCALATION = [
+  { size: 'b1', who: 'nantag', c: '#1f9d55', title: 'S1 · PATCH 1.0.1',
+    lines: [L('An ability is too strong.', 'Un\'abilità è troppo forte.'), L('Fix: added a counter to it. The counter is stronger.', 'Fix: aggiunto un counter. Il counter è più forte.')] },
+  { size: 'b2', who: 'nantag', c: '#1f9d55', title: 'S1 · PATCH 1.0.2',
+    lines: [L('The counter is too strong.', 'Il counter è troppo forte.'), L('Fix: added a counter to the counter. It one-shots.', 'Fix: aggiunto un counter al counter. Shotta.')] },
+  { size: 'b3', who: 'nantag', c: '#ff3b4e', title: 'S1 · PATCH 1.0.3',
+    lines: [L('Everything counters everything.', 'Tutto fa da counter a tutto.'), L('Everyone one-shots everyone.', 'Tutti shottano tutti.'), L('Working as intended.', 'Funziona come previsto.')] },
+  { size: '', who: 'ItsSt4rDust', c: '#c23cff', title: 'HOTFIX 1.0.4',
+    lines: [L('ItsSt4rDust joined the game.', 'ItsSt4rDust è entrato in gioco.'), L('Everything nerfed. Balanced.', 'Tutto nerfato. Bilanciato.'), L('"Please stop adding counters."', '"Per favore smettila di aggiungere counter."')] },
 ];
+const MEME = {
+  maker: [L('Ability too OP?', 'Abilità troppo OP?'), L('Make an even more OP counter', 'Fai un counter ancora più OP')],
+  star: [L('And that\'s why', 'Ed ecco perché'), L('ItsSt4rDust is the balancer', 'ItsSt4rDust fa il bilanciamento')],
+};
+const NERF = { size: 'nerf', who: 'ItsSt4rDust', c: '#c23cff', title: 'HOTFIX', lines: [L('Everyone: −45% size.', 'Tutti: −45% di taglia.'), L('Way too strong.', 'Decisamente troppo forti.')] };
 function patchNote(pt) {
   document.querySelector('.cr-patch')?.remove();
   const el = document.createElement('div');
   el.className = 'cr-patch';
+  el.style.setProperty('--c', pt.c);
   el.setAttribute('role', 'status');
-  el.innerHTML = `<b>${esc(pt.title)}</b>${pt.lines.map(l => `<span>${esc(t(l))}</span>`).join('')}<i>${esc(t(pt.by))}</i>`;
+  el.innerHTML = `<b>${esc(pt.title)}</b>${pt.lines.map(l => `<span>${esc(t(l))}</span>`).join('')}<i>— ${esc(pt.who)}</i>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('in'));
-  setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 400); }, 5200);
+  return el;
 }
-
+// Top text, bottom text, over a card.
+function memeOn(card, [top, bottom]) {
+  card.querySelector('.cr-meme')?.remove();
+  card.insertAdjacentHTML('beforeend', `<div class="cr-meme" aria-hidden="true"><b>${esc(t(top))}</b><b>${esc(t(bottom))}</b></div>`);
+}
 MOUNT.credits = () => {
   document.querySelectorAll('.mstage').forEach(st => fillStage(st, st.dataset.ign));
   // they look at the cursor
@@ -1117,30 +1134,60 @@ MOUNT.credits = () => {
     });
     cleanupFns.push(() => clearTimeout(back));
   });
-  // ItsSt4rDust's easter egg: the Balancer tag, or typing "nerf" / "buff", patches everyone on the page.
+  // ItsSt4rDust's easter egg: the Balancer tag (or typing "buff") plays season 1's balancing, "nerf" is the hotfix.
   const page = document.querySelector('.page-credits');
-  let patch = 0;
-  const applyPatch = key => {
-    const i = key == null ? patch % PATCHES.length : PATCHES.findIndex(x => x.key === key);
-    const pt = PATCHES[i];
-    patch = i + 1;
-    if (pt.key) page.dataset.patch = pt.key; else delete page.dataset.patch;
-    patchNote(pt);
-    const chip = document.querySelector('.cr-role[data-patch]');
-    if (chip) {
-      const r = chip.getBoundingClientRect();
-      sparks(r.left + r.width / 2, r.top + r.height / 2, 34, { colors: palOf('#c23cff'), speed: 5, size: 1.6 });
-    }
+  let timers = [], playing = false;
+  const clearEgg = () => {
+    timers.forEach(clearTimeout); timers = [];
+    document.querySelectorAll('.cr-meme, .cr-patch').forEach(el => el.remove());
+    page.classList.remove('quake1', 'quake2', 'quake3');
+    playing = false;
   };
-  document.querySelector('.cr-role[data-patch]')?.addEventListener('click', () => applyPatch());
+  const puff = (sel, c) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    sparks(r.left + r.width / 2, r.top + r.height / 2, 40, { colors: palOf(c), speed: 6, size: 1.8 });
+  };
+  const step = pt => {
+    if (pt.size) page.dataset.patch = pt.size; else delete page.dataset.patch;
+    page.classList.remove('quake1', 'quake2', 'quake3');
+    if (pt.size && pt.size !== 'nerf') { void page.offsetWidth; page.classList.add('quake' + pt.size.slice(1)); }
+    patchNote(pt);
+  };
+  const escalate = () => {
+    if (playing) return;
+    clearEgg();
+    playing = true;
+    const maker = document.querySelector('.cr-maker'), star = document.querySelector('.cr-star');
+    memeOn(maker, MEME.maker);
+    ESCALATION.forEach((pt, i) => timers.push(setTimeout(() => {
+      step(pt);
+      if (pt.who === 'ItsSt4rDust') { memeOn(star, MEME.star); puff('.cr-role[data-patch]', pt.c); }
+      else puff('.cr-maker .mstage', pt.c);
+    }, 300 + i * 2600)));
+    timers.push(setTimeout(() => {
+      document.querySelectorAll('.cr-meme, .cr-patch').forEach(el => el.classList.add('out'));
+      timers.push(setTimeout(clearEgg, 500));
+    }, 300 + ESCALATION.length * 2600 + 3200));
+  };
+  const nerf = () => {
+    clearEgg();
+    step(NERF);
+    puff('.cr-role[data-patch]', NERF.c);
+    timers.push(setTimeout(() => { delete page.dataset.patch; document.querySelector('.cr-patch')?.classList.add('out'); }, 4000));
+    timers.push(setTimeout(clearEgg, 4500));
+  };
+  document.querySelector('.cr-role[data-patch]')?.addEventListener('click', escalate);
   let typed4 = '';
   const onPatchKey = ev => {
     if (ev.target.closest?.('input, textarea')) return;
     typed4 = (typed4 + (ev.key || '').toLowerCase()).slice(-4);
-    if (typed4 === 'nerf' || typed4 === 'buff') { applyPatch(typed4); typed4 = ''; }
+    if (typed4 === 'buff') { typed4 = ''; escalate(); }
+    else if (typed4 === 'nerf') { typed4 = ''; nerf(); }
   };
   addEventListener('keydown', onPatchKey);
-  cleanupFns.push(() => { removeEventListener('keydown', onPatchKey); document.querySelector('.cr-patch')?.remove(); });
+  cleanupFns.push(() => { removeEventListener('keydown', onPatchKey); clearEgg(); });
   // An easter egg on the maker's card: click him 7 times fast, or type "f3", and the game's debug screen opens on him,
   // hitbox and all.
   const mk = document.querySelector('.cr-maker'), mkStage = mk?.querySelector('.mstage');

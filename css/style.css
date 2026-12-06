@@ -793,7 +793,9 @@ kbd { background: var(--panel2); border: 1px solid var(--line2); border-bottom-w
 .mfig, .mp, .mpr, .mb { position: absolute; left: 0; top: 0; width: 0; height: 0; }
 .mfig { opacity: 0; transition: opacity .6s, scale .8s cubic-bezier(.3,1.6,.5,1); }
 .page-credits[data-patch="nerf"] .mfig { scale: .55; }
-.page-credits[data-patch="buff"] .mfig { scale: 1.45; }
+.page-credits[data-patch="b1"] .mfig { scale: 1.2; }
+.page-credits[data-patch="b2"] .mfig { scale: 1.5; }
+.page-credits[data-patch="b3"] .mfig { scale: 1.9; }
 .mstage.ready .mfig { opacity: 1; }
 .mf { position: absolute; left: 0; top: 0; background-image: var(--skin); background-repeat: no-repeat;
   background-size: calc(64 * var(--s)) calc(var(--sh) * var(--s)); image-rendering: pixelated; backface-visibility: hidden; }
@@ -975,9 +977,24 @@ kbd { background: var(--panel2); border: 1px solid var(--line2); border-bottom-w
 .cr-role[data-patch] { cursor: pointer; transition: box-shadow .2s, background .2s; }
 .cr-role[data-patch]:hover { box-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 22%, transparent); }
 .cr-patch { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 60; display: grid; gap: .15rem; min-width: 220px; padding: .8rem 1rem;
-  font: 13px/1.45 var(--mono); color: var(--text); background: rgba(19,17,26,.94); border: 1px solid #c23cff; border-radius: 10px;
-  box-shadow: 0 0 24px rgba(194,60,255,.35), 0 12px 30px rgba(0,0,0,.5); opacity: 0; translate: 0 16px; transition: opacity .3s, translate .3s; }
+  font: 13px/1.45 var(--mono); color: var(--text); background: rgba(19,17,26,.94); border: 1px solid var(--c, #c23cff); border-radius: 10px;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--c, #c23cff) 40%, transparent), 0 12px 30px rgba(0,0,0,.5); opacity: 0; translate: 0 16px; transition: opacity .3s, translate .3s; }
 .cr-patch.in { opacity: 1; translate: 0 0; }
-.cr-patch b { color: #e7a6ff; letter-spacing: .08em; }
-.cr-patch span::before { content: '• '; color: #c23cff; }
+.cr-patch.out { opacity: 0; translate: 0 16px; }
+.cr-patch b { color: color-mix(in srgb, var(--c, #c23cff) 55%, #fff); letter-spacing: .08em; }
+.cr-patch span::before { content: '• '; color: var(--c, #c23cff); }
 .cr-patch i { color: var(--muted); font-size: 12px; margin-top: .2rem; }
+
+/* the meme: top text, bottom text, over a card; the page shakes harder at every patch */
+.cr-meme { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: .6rem 1rem; pointer-events: none; text-align: center; animation: cr-meme-in .35s cubic-bezier(.3,1.5,.5,1); transition: opacity .4s; }
+.cr-meme.out { opacity: 0; }
+.cr-meme b { font: 400 clamp(1.5rem, 4.2vw, 2.7rem)/1.05 Impact, Haettenschweiler, 'Arial Narrow Bold', var(--display); text-transform: uppercase;
+  color: #fff; letter-spacing: .02em; -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 0 3px 0 #000, 0 0 18px rgba(0,0,0,.6); }
+@keyframes cr-meme-in { from { opacity: 0; scale: 1.25; } to { opacity: 1; scale: 1; } }
+@keyframes cr-quake-page { 0%, 100% { translate: 0 0; } 20% { translate: calc(var(--q) * -1) calc(var(--q) * .5); } 40% { translate: var(--q) calc(var(--q) * -.6); }
+  60% { translate: calc(var(--q) * -.7) calc(var(--q) * -.3); } 80% { translate: calc(var(--q) * .5) var(--q); } }
+.page-credits.quake1 { --q: 2px; animation: cr-quake-page .4s steps(2) 2; }
+.page-credits.quake2 { --q: 5px; animation: cr-quake-page .35s steps(2) 4; }
+.page-credits.quake3 { --q: 9px; animation: cr-quake-page .3s steps(2) 8; }
+.page-credits.quake3 .cr-card { box-shadow: 0 0 0 1px rgba(255,59,78,.5), 0 0 30px rgba(255,59,78,.25); }
