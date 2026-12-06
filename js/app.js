@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207i';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207i';
+} from './data.js?v=20261207j';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207j';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -1008,7 +1008,7 @@ PAGES.credits = () => {
         ${CREDITS.thanks.order.map((ign, i) => {
           const p = [m, st, ...CREDITS.crew].find(x => x.ign === ign), [kind, item] = THANKS_POSE[ign];
           return `<div class="cr-thanks-p ty-${kind}" style="--c:${p.c};--i:${i}"${item ? ` data-item="${item}"` : ''}>
-            <p class="cr-say"><b>&lt;${esc(ign)}&gt;</b> ${esc(t(CREDITS.thanks.say[ign]))}</p>
+            ${CREDITS.thanks.say[ign] ? `<p class="cr-say"><b>&lt;${esc(ign)}&gt;</b> ${esc(t(CREDITS.thanks.say[ign]))}</p>` : ''}
             ${stage(p, 5, 8)}${crName(p)}
           </div>`;
         }).join('')}

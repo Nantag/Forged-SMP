@@ -1294,9 +1294,9 @@ body.null-on > .topbar, body.null-on #app, body.null-on #footer { filter: graysc
 .cr-thanks-p .mturn { animation-duration: 9s; }
 .cr-say { position: absolute; top: 0; left: 50%; z-index: 3; margin: 0; padding: .3rem .55rem; max-width: 210px; translate: -50% 0;
   font: 12px/1.35 var(--mono); color: #fff; text-shadow: 1px 1px 0 #3f3f3f; background: rgba(0,0,0,.6); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  opacity: 0; animation: ty-say 10s ease-out infinite; animation-delay: calc(var(--i) * 2s); width: max-content; max-width: min(200px, 100%); }
+  opacity: 0; animation: ty-say 7s ease-out 1s infinite; width: max-content; max-width: min(200px, 100%); }
 .cr-say b { color: var(--c); font-weight: 700; }
-@keyframes ty-say { 0% { opacity: 0; translate: -50% 6px; } 2%, 17% { opacity: 1; translate: -50% 0; } 20%, 100% { opacity: 0; translate: -50% -4px; } }
+@keyframes ty-say { 0% { opacity: 0; translate: -50% 6px; } 4%, 62% { opacity: 1; translate: -50% 0; } 68%, 100% { opacity: 0; translate: -50% -4px; } }
 .ty-wave .p-arm-r > .mpr { animation: ty-wave 6s ease-in-out infinite; }
 @keyframes ty-wave { 0%, 8%, 52%, 100% { transform: rotateZ(4deg); } 14%, 26%, 38% { transform: rotateZ(158deg); } 20%, 32%, 44% { transform: rotateZ(126deg); } }
 .ty-bow .mjump { transform-origin: 0 calc(var(--fh) / 2); animation: ty-bow 6s ease-in-out infinite; }
