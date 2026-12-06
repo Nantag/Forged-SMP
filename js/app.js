@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261206d';
-import { initFx, mountFx, sparks } from './fx.js?v=20261206d';
+} from './data.js?v=20261206e';
+import { initFx, mountFx, sparks } from './fx.js?v=20261206e';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -983,7 +983,7 @@ PAGES.credits = () => {
     <article class="card cr-card cr-duo">
       <div class="cr-duo-row">
         <div class="cr-duo-p" style="--base:28deg">${stage(e.by[0], 6, 16)}${crName(e.by[0])}</div>
-        <div class="eclipse" aria-hidden="true"><div class="eclipse-moon"></div></div>
+        <div class="eclipse" role="button" tabindex="0" aria-label="${esc(e.name)}"><div class="eclipse-moon"></div><i class="eclipse-wave"></i><i class="eclipse-wave"></i><i class="eclipse-wave"></i></div>
         <div class="cr-duo-p" style="--base:-28deg">${stage(e.by[1], 6, 16)}${crName(e.by[1])}</div>
       </div>
       <p class="cr-duo-text"><b>${esc(e.name)}</b> — ${esc(t(e.text))}</p>
@@ -1043,6 +1043,23 @@ MOUNT.credits = () => {
   document.querySelectorAll('.mstage').forEach(st => {
     st.addEventListener('click', () => hit(st));
     st.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); hit(st); } });
+  });
+  // the eclipse: it pulls in, then flares out in both colours, shakes the card and throws both of them up
+  document.querySelectorAll('.eclipse').forEach(ec => {
+    const card = ec.closest('.cr-duo');
+    const boom = () => {
+      [ec, card].forEach(el => el.classList.remove('boom'));
+      void ec.offsetWidth;
+      [ec, card].forEach(el => el.classList.add('boom'));
+      setTimeout(() => {
+        const r = ec.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        sparks(x, y, 45, { colors: palOf('#c23cff'), speed: 9, lift: .4, size: 2.2, gravity: .05 });
+        sparks(x, y, 45, { colors: palOf('#ff8a1f'), speed: 9, lift: .4, size: 2.2, gravity: .05 });
+        card.querySelectorAll('.mstage').forEach(hit);
+      }, 260);
+    };
+    ec.addEventListener('click', boom);
+    ec.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); boom(); } });
   });
 };
 
