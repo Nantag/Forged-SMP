@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207g';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207g';
+} from './data.js?v=20261207h';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207h';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -1137,6 +1137,7 @@ MOUNT.credits = () => {
     const swap = async toAlt => {
       if (busy) return;
       busy = true;
+      endIdle(st);
       clearTimeout(back);
       card.classList.add('glitching');
       await new Promise(r => setTimeout(r, 420));
@@ -1183,6 +1184,7 @@ MOUNT.credits = () => {
   // part: size (w, h, d), pivot (x, y) and the box's drop, as skinModel builds them
   const volley = st => {
     if (st.classList.contains('egg') || !st.querySelector('.mfig')) return;
+    endIdle(st);
     const s = +st.dataset.s, card = st.closest('.card'), look = st.querySelector('.mlook'), jump = st.querySelector('.mjump');
     const a = (st.querySelector('.p-arm-r .mb:not(.out) > .front')?.offsetWidth || 4 * s) / s;
     const PARTS = { body: [8, 12, 4, 0], head: [8, 8, 8, -4], 'arm-r': [a, 12, 4, 4], 'arm-l': [a, 12, 4, 4], 'leg-r': [4, 12, 4, 6], 'leg-l': [4, 12, 4, 6] };
@@ -1270,6 +1272,7 @@ MOUNT.credits = () => {
 
   const smash = st => {
     if (st.classList.contains('egg') || !st.querySelector('.mfig')) return;
+    endIdle(st);
     const s = +st.dataset.s, fh = 32 * s, card = st.closest('.card'), pg = document.querySelector('.page-credits');
     const jump = st.querySelector('.mjump'), arm = st.querySelector('.p-arm-r > .mpr'), shadow = st.querySelector('.mshadow');
     if (!arm) return;
@@ -1488,6 +1491,7 @@ MOUNT.credits = () => {
     const play = async () => {
       if (open) { shut(); return; }
       shut();
+      endIdle(mkStage);
       const id = run;
       open = true;
       mk.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -1574,6 +1578,134 @@ MOUNT.credits = () => {
     };
     addEventListener('keydown', onKey);
     cleanupFns.push(() => { removeEventListener('keydown', onKey); shut(); });
+  }
+
+  // Idle actions, now and then, each doing their thing: nantag codes, ItsSt4rDust balances, LuckyFirstGold edits a video,
+  // Keibongo fights with a sword and ukingl_isback with a mace. Only on screen, never during an easter egg.
+  const idleRuns = new Map();
+  function endIdle(st) {
+    const r = idleRuns.get(st);
+    if (!r) return;
+    r.timers.forEach(clearTimeout); r.intervals.forEach(clearInterval);
+    r.anims.forEach(a => a.cancel()); r.els.forEach(e => e.remove());
+    st.classList.remove(...r.classes);
+    idleRuns.delete(st);
+  }
+  const startIdle = (st, act) => {
+    const r = { timers: [], intervals: [], anims: [], els: [], classes: [] };
+    idleRuns.set(st, r);
+    const s = +st.dataset.s;
+    act(st, {
+      s, fh: 32 * s,
+      at: (ms, f) => r.timers.push(setTimeout(f, ms)),
+      every: (ms, f) => r.intervals.push(setInterval(f, ms)),
+      cls: (...c) => { r.classes.push(...c); st.classList.add(...c); },
+      el: (parent, html) => { parent.insertAdjacentHTML('beforeend', html); r.els.push(parent.lastElementChild); return parent.lastElementChild; },
+      anim: (el, kf, o) => { const a = el.animate(kf, o); r.anims.push(a); return a; },
+      done: () => endIdle(st),
+    });
+  };
+  const at = (st, kx, ky) => { const r = st.getBoundingClientRect(); return [r.left + r.width * kx, r.top + r.height * ky]; };
+  const dmg = (st, c, n) => {
+    const e = c.el(st, `<i class="idle-dmg" style="left:${(50 + (Math.random() - .5) * 30).toFixed(0)}%;top:${(30 + Math.random() * 14).toFixed(0)}%">-${n}</i>`);
+    c.at(900, () => e.remove());
+  };
+  const IDLE = {
+    nantag: (st, c) => {
+      c.cls('idle-code');
+      const keys = c.el(st.querySelector('.mjump'), `<div class="mkeys" style="--s:${c.s}px" aria-hidden="true"><b>${'<i></i>'.repeat(36)}</b></div>`);
+      c.every(80, () => keys.querySelectorAll('i').forEach(k => k.classList.toggle('on', Math.random() < .16)));
+      const win = c.el(st, `<div class="idle-win" aria-hidden="true"><b>ForgedSMP.java</b>${[[70, 0], [46, 1], [84, 1], [32, 2], [60, 2], [40, 1], [22, 0]].map(([w, ind], i) =>
+        `<i style="--w:${w}%;--ind:${ind};--d:${(.25 + i * .38).toFixed(2)}s"></i>`).join('')}<em>✓ build ok</em></div>`);
+      c.at(3100, () => { win.classList.add('ok'); const [x, y] = at(win, .5, .9); sparks(x, y, 18, { colors: palOf('#1f9d55'), speed: 3.5, size: 1.4 }); });
+      c.at(4400, c.done);
+    },
+    ItsSt4rDust: (st, c) => {
+      c.cls('idle-balance');
+      const sc = c.el(st.querySelector('.mjump'), `<div class="mscale" style="--s:${c.s}px" aria-hidden="true"><b class="ms-post"></b><b class="ms-beam">`
+        + `<i class="ms-pan l"><img src="img/mc/diamond_sword.png" alt=""></i><i class="ms-pan r"><img src="img/mc/totem_of_undying.png" alt=""></i></b></div>`);
+      c.at(2900, () => {
+        sc.classList.add('level');
+        const r = sc.querySelector('.ms-beam').getBoundingClientRect();
+        sparks(r.left + r.width / 2, r.top + r.height / 2, 30, { colors: palOf('#c23cff'), speed: 4.5, size: 1.6 });
+      });
+      c.at(4300, c.done);
+    },
+    LuckyFirstGold: (st, c) => {
+      if (st.closest('.cr-card')?.classList.contains('angel')) return c.done();
+      c.cls('idle-edit');
+      const ui = c.el(st, `<div class="idle-ed" aria-hidden="true">
+        <div class="ed-view"><b>▶</b><span>● REC</span></div>
+        <div class="ed-tl"><i class="ed-v1"></i><i class="ed-v2"></i><i class="ed-a1"></i><i class="ed-a2"></i><s class="c1"></s><s class="c2"></s><u></u></div>
+        <div class="ed-out"><em></em><span>${esc(t(L('rendering…', 'rendering…')))}</span></div>
+        <strong>▶ ${esc(t(L('UPLOADED', 'CARICATO')))}</strong></div>`);
+      c.at(1150, () => ui.classList.add('cut1'));
+      c.at(2050, () => ui.classList.add('cut2'));
+      c.at(2900, () => ui.classList.add('render'));
+      c.at(3900, () => { ui.classList.add('up'); const [x, y] = at(ui, .5, .85); sparks(x, y, 24, { colors: ['#ff3333', '#ffffff', '#ffc933'], speed: 4, size: 1.5 }); });
+      c.at(5200, c.done);
+    },
+    Keibongo: (st, c) => {
+      c.cls('idle-sword');
+      c.el(st.querySelector('.p-arm-r > .mpr'), '<b class="mmace sword" aria-hidden="true"><i></i></b>');
+      const sweep = (big, hits) => {
+        const e = c.el(st, `<i class="msweep${big ? ' big' : ''}" aria-hidden="true"></i>`);
+        c.at(400, () => e.remove());
+        const [x, y] = at(st, .5, .42);
+        sparks(x, y, big ? 26 : 8, { colors: big ? ['#ffffff', '#e8e8e8', '#b5b5b5', '#fff3b0'] : ['#ffffff', '#cfcfcf'], speed: big ? 6 : 3, size: 1.5 });
+        dmg(st, c, hits);
+      };
+      [260, 1060, 1860].forEach((ms, i) => c.at(ms, () => sweep(false, [4, 5, 4][i])));
+      c.at(2450, () => {
+        c.cls('crit');
+        c.anim(st.querySelector('.mjump'), [{ transform: 'none' }, { transform: `translateY(${(-.3 * c.fh).toFixed(0)}px)`, offset: .45, easing: 'ease-in' }, { transform: 'none' }], { duration: 640 });
+      });
+      c.at(2450 + 330, () => sweep(true, 9));
+      c.at(3600, c.done);
+    },
+    ukingl_isback: (st, c) => {
+      c.el(st.querySelector('.p-arm-r > .mpr'), '<b class="mmace" aria-hidden="true"><i></i></b>');
+      c.at(200, () => c.cls('mace-up'));
+      const AIR = 900;
+      c.at(700, () => {
+        const [x, y] = at(st, .5, .5);
+        sparks(x, y + c.fh / 2, 20, { colors: ['#ffffff', '#e3f4ff', '#bfe3ff'], speed: 4, lift: .4, size: 1.4, gravity: .03 });
+        c.anim(st.querySelector('.mjump'), [
+          { transform: 'none', easing: 'cubic-bezier(.15,.85,.35,1)' },
+          { transform: `translateY(${(-.55 * c.fh).toFixed(0)}px)`, offset: .45, easing: 'ease-in-out' },
+          { transform: `translateY(${(-.58 * c.fh).toFixed(0)}px)`, offset: .62, easing: 'cubic-bezier(.7,0,1,.55)' },
+          { transform: 'translateY(0) scale3d(1.1,.86,1.1)', offset: .85, easing: 'ease-out' },
+          { transform: 'none' },
+        ], { duration: AIR });
+      });
+      c.at(700 + AIR * .66, () => c.cls('mace-slam'));
+      c.at(700 + AIR * .85, () => {
+        const [x, y] = at(st, .5, .5);
+        c.el(st, '<i class="idle-ring" aria-hidden="true"></i>');
+        sparks(x, y + c.fh / 2, 30, { colors: ['#5a5a5a', '#8a8a8a', '#bdbdbd', '#ff8a1f', '#ffb04a'], speed: 5, lift: 2.4, size: 1.7 });
+        dmg(st, c, 18);
+        const card = st.closest('.card');
+        if (card) c.anim(card, [{ transform: 'none' }, { transform: 'translateY(3px)', offset: .2 }, { transform: 'none' }], { duration: 300 });
+      });
+      c.at(3000, c.done);
+    },
+  };
+  if (!reduceMotion) {
+    const idleTimers = [];
+    document.querySelectorAll('.mstage').forEach(st => {
+      const act = IDLE[st.dataset.ign];
+      if (!act) return;
+      const tick = () => {
+        const r = st.getBoundingClientRect();
+        const free = st.isConnected && !document.hidden && !idleRuns.has(st) && st.querySelector('.mfig')
+          && !st.classList.contains('egg') && !st.closest('.cr-card')?.classList.contains('glitching')
+          && r.bottom > 0 && r.top < innerHeight;
+        if (free) startIdle(st, act);
+        idleTimers.push(setTimeout(tick, 8000 + Math.random() * 6000));
+      };
+      idleTimers.push(setTimeout(tick, 1800 + Math.random() * 5000));
+    });
+    cleanupFns.push(() => { idleTimers.forEach(clearTimeout); [...idleRuns.keys()].forEach(endIdle); });
   }
 };
 
