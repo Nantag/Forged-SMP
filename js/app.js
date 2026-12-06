@@ -2,9 +2,9 @@ import {
   SITE, NEWS, PILLARS, GEM_TIERS, GEMS, OTHER_UNIQUES, GUARDIANS, RIFT_BOSSES, SEASON,
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
-  DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS,
-} from './data.js?v=20261206a';
-import { initFx, mountFx, sparks } from './fx.js?v=20261206a';
+  DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
+} from './data.js?v=20261206b';
+import { initFx, mountFx, sparks } from './fx.js?v=20261206b';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 const L = (en, it) => ({ en, it });
@@ -24,7 +24,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // UI copy (game facts live in data.js)
 const U = {
   home: L('Home', 'Home'), gems: L('Gems', 'Gemme'), rift: L('The Rift', 'La Rift'),
-  forge: L('Forge', 'Forgia'), bosses: L('Bosses', 'Boss'), pvp: L('PvP', 'PvP'), items: L('Items', 'Oggetti'), rules: L('Rules', 'Regole'), join: L('Join', 'Entra'),
+  forge: L('Forge', 'Forgia'), bosses: L('Bosses', 'Boss'), pvp: L('PvP', 'PvP'), items: L('Items', 'Oggetti'), rules: L('Rules', 'Regole'), join: L('Join', 'Entra'), credits: L('Credits', 'Crediti'),
   tagline: L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.'),
   eyebrow: L('Minecraft Java · Story-driven survival SMP · Season 3', 'Minecraft Java · SMP survival a storia · Stagione 3'),
   intro: L('A heavily customised survival server built on around forty of our own plugins — made to be played, recorded and watched.',
@@ -870,12 +870,161 @@ PAGES.notfound = () => `
   </section>`;
 
 // ── Page behaviour ───────────────────────────────────────────────────────────
+// ── Credits: everyone in 3D, built from their own Minecraft skin ─────────────
+// The skin is looked up by in-game name (mc-heads, then minotar), so a new skin shows up by itself.
+const SKIN_SRC = [n => `https://mc-heads.net/skin/${encodeURIComponent(n)}`, n => `https://minotar.net/skin/${encodeURIComponent(n)}`];
+const skins = {};
+function loadSkin(ign) {
+  return skins[ign] ??= (async () => {
+    for (const src of SKIN_SRC) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = src(ign);
+      try { await img.decode(); } catch { continue; }
+      const legacy = img.naturalHeight === 32;
+      let slim = false;
+      try { // thin ("Alex") arms leave these pixels empty
+        const c = document.createElement('canvas'); c.width = c.height = 64;
+        const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+        slim = !legacy && x.getImageData(54, 20, 1, 1).data[3] === 0 && x.getImageData(55, 31, 1, 1).data[3] === 0;
+      } catch { /* unreadable: wide arms */ }
+      return { url: img.src, slim, legacy };
+    }
+    return null;
+  })();
+}
+// One box of the model: six faces cut out of the skin, as the game folds it.
+function skinBox(w, h, d, [u, v], s, style) {
+  const f = (cls, fw, fh, fu, fv, tf) =>
+    `<i class="mf ${cls}" style="width:${fw * s}px;height:${fh * s}px;margin:${-fh * s / 2}px 0 0 ${-fw * s / 2}px;background-position:${-fu * s}px ${-fv * s}px;transform:${tf}"></i>`;
+  return `<b class="mb" style="${style}">`
+    + f('front', w, h, u + d, v + d, `translateZ(${d * s / 2}px)`)
+    + f('back', w, h, u + 2 * d + w, v + d, `rotateY(180deg) translateZ(${d * s / 2}px)`)
+    + f('side', d, h, u, v + d, `rotateY(-90deg) translateZ(${w * s / 2}px)`)
+    + f('side', d, h, u + d + w, v + d, `rotateY(90deg) translateZ(${w * s / 2}px)`)
+    + f('top', w, d, u + d, v, `rotateX(90deg) translateZ(${h * s / 2}px)`)
+    + f('bottom', w, d, u + d + w, v, `rotateX(-90deg) translateZ(${h * s / 2}px)`)
+    + `</b>`;
+}
+function skinModel(skin, s) {
+  const a = skin.slim ? 3 : 4, ax = 4 + a / 2;
+  // part, size, skin, outer layer, pivot (x, y) and the box's drop below the pivot
+  const parts = [
+    ['head', [8, 8, 8], [0, 0], [32, 0], [0, -8], -4],
+    ['body', [8, 12, 4], [16, 16], [16, 32], [0, -2], 0],
+    ['arm-r', [a, 12, 4], [40, 16], [40, 32], [-ax, -6], 4],
+    ['arm-l', [a, 12, 4], skin.legacy ? [40, 16] : [32, 48], [48, 48], [ax, -6], 4],
+    ['leg-r', [4, 12, 4], [0, 16], [0, 32], [-2, 4], 6],
+    ['leg-l', [4, 12, 4], skin.legacy ? [0, 16] : [16, 48], [0, 48], [2, 4], 6],
+  ];
+  return `<div class="mfig" style="--s:${s}px;--skin:url('${skin.url}');--sh:${skin.legacy ? 32 : 64}">${parts.map(([n, [w, h, d], uv, over, [px, py], drop]) => {
+    const g = (x, k) => ((x * s + k) / (x * s)).toFixed(4); // the outer layer sits half a pixel out
+    const outer = n === 'head' || !skin.legacy
+      ? skinBox(w, h, d, over, s, `transform:translateY(${drop * s}px) scale3d(${g(w, s * .5)},${g(h, s * .5)},${g(d, s * .5)})`).replace('class="mb"', 'class="mb out"')
+      : '';
+    return `<b class="mp p-${n}" style="transform:translate3d(${px * s}px,${py * s}px,0)"><b class="mpr">${skinBox(w, h, d, uv, s, `transform:translateY(${drop * s}px)`)}${outer}</b></b>`;
+  }).join('')}</div>`;
+}
+// Particles around a person, scattered the same way on every visit.
+const fxLayer = (fx, n) => `<div class="mfx fx-${fx}" aria-hidden="true">${Array.from({ length: n }, (_, i) => {
+  const r = k => ((Math.sin((i + 1) * 12.9898 * k) * 43758.5453) % 1 + 1) % 1;
+  return `<i style="--x:${(r(1) * 100).toFixed(1)}%;--y:${(r(2) * 100).toFixed(1)}%;--d:${(-r(3) * 6).toFixed(2)}s;--t:${(3 + r(4) * 4).toFixed(2)}s;--z:${(.6 + r(5) * .9).toFixed(2)}"></i>`;
+}).join('')}</div>`;
+const stage = (p, s, n, extra = '') => `
+  <div class="mstage fx-${p.fx}" style="--c:${p.c};--fh:${32 * s}px" data-ign="${esc(p.ign)}" data-s="${s}" role="button" tabindex="0" aria-label="${esc(p.ign)}">
+    <div class="maura" aria-hidden="true"></div>${extra}
+    ${fxLayer(p.fx, n)}
+    <div class="mturn"><div class="mlook"><div class="mjump"></div></div></div>
+    <div class="mshadow" aria-hidden="true"></div>
+  </div>`;
+const crName = p => `<span class="cr-name" style="--c:${p.c}" data-text="${esc(p.ign)}">${esc(p.ign)}</span>`;
+const roleChip = r => r.yt
+  ? `<span class="cr-role yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>${esc(t(r))}</span>`
+  : `<span class="cr-role">${esc(t(r))}</span>`;
+
+PAGES.credits = () => {
+  const m = CREDITS.maker, e = CREDITS.eclissi;
+  return `
+  ${head(u('credits'), t(L('The people behind Forged SMP. Move over them, and click.', 'Le persone dietro Forged SMP. Passaci sopra, e clicca.')), 'FORGED SMP · CREDITS')}
+
+  <section class="block">
+    <article class="card cr-card cr-maker" style="--c:${m.c}">
+      ${stage(m, 8, 22, '<div class="mrays" aria-hidden="true"></div><div class="mring" aria-hidden="true"><i></i><i></i><i></i><i></i></div>')}
+      <div class="cr-info">
+        <p class="eyebrow">${esc(t(L('The maker', 'Il creatore')))}</p>
+        <h2>${crName(m)}</h2>
+        <p class="cr-title">${esc(t(m.title))}</p>
+        <p>${esc(t(m.text))}</p>
+      </div>
+    </article>
+  </section>
+
+  ${section(esc(e.name), `
+    <article class="card cr-card cr-duo">
+      <div class="cr-duo-row">
+        <div class="cr-duo-p" style="--base:28deg">${stage(e.by[0], 6, 16)}${crName(e.by[0])}</div>
+        <div class="eclipse" aria-hidden="true"><div class="eclipse-moon"></div></div>
+        <div class="cr-duo-p" style="--base:-28deg">${stage(e.by[1], 6, 16)}${crName(e.by[1])}</div>
+      </div>
+      <p class="cr-duo-text"><b>${esc(e.name)}</b> — ${esc(t(e.text))}</p>
+    </article>`)}
+
+  ${section(esc(t(L('Thanks to', 'Grazie a'))), `
+    <div class="grid g4 cr-crew">
+      ${CREDITS.crew.map(p => `
+        <article class="card cr-card cr-small" style="--c:${p.c}">
+          ${stage(p, 5, 12)}
+          <h3>${crName(p)}</h3>
+          <div class="cr-roles">${p.roles.map(roleChip).join('')}</div>
+        </article>`).join('')}
+    </div>`)}
+  <p class="muted tiny cr-skins">${esc(t(L('Skins from mc-heads.net, looked up by in-game name.', 'Skin da mc-heads.net, cercate per nome in gioco.')))}</p>
+`;
+};
+
 const MOUNT = {};
 
 MOUNT.home = () => { loadStatus(); tickCountdowns(); };
 MOUNT.rules = () => tickCountdowns();
 MOUNT.join = () => loadStatus();
 MOUNT.gems = () => loadItemStatus();
+MOUNT.credits = () => {
+  document.querySelectorAll('.mstage').forEach(async st => {
+    const skin = await loadSkin(st.dataset.ign);
+    if (!st.isConnected) return;
+    if (!skin) { st.classList.add('no-skin'); st.querySelector('.mjump').innerHTML = `<span class="mnone">${esc(st.dataset.ign[0])}</span>`; return; }
+    st.querySelector('.mjump').innerHTML = skinModel(skin, +st.dataset.s);
+    requestAnimationFrame(() => st.classList.add('ready'));
+  });
+  // they look at the cursor
+  document.querySelectorAll('.cr-card').forEach(card => {
+    card.addEventListener('pointermove', ev => {
+      card.querySelectorAll('.mstage').forEach(st => {
+        const r = st.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (ev.clientX - r.left) / r.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (ev.clientY - r.top - r.height * .25) / r.height * 2 - 1));
+        st.style.setProperty('--look', `${(x * 32).toFixed(1)}deg`);
+        st.style.setProperty('--hy', `${(x * 28).toFixed(1)}deg`);
+        st.style.setProperty('--hx', `${(-y * 22).toFixed(1)}deg`);
+        st.classList.add('looking');
+      });
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => card.querySelectorAll('.mstage').forEach(st => {
+      st.classList.remove('looking');
+      ['--look', '--hy', '--hx'].forEach(k => st.style.removeProperty(k));
+    }));
+  });
+  // click: a jump, a wave and a burst in their colour
+  const hit = st => {
+    st.classList.remove('hop'); void st.offsetWidth; st.classList.add('hop');
+    const r = st.getBoundingClientRect(), c = st.style.getPropertyValue('--c').trim();
+    sparks(r.left + r.width / 2, r.top + r.height * .35, 40, { colors: palOf(c), speed: 6.5, lift: 2, size: 2 });
+  };
+  document.querySelectorAll('.mstage').forEach(st => {
+    st.addEventListener('click', () => hit(st));
+    st.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); hit(st); } });
+  });
+};
 
 MOUNT.rift = () => {
   const grid = document.getElementById('key-grid');
@@ -943,7 +1092,7 @@ function decode(el) {
 }
 
 // ── Chrome: nav, footer, language ────────────────────────────────────────────
-const NAV = ['home', 'gems', 'rift', 'forge', 'bosses', 'pvp', 'items', 'rules', 'join'];
+const NAV = ['home', 'gems', 'rift', 'forge', 'bosses', 'pvp', 'items', 'rules', 'join', 'credits'];
 let cleanupFns = [];
 
 function renderChrome(page) {

@@ -18,7 +18,7 @@ export const SITE = {
   season:   3,
   // When Season 3 starts (empty = not announced yet: the site says "starting soon").
   launch:   '',
-  updated:  '2026-12-05',
+  updated:  '2026-12-06',
 };
 
 // ── News (newest first) ─────────────────────────────────────────────────────
@@ -666,3 +666,33 @@ export const RULES_GAME = L([
   'Massimo 5 persone per team. Ogni team va creato con il sistema di team in gioco; team non registrati in gioco, o con membri in più, verranno puniti.',
   'Uccidere un compagno di team per la sua taglia è illegale.',
 ]);
+
+// ── Credits (#/credits) ──────────────────────────────────────────────────────
+// Each person is drawn in 3D from their own Minecraft skin, looked up by their in-game name, so a new skin shows up
+// by itself. `fx` is the effect around them (css/style.css, .fx-*), `c` their colour.
+export const CREDITS = {
+  maker: {
+    ign: 'nantag', c: '#1f9d55', fx: 'emerald',
+    title: L('Made the whole server', 'Ha fatto tutto il server'),
+    text: L('Every plugin, every gem, every boss, every rift — built one at a time.',
+            'Ogni plugin, ogni gemma, ogni boss, ogni rift — costruiti uno alla volta.'),
+  },
+  eclissi: {
+    name: 'Eclissi',
+    text: L('The twin blades of the eclipse, made by these two.', 'Le lame gemelle dell\'eclissi, fatte da questi due.'),
+    by: [
+      { ign: 'ItsSt4rDust', c: '#c23cff', fx: 'stardust' },
+      { ign: 'ukingl_isback', c: '#ff8a1f', fx: 'embers' },
+    ],
+  },
+  crew: [
+    { ign: 'LuckyFirstGold', c: '#ffc933', fx: 'gold',
+      roles: [L('Honorable member', 'Membro d\'onore'), { yt: true, ...L('YouTuber', 'YouTuber') }] },
+    { ign: 'Keibongo', c: '#35f2e0', fx: 'pixels',
+      roles: [L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore')] },
+    { ign: 'ItsSt4rDust', c: '#c23cff', fx: 'stardust',
+      roles: [L('QoL tester', 'Tester QoL'), L('Balancer', 'Bilanciamento'), L('Concept giver', 'Ideatore')] },
+    { ign: 'ukingl_isback', c: '#ff8a1f', fx: 'embers',
+      roles: [L('QoL tester', 'Tester QoL'), L('Concept giver', 'Ideatore')] },
+  ],
+};

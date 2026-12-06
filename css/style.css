@@ -747,3 +747,149 @@ kbd { background: var(--panel2); border: 1px solid var(--line2); border-bottom-w
 .weapon-table tr.is-ref td { color: var(--muted); }
 .weapon-table tr.is-star td:first-child { color: #8fd8ff; }
 .weapon-table tr.is-rift td:first-child { color: #c99bff; }
+
+/* ── Credits: 3D players from their own skins, each with an effect in their colour ── */
+@property --cr-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.cr-card { border-color: color-mix(in srgb, var(--c, var(--line2)) 30%, var(--line)); }
+.cr-card::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--cr-a), transparent 0 68%, var(--c) 80%, #fff 84%, var(--c) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: cr-spin 6s linear infinite;
+}
+@keyframes cr-spin { to { --cr-a: 360deg; } }
+.cr-name {
+  font-family: var(--display); font-weight: 700; letter-spacing: .02em;
+  background: linear-gradient(90deg, var(--c) 0%, color-mix(in srgb, var(--c) 30%, #fff) 25%, var(--c) 50%, color-mix(in srgb, var(--c) 30%, #fff) 75%, var(--c) 100%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--c) 55%, transparent));
+  animation: cr-shimmer 4s linear infinite;
+}
+@keyframes cr-shimmer { to { background-position: -200% 0; } }
+
+/* the stage and the model */
+.mstage { position: relative; height: calc(var(--fh) + 74px); perspective: 900px; display: grid; place-items: center; cursor: pointer; isolation: isolate; outline: none; -webkit-tap-highlight-color: transparent; }
+.mstage:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 12px; }
+.maura { position: absolute; inset: 6% 8%; border-radius: 50%; z-index: -1; filter: blur(12px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 50%, transparent), transparent 78%); animation: cr-breathe 4s ease-in-out infinite; }
+@keyframes cr-breathe { 50% { opacity: .55; transform: scale(.9); } }
+.mshadow { position: absolute; left: 50%; top: calc(50% + var(--fh) / 2 - 6px); width: calc(var(--fh) * .42); height: 12px; translate: -50% 0;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.7), transparent); }
+.mstage.hop .mshadow { animation: cr-shadow .7s cubic-bezier(.3,.7,.4,1); }
+@keyframes cr-shadow { 35% { scale: .55; opacity: .5; } }
+.mturn, .mlook, .mjump, .mfig, .mp, .mpr, .mb { transform-style: preserve-3d; }
+.mturn { position: relative; width: 0; height: 0; animation: cr-turn 7s ease-in-out infinite alternate; }
+.mstage.looking .mturn { animation-play-state: paused; }
+@keyframes cr-turn { from { transform: rotateY(calc(var(--base, 0deg) - 30deg)); } to { transform: rotateY(calc(var(--base, 0deg) + 30deg)); } }
+.mlook { transform: rotateX(-8deg) rotateY(var(--look, 0deg)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.mstage.hop .mjump { animation: cr-hop .7s cubic-bezier(.3,.7,.4,1); }
+@keyframes cr-hop {
+  35% { transform: translateY(calc(var(--fh) * -.2)) rotateY(180deg); }
+  70% { transform: translateY(0) rotateY(360deg); }
+  82% { transform: rotateY(360deg) scale3d(1.06, .93, 1.06); }
+  100% { transform: rotateY(360deg); }
+}
+.mfig, .mp, .mpr, .mb { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.mfig { opacity: 0; transition: opacity .6s; }
+.mstage.ready .mfig { opacity: 1; }
+.mf { position: absolute; left: 0; top: 0; background-image: var(--skin); background-repeat: no-repeat;
+  background-size: calc(64 * var(--s)) calc(var(--sh) * var(--s)); image-rendering: pixelated; backface-visibility: hidden; }
+.mb:not(.out) > .side { filter: brightness(.8); }
+.mb:not(.out) > .back { filter: brightness(.88); }
+.mb:not(.out) > .bottom { filter: brightness(.6); }
+.p-arm-r > .mpr { animation: cr-arm-r 3.4s ease-in-out infinite; }
+.p-arm-l > .mpr { animation: cr-arm-l 3.4s ease-in-out infinite; }
+@keyframes cr-arm-r { 0%, 100% { transform: rotateZ(4deg) rotateX(4deg); } 50% { transform: rotateZ(8deg) rotateX(-4deg); } }
+@keyframes cr-arm-l { 0%, 100% { transform: rotateZ(-4deg) rotateX(-4deg); } 50% { transform: rotateZ(-8deg) rotateX(4deg); } }
+.p-head > .mpr { transform: rotateY(var(--hy, 0deg)) rotateX(var(--hx, 0deg)); transition: transform .3s; }
+.mstage:not(.looking) .p-head > .mpr { animation: cr-head 6s ease-in-out infinite; }
+@keyframes cr-head { 0%, 100% { transform: rotateY(-12deg) rotateX(4deg); } 50% { transform: rotateY(14deg) rotateX(-6deg); } }
+.mstage.hop .p-arm-r > .mpr { animation: cr-wave .9s ease-in-out; }
+@keyframes cr-wave { 30%, 70% { transform: rotateZ(150deg); } 50%, 90% { transform: rotateZ(120deg); } }
+.mnone { position: absolute; translate: -50% -50%; font: 700 4rem var(--display); color: var(--c); text-shadow: 0 0 24px var(--c); }
+
+/* the effects */
+.mfx { position: absolute; inset: 0 6%; pointer-events: none; }
+.mfx i { position: absolute; left: var(--x); top: var(--y); scale: var(--z); animation: var(--t) linear var(--d) infinite both; }
+@keyframes cr-rise { from { transform: translateY(40px) rotate(45deg); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-110px) rotate(225deg); opacity: 0; } }
+.mfx.fx-emerald i { width: 8px; height: 8px; animation-name: cr-rise;
+  background: linear-gradient(135deg, #c8ffe0, var(--c) 45%, #063d1f); box-shadow: 0 0 10px var(--c); }
+@keyframes cr-twinkle { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(90deg) translateY(-14px); opacity: 1; } }
+.mfx.fx-stardust i { width: 13px; height: 13px; animation-name: cr-twinkle; filter: drop-shadow(0 0 5px var(--c));
+  background: radial-gradient(#fff, color-mix(in srgb, var(--c) 70%, #fff) 40%, var(--c));
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.mfx.fx-stardust i:nth-child(3n) { width: 4px; height: 4px; border-radius: 50%; clip-path: none; background: #fff; }
+@keyframes cr-ember { from { transform: translate(0, 50px); opacity: 0; } 15% { opacity: 1; } 45% { transform: translate(8px, -10px); opacity: .7; }
+  60% { opacity: 1; } to { transform: translate(-6px, -100px); opacity: 0; } }
+.mfx.fx-embers i { width: 4px; height: 4px; border-radius: 50%; animation-name: cr-ember;
+  background: #ffe2a0; box-shadow: 0 0 6px 2px var(--c), 0 0 14px color-mix(in srgb, var(--c) 60%, #ff3d00); }
+@keyframes cr-coin { from { transform: translateY(40px) rotateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-100px) rotateY(900deg); opacity: 0; } }
+.mfx.fx-gold i { width: 11px; height: 11px; border-radius: 50%; animation-name: cr-coin;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, var(--c) 45%, #a8740a); box-shadow: 0 0 8px color-mix(in srgb, var(--c) 70%, transparent); }
+.mstage.fx-gold::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; border-radius: 12px;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,232,160,.28) 50%, transparent 58%) 0 0 / 300% 100%; animation: cr-sweep 3.6s ease-in-out infinite; }
+@keyframes cr-sweep { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+@keyframes cr-pix { from { transform: translateY(30px); opacity: 0; } 15% { opacity: 1; } 50% { opacity: .3; } 60% { opacity: 1; } to { transform: translateY(-90px); opacity: 0; } }
+.mfx.fx-pixels i { width: 6px; height: 6px; animation-name: cr-pix; animation-timing-function: steps(10);
+  background: var(--c); box-shadow: 0 0 8px var(--c), 7px 7px 0 -1px color-mix(in srgb, var(--c) 40%, transparent); }
+
+/* the maker */
+.cr-maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1.5rem;
+  background: radial-gradient(ellipse 60% 90% at 25% 50%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), var(--panel); }
+.cr-maker .cr-info h2 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1; margin: .2rem 0 .6rem; }
+.cr-maker .eyebrow { color: var(--c); }
+.cr-title { font: 700 1.25rem var(--display); color: var(--text) !important; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .4rem; }
+.cr-maker .cr-name { position: relative; }
+.cr-maker .cr-name::after { content: attr(data-text); position: absolute; left: 0; top: 0; color: #7dffb4; -webkit-text-fill-color: #7dffb4;
+  opacity: 0; clip-path: inset(0 0 100% 0); animation: cr-glitch 4.5s steps(1) infinite; }
+@keyframes cr-glitch { 0%, 88%, 100% { opacity: 0; } 89% { opacity: .8; clip-path: inset(10% 0 60% 0); transform: translate(-4px, 0); }
+  91% { opacity: .8; clip-path: inset(55% 0 15% 0); transform: translate(5px, 0); } 93% { opacity: .6; clip-path: inset(30% 0 40% 0); transform: translate(-2px, 0); } }
+.mrays { position: absolute; inset: -10% 0; z-index: -1; opacity: .55; animation: cr-rot 40s linear infinite;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c) 40%, transparent) 0 5deg, transparent 5deg 20deg);
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 80%); mask: radial-gradient(closest-side, #000 20%, transparent 80%); }
+@keyframes cr-rot { to { rotate: 360deg; } }
+.mring { position: absolute; left: 50%; top: 50%; width: calc(var(--fh) * .9); height: calc(var(--fh) * .9); margin: calc(var(--fh) * -.45) 0 0 calc(var(--fh) * -.45);
+  border-radius: 50%; z-index: -1; border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 50%, transparent), inset 0 0 18px color-mix(in srgb, var(--c) 40%, transparent);
+  animation: cr-orbit 9s linear infinite; }
+@keyframes cr-orbit { from { transform: translateY(18%) rotateX(76deg) rotateZ(0); } to { transform: translateY(18%) rotateX(76deg) rotateZ(360deg); } }
+.mring i { position: absolute; width: 12px; height: 12px; margin: -6px; rotate: 45deg; background: linear-gradient(135deg, #e0ffef, var(--c)); box-shadow: 0 0 12px var(--c); }
+.mring i:nth-child(1) { left: 50%; top: 0; } .mring i:nth-child(2) { left: 100%; top: 50%; }
+.mring i:nth-child(3) { left: 50%; top: 100%; } .mring i:nth-child(4) { left: 0; top: 50%; }
+
+/* Eclissi: two of them and the eclipse between */
+.cr-duo { --c: #c23cff; }
+.cr-duo::before { background: conic-gradient(from var(--cr-a), transparent 0 18%, #c23cff 28%, transparent 38% 68%, #ff8a1f 78%, transparent 88%); }
+.cr-duo-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; }
+.cr-duo-p { display: grid; justify-items: center; gap: .2rem; }
+.cr-duo-p .mstage { width: 100%; }
+.cr-duo-p .cr-name { font-size: 1.4rem; }
+.cr-duo-text { text-align: center; margin-top: 1rem; }
+.cr-duo-text b { color: var(--text); }
+.eclipse { width: 130px; aspect-ratio: 1; position: relative; }
+.eclipse::before { content: ''; position: absolute; inset: -20px; border-radius: 50%; filter: blur(16px); opacity: .9;
+  background: conic-gradient(from var(--cr-a), #c23cff, #ff4fd8, #ff8a1f, #ffd27a, #ff8a1f, #ff4fd8, #c23cff); animation: cr-spin 8s linear infinite; }
+.eclipse::after { content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  background: conic-gradient(from var(--cr-a), #c23cff, #ffb0f0, #ff8a1f, #fff1c4, #ff8a1f, #ffb0f0, #c23cff); animation: cr-spin 5s linear infinite reverse; }
+.eclipse-moon { position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #1d1826, #040306 70%);
+  box-shadow: inset 0 0 20px #000; }
+.eclipse-moon::after { content: ''; position: absolute; left: 50%; top: -4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 10px 4px #fff, 0 0 30px 10px #ffd27a; transform-origin: 5px 69px; animation: cr-ring 6s ease-in-out infinite; }
+@keyframes cr-ring { 0%, 100% { opacity: 0; rotate: -40deg; } 45% { opacity: 0; } 55% { opacity: 1; rotate: 20deg; } 70% { opacity: 0; rotate: 60deg; } }
+
+/* the crew */
+.cr-small { text-align: center; padding-top: .4rem; }
+.cr-small h3 { font-size: 1.2rem; margin: -.2rem 0 .7rem; overflow-wrap: anywhere; }
+.cr-roles { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
+.cr-role { font: 600 .7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; padding: .22rem .55rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); color: color-mix(in srgb, var(--c) 55%, #fff); background: color-mix(in srgb, var(--c) 12%, transparent); }
+.cr-role.yt { --c: #ff3333; display: inline-flex; align-items: center; gap: .3rem; }
+.cr-role.yt svg { width: 15px; height: 15px; display: inline-block; }
+.cr-skins { margin-top: 1.5rem; text-align: center; }
+
+@media (max-width: 820px) {
+  .cr-maker { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .cr-duo-row { grid-template-columns: minmax(0, 1fr); }
+  .eclipse { width: 90px; margin: .5rem auto; }
+}
