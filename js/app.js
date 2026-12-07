@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207p';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207p';
+} from './data.js?v=20261207q';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207q';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). English is the default; the EN/IT/RU switch in the
@@ -716,17 +716,17 @@ PAGES.forge = () => `
       <div class="card cold">${craftGrid(FORGE.coldRecipe, FORGE.coldKey, '❄️', 'Cold Forge')}</div>
       <div class="card cold">
         ${list(L([
-          'The recipe unlocks <b>nine days into the season</b>: a Forge, ringed with Netherite Ingots and Blue Ice, and a Nether Star.',
+          'The recipe unlocks <b>seven days into the season</b>: a Forge, ringed with Netherite Ingots and Blue Ice, and a Nether Star.',
           `Only takes a chestplate, sword or pickaxe already forged <b>Flawless</b>, and costs <b>${FORGE.coldCost.en.replace(' a try', '')}</b>.`,
           'Same hammer, but instead of more stats it teaches the piece a <b>frost technique</b> — something it does in a fight, or at the rock face.',
           'It\'s also the only way to open a <b>rune slot</b>: miss at most one strike on that pass.',
         ], [
-          'La ricetta si sblocca <b>nove giorni dopo l\'inizio della stagione</b>: una Forgia, circondata da Lingotti di netherite e Ghiaccio azzurro, e una Stella del Nether.',
+          'La ricetta si sblocca <b>sette giorni dopo l\'inizio della stagione</b>: una Forgia, circondata da Lingotti di netherite e Ghiaccio azzurro, e una Stella del Nether.',
           `Accetta solo corazza, spada o piccone già forgiati <b>Flawless</b>, e costa <b>${FORGE.coldCost.it.replace(' per tentativo', '')}</b>.`,
           'Stesso martello, ma invece di altre statistiche insegna al pezzo una <b>tecnica del gelo</b> — qualcosa che fa in combattimento, o in miniera.',
           'È anche l\'unico modo per aprire uno <b>slot per rune</b>: puoi mancare al massimo un colpo in quel passaggio.',
         ], [
-          'Рецепт открывается <b>через девять дней после начала сезона</b>: Кузница в кольце из незеритовых слитков и синего льда плюс Звезда Незера.',
+          'Рецепт открывается <b>через семь дней после начала сезона</b>: Кузница в кольце из незеритовых слитков и синего льда плюс Звезда Незера.',
           `Принимает только нагрудник, меч или кирку, уже выкованные на <b>Flawless</b>, и стоит <b>${FORGE.coldCost.ru.replace(' за попытку', '')}</b>.`,
           'Тот же молот, но вместо новых характеристик он обучает вещь <b>морозной технике</b> — чему-то, что она делает в бою или в шахте.',
           'Это также единственный способ открыть <b>слот для руны</b>: за этот проход можно промахнуться не больше одного раза.',

@@ -18,11 +18,19 @@ export const SITE = {
   season:   3,
   // When Season 3 starts (empty = not announced yet: the site says "starting soon").
   launch:   '',
-  updated:  '2026-12-06',
+  updated:  '2026-12-07',
 };
 
 // ── News (newest first) ─────────────────────────────────────────────────────
 export const NEWS = [
+  {
+    date: '2026-12-07',
+    title: L('Season 3 opens up sooner', 'La Stagione 3 si sblocca prima', 'Сезон 3 раскроется раньше'),
+    body: L(
+      'The <a href="#/rules">timeline</a> is shorter, so there\'s time to use everything: the first gem vaults open after <b>3 days</b>, red rifts and the Legendary vaults after <b>5</b>, the Cold Forge and the Mythic vaults after <b>7</b>. And the <a href="#/gems">Anchor Gem</a> has a new Shift+F: <b>Drop Anchor</b>. A huge ghost anchor falls where you look and chains down everyone it hits; press again and it drags them to you.',
+      'Il <a href="#/rules">calendario</a> è più corto, così c\'è il tempo di usare tutto: i primi caveau delle gemme si aprono dopo <b>3 giorni</b>, le rift rosse e i caveau Leggendari dopo <b>5</b>, la Forgia Fredda e i caveau Mitici dopo <b>7</b>. E l\'<a href="#/gems">Anchor Gem</a> ha un nuovo Shift+F: <b>Drop Anchor</b>. Un\'enorme àncora fantasma cade dove guardi e incatena chiunque colpisca; premi di nuovo e li trascina da te.',
+      '<a href="#/rules">График сезона</a> стал короче, чтобы хватило времени воспользоваться всем: первые хранилища самоцветов открываются через <b>3 дня</b>, красные рифты и легендарные хранилища — через <b>5</b>, Холодная кузница и мифические хранилища — через <b>7</b>. А у <a href="#/gems">Anchor Gem</a> новый приём на Shift+F: <b>Drop Anchor</b>. Огромный призрачный якорь падает туда, куда ты смотришь, и приковывает всех, кого заденет; нажми ещё раз — и он притащит их к тебе.'),
+  },
   {
     date: '2026-12-05',
     title: L('Smarter fighters', 'Combattenti più svegli', 'Бойцы стали умнее'),
@@ -52,9 +60,9 @@ export const NEWS = [
 // ── Pillars (home / about) ──────────────────────────────────────────────────
 export const PILLARS = [
   { icon: '🗓️', page: 'rules', title: L('A season that opens up', 'Una stagione che si apre', 'Сезон, который раскрывается постепенно'),
-    text: L('One hour of grace, then something new every few days for two weeks: PvP and the Rift, the Nether, the Forge and Starsteel, red rifts, the gem vaults tier by tier.',
-            'Un\'ora di tregua, poi qualcosa di nuovo ogni qualche giorno per due settimane: PvP e Rift, il Nether, la Forgia e lo Starsteel, le rift rosse, i caveau delle gemme un livello alla volta.',
-            'Час перемирия, а потом две недели что-то новое каждые несколько дней: PvP и Rift, Незер, Кузница и Starsteel, красные рифты, хранилища самоцветов — уровень за уровнем.') },
+    text: L('One hour of grace, then something new every few days: PvP and the Rift, the Nether, the Forge and Starsteel, red rifts, the gem vaults tier by tier.',
+            'Un\'ora di tregua, poi qualcosa di nuovo ogni qualche giorno: PvP e Rift, il Nether, la Forgia e lo Starsteel, le rift rosse, i caveau delle gemme un livello alla volta.',
+            'Час перемирия, а потом что-то новое каждые несколько дней: PvP и Rift, Незер, Кузница и Starsteel, красные рифты, хранилища самоцветов — уровень за уровнем.') },
   { icon: '💎', page: 'gems', title: L('Gems', 'Gemme', 'Самоцветы'),
     text: L('Eleven gems, and only one of each exists. Win them in the Rift\'s gem vaults — and keep them.',
             'Undici gemme, e ne esiste una sola per tipo. Vincile nei caveau delle gemme della Rift — e tienile.',
@@ -102,21 +110,21 @@ export const SEASON = [
     text: L('The daily Tracking Hour starts, and the new potions can be brewed.',
             'Parte la Tracking Hour giornaliera, e si possono distillare le nuove pozioni.',
             'Начинается ежедневный Tracking Hour, и можно варить новые зелья.') },
-  { at: 96, icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
+  { at: 72, icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
     text: L('The Epic gem vaults open: Magma, Venom, Fortune.', 'Si aprono i caveau Epici: Magma, Venom, Fortune.', 'Открываются эпические хранилища: Magma, Venom, Fortune.') },
-  { at: 144, icon: '🩸', name: L('Red rifts', 'Rift rosse', 'Красные рифты'),
+  { at: 120, icon: '🩸', name: L('Red rifts', 'Rift rosse', 'Красные рифты'),
     text: L('Red rifts start tearing open — and they drag you in.', 'Iniziano ad aprirsi le rift rosse — e ti trascinano dentro.', 'Начинают открываться красные рифты — и они затягивают тебя внутрь.') },
-  { at: 144, icon: '💜', name: L('Legendary gem vaults', 'Caveau Leggendari', 'Легендарные хранилища'),
+  { at: 120, icon: '💜', name: L('Legendary gem vaults', 'Caveau Leggendari', 'Легендарные хранилища'),
     text: L('Rime, Tempest, Umbral, Lumen, Echo.', 'Rime, Tempest, Umbral, Lumen, Echo.', 'Rime, Tempest, Umbral, Lumen, Echo.') },
-  { at: 216, icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
+  { at: 168, icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
     text: L('The Cold Forge can be crafted: frost techniques and rune slots for Flawless pieces.',
             'Si può craftare la Forgia Fredda: tecniche del gelo e slot per rune per i pezzi Flawless.',
             'Можно скрафтить Холодную кузницу: морозные техники и слоты для рун для вещей Flawless.') },
-  { at: 216, icon: '🌟', name: L('Mythic gem vaults', 'Caveau Mitici', 'Мифические хранилища'),
+  { at: 168, icon: '🌟', name: L('Mythic gem vaults', 'Caveau Mitici', 'Мифические хранилища'),
     text: L('Briar, Anchor, Chrono — the keys must be attuned, and everyone can see you do it.',
             'Briar, Anchor, Chrono — le chiavi vanno attivate, e tutti ti vedono mentre lo fai.',
             'Briar, Anchor, Chrono — ключи нужно активировать, и все видят, как ты это делаешь.') },
-  { at: 336, icon: '▓', name: L('???', '???', '???'), glitch: true,
+  { at: 240, icon: '▓', name: L('???', '???', '???'), glitch: true,
     text: L('Not every portal is what it looks like.', 'Non tutti i portali sono quello che sembrano.', 'Не каждый портал — то, чем кажется.') },
 ];
 
@@ -124,9 +132,9 @@ export const SEASON = [
 // id: the gem's id on the server, used to match the live status (SITE.itemStatus).
 // opensDay: the season day its tier's vaults open (null: no vault).
 export const GEM_TIERS = [
-  { key: 'epic',      name: L('Epic', 'Epica', 'Эпический'),            color: '#50a0ff', opensDay: 4 },
-  { key: 'legendary', name: L('Legendary', 'Leggendaria', 'Легендарный'), color: '#be5aff', opensDay: 6 },
-  { key: 'mythic',    name: L('Mythic', 'Mitica', 'Мифический'),         color: '#ffa028', opensDay: 9 },
+  { key: 'epic',      name: L('Epic', 'Epica', 'Эпический'),            color: '#50a0ff', opensDay: 3 },
+  { key: 'legendary', name: L('Legendary', 'Leggendaria', 'Легендарный'), color: '#be5aff', opensDay: 5 },
+  { key: 'mythic',    name: L('Mythic', 'Mitica', 'Мифический'),         color: '#ffa028', opensDay: 7 },
 ];
 
 export const GEMS = [
@@ -221,15 +229,15 @@ export const GEMS = [
           'Bindweed: balza e schiantati, fino a tre volte — chi colpisci condivide il danno che subiscono gli altri. Colpiscili tutte e tre le volte, poi premi di nuovo: sbocciano (Bloom).',
           'Bindweed: прыгни и обрушься вниз, до трёх раз, — все, в кого ты врежешься, делят урон, который получают остальные. Попади по ним все три раза, затем нажми ещё раз — и они расцветут (Bloom).') },
   { id: 'gem:aureate', key: 'anchor', tier: 'mythic', icon: '⚓', name: 'Anchor Gem', theme: L('sea', 'mare', 'море'),
-    gifts: L(['Marked: a full hit marks whoever it lands on — your guns hit them harder, and your crew goes for them.', 'Much less fall damage; you breathe and swim freely in water.'],
-             ['Marked: un colpo pieno marchia chi lo riceve — i tuoi cannoni lo colpiscono più forte e la tua ciurma lo prende di mira.', 'Molto meno danno da caduta; in acqua respiri e nuoti liberamente.'],
-             ['Marked: полноценный удар помечает цель — твои пушки бьют по ней сильнее, а твой экипаж атакует именно её.', 'Урон от падения намного меньше; в воде ты свободно дышишь и плаваешь.']),
+    gifts: L(['Marked: a full hit marks whoever it lands on — your guns hit them harder, and your anchor holds them longer.', 'Much less fall damage; you breathe and swim freely in water.'],
+             ['Marked: un colpo pieno marchia chi lo riceve — i tuoi cannoni lo colpiscono più forte e la tua àncora lo trattiene più a lungo.', 'Molto meno danno da caduta; in acqua respiri e nuoti liberamente.'],
+             ['Marked: полноценный удар помечает цель — твои пушки бьют по ней сильнее, а твой якорь держит её дольше.', 'Урон от падения намного меньше; в воде ты свободно дышишь и плаваешь.']),
     f: L('Fire! (2 charges): a ghost cannon at your shoulder shoots where you look. Both at once: a Double Shot that slows them and puts their shield down. Point-blank it hits for half.',
          'Fire! (2 cariche): un cannone fantasma sulla tua spalla spara dove guardi. Entrambe le cariche insieme: un Double Shot che rallenta e abbassa lo scudo. A bruciapelo fa metà danno.',
          'Fire! (2 заряда): призрачная пушка у тебя на плече стреляет туда, куда ты смотришь. Оба заряда сразу — Double Shot, который замедляет цель и опускает её щит. В упор урон вдвое меньше.'),
-    sf: L('All Hands: a ghost ship rises behind you, its guns walk across the field and three drowned sailors fight for you. Press again: it rams straight ahead.',
-          'All Hands: una nave fantasma sorge alle tue spalle, i suoi cannoni spazzano il campo e tre marinai annegati combattono per te. Premi di nuovo: sperona dritto in avanti.',
-          'All Hands: позади тебя поднимается корабль-призрак, его пушки прочёсывают поле, а три утонувших моряка сражаются за тебя. Нажми ещё раз — и он идёт на таран прямо вперёд.') },
+    sf: L('Drop Anchor: a huge ghost anchor falls where you look and chains everyone it hits to it for 3 seconds. They can still fight, but not run, pearl or glide away. Press again (Haul Anchor): it\'s torn back to you and drags them along.',
+          'Drop Anchor: un\'enorme àncora fantasma cade dove guardi e incatena a sé chiunque colpisca per 3 secondi. Possono ancora combattere, ma non scappare a piedi, con le perle o planando. Premi di nuovo (Haul Anchor): torna da te di strappo e se li trascina dietro.',
+          'Drop Anchor: огромный призрачный якорь падает туда, куда ты смотришь, и на 3 секунды приковывает к себе всех, кого заденет. Они могут сражаться, но не могут убежать, улететь на элитрах или уйти с помощью эндер-жемчуга. Нажми ещё раз (Haul Anchor) — якорь рванёт обратно к тебе и потащит их за собой.') },
   { id: 'gem:chrono', key: 'chrono', tier: 'mythic', icon: '⏳', name: 'Chrono Gem', theme: L('time', 'tempo', 'время'),
     gifts: L(['Afterimage: every fourth blow in a row lands again a moment later, weaker.', 'Borrowed Time: a killing blow rewinds you instead, once every 15 minutes.'],
              ['Afterimage: ogni quarto colpo di fila arriva di nuovo un attimo dopo, più debole.', 'Borrowed Time: un colpo mortale, invece di ucciderti, ti riporta indietro nel tempo, una volta ogni 15 minuti.'],
@@ -298,9 +306,8 @@ export const GEM_DAMAGE = {
   anchor: [
     ['Fire!', '3.5❤', 50, L('a direct hit; 2❤ to those near it, half of that point-blank', 'un colpo diretto; 2❤ a chi è vicino, la metà a bruciapelo', 'при прямом попадании; 2❤ тем, кто рядом, вдвое меньше в упор')],
     ['Double Shot', '3.5❤', 50, L('slowed 2 s, and a shield it hits is down for 3 s', 'rallentati per 2 s, e uno scudo colpito resta abbassato per 3 s', 'замедление на 2 с, а задетый щит опущен 3 с')],
-    ['Ship guns', '3❤', 55, L('the first shell; 1.5❤ for each one after', 'la prima palla di cannone; 1,5❤ per ognuna delle successive', 'первое ядро; по 1,5❤ за каждое следующее')],
-    ['Sailors', '1❤', 25, L('three of them, each every 1.6 s', 'sono tre, ognuno colpisce ogni 1,6 s', 'их трое, каждый бьёт раз в 1,6 с')],
-    ['Ramming Speed', '5❤', 65, L('everyone in the path of the ship', 'chiunque si trovi sulla rotta della nave', 'всем на пути корабля')],
+    ['Drop Anchor', '4❤', 50, L('6❤ right under it; chained for 3 s, 4.5 s if Marked', '6❤ proprio sotto; incatenati per 3 s, 4,5 s se Marked', '6❤ прямо под ним; прикованы на 3 с, с меткой Marked — на 4,5 с')],
+    ['Haul Anchor', '1.5❤', 30, L('everyone on its chains is dragged to you', 'chiunque sia incatenato viene trascinato da te', 'все прикованные летят к тебе')],
   ],
   chrono: [
     ['Afterimage', '50%', 50, L('every 4th blow in a row lands again (at most 3❤)', 'ogni 4° colpo di fila arriva di nuovo (al massimo 3❤)', 'каждый 4-й удар подряд повторяется (максимум 3❤)')],
@@ -346,7 +353,7 @@ export const GUARDIANS = [
   { gem: 'lumen',   name: 'Auriel',    title: L('the Last Light', 'l\'Ultima Luce', 'Последний Свет'),               style: L('She heals herself with her own light — break her channel, or the fight goes on forever.', 'Si cura con la sua luce — interrompi la sua canalizzazione, o lo scontro non finisce mai.', 'Она лечит себя собственным светом — прерви её поток, иначе бой не кончится никогда.') },
   { gem: 'echo',    name: 'Hollowmaw', title: L('the Listener', 'l\'Ascoltatore', 'Слушатель'),                 style: L('It hears everything that moves. When it shrieks, sneak — or be heard.', 'Sente tutto ciò che si muove. Quando urla, accovacciati — o verrai sentito.', 'Он слышит всё, что движется. Когда он кричит, крадись — или тебя услышат.') },
   { gem: 'briar',   name: 'Morwen',    title: L('the Thorn Queen', 'la Regina delle Spine', 'Королева Шипов'),       style: L('Thornwheels and binding vines; she roots you, then the ground itself grows teeth.', 'Ruote di spine e liane che legano; ti blocca, poi il terreno stesso mette i denti.', 'Шипастые колёса и опутывающие лозы; она сковывает тебя, а потом у самой земли вырастают зубы.') },
-  { gem: 'anchor',  name: 'Thalassar', title: L('the Drowned Admiral', 'l\'Ammiraglio Annegato', 'Утонувший Адмирал'),  style: L('Ghost cannons, drowned sailors and a ship that rams; his guns walk across the room, and the sea comes in.', 'Cannoni fantasma, marinai annegati e una nave che sperona; i suoi cannoni spazzano la sala, e il mare invade la sala.', 'Призрачные пушки, утонувшие моряки и корабль, идущий на таран; его пушки прочёсывают зал, и внутрь приходит море.') },
+  { gem: 'anchor',  name: 'Thalassar', title: L('the Drowned Admiral', 'l\'Ammiraglio Annegato', 'Утонувший Адмирал'),  style: L('Ghost cannons, and an anchor that chains you down and hauls you to him; his guns walk across the room, and the sea comes in.', 'Cannoni fantasma, e un\'àncora che ti incatena e ti trascina da lui; i suoi cannoni spazzano la sala, e il mare invade la sala.', 'Призрачные пушки и якорь, который приковывает тебя и тащит к нему; его пушки прочёсывают зал, и внутрь приходит море.') },
   { gem: 'chrono',  name: 'Aeon',      title: L('the Hour Thief', 'il Ladro di Ore', 'Вор Времени'),              style: L('It is where it was, then where it will be; what you lose, you lose twice.', 'È dov\'era, poi dove sarà; ciò che perdi, lo perdi due volte.', 'Он там, где был, а потом там, где будет; что теряешь, теряешь дважды.') },
 ];
 
@@ -366,9 +373,9 @@ export const RIFT_KINDS = [
   { key: 'ordinary', color: '#b56cff', name: L('Ordinary', 'Ordinaria', 'Обычный'), rooms: '7', time: '25 min', lives: '3',
     notes: L('The baseline. You can walk out by the lodestone and keep everything.', 'La versione base. Puoi uscire tramite la magnetite e tenerti tutto.', 'Базовый вариант. Можно выйти через магнетит и сохранить всё.') },
   { key: 'red', color: '#ff3b3b', name: L('Red Rift', 'Rift Rossa', 'Красный рифт'), rooms: '9', time: '55 min', lives: '2',
-    notes: L('After 6 days, red rifts start: about 1 in 5 portals. A red portal doesn\'t wait to be clicked: it drags in anyone within 14 blocks, and there\'s no way back until it\'s cleared or you\'re out of lives. Boss: the Crimson Sovereign. Harder — and far richer: an extra table with Rift Cores, epic runes, netherite, totems and books.',
-             'Dopo 6 giorni arrivano le rift rosse: circa 1 portale su 5. Un portale rosso non aspetta il clic: trascina dentro chiunque sia entro 14 blocchi, e non si torna indietro finché non viene completata o non finiscono le vite. Boss: il Crimson Sovereign. Più dura — e molto più ricca: una tabella extra con Rift Core, rune epiche, netherite, totem e libri.',
-             'Через 6 дней появляются красные рифты: примерно 1 портал из 5. Красный портал не ждёт клика: он затягивает всех в радиусе 14 блоков, и пути назад нет, пока рифт не пройден или пока не кончатся жизни. Босс: Crimson Sovereign. Сложнее — и куда богаче: дополнительная таблица добычи с Rift Core, эпическими рунами, незеритом, тотемами и книгами.') },
+    notes: L('After 5 days, red rifts start: about 1 in 5 portals. A red portal doesn\'t wait to be clicked: it drags in anyone within 14 blocks, and there\'s no way back until it\'s cleared or you\'re out of lives. Boss: the Crimson Sovereign. Harder — and far richer: an extra table with Rift Cores, epic runes, netherite, totems and books.',
+             'Dopo 5 giorni arrivano le rift rosse: circa 1 portale su 5. Un portale rosso non aspetta il clic: trascina dentro chiunque sia entro 14 blocchi, e non si torna indietro finché non viene completata o non finiscono le vite. Boss: il Crimson Sovereign. Più dura — e molto più ricca: una tabella extra con Rift Core, rune epiche, netherite, totem e libri.',
+             'Через 5 дней появляются красные рифты: примерно 1 портал из 5. Красный портал не ждёт клика: он затягивает всех в радиусе 14 блоков, и пути назад нет, пока рифт не пройден или пока не кончатся жизни. Босс: Crimson Sovereign. Сложнее — и куда богаче: дополнительная таблица добычи с Rift Core, эпическими рунами, незеритом, тотемами и книгами.') },
   { key: 'anomaly', color: '#35f2e0', name: L('▓▓▓▓▓▓▓', '▓▓▓▓▓▓▓', '▓▓▓▓▓▓▓'), rooms: '▓', time: '▓▓', lives: '▓', glitch: true,
     notes: L('[ENTRY REDACTED] — some portals look ordinary. Some aren\'t.', '[VOCE OSCURATA] — alcuni portali sembrano ordinari. Alcuni no.', '[ДАННЫЕ ЗАСЕКРЕЧЕНЫ] — некоторые порталы выглядят обычными. Некоторые — нет.') },
   { key: 'weapon', color: '#ffd84a', name: L('Gem Vaults', 'Caveau delle gemme', 'Хранилища самоцветов'), rooms: L('themed', 'a tema', 'тематические'), time: '45 min', lives: '3',
@@ -429,7 +436,7 @@ export const FORGE = {
   recipe: [['🟫', '⚒️', '🟫'], ['⬛', '🛠️', '⬛'], ['💎', '🔥', '💎']],
   recipeKey: [['🟫', L('Netherite Scrap', 'Frammento di netherite', 'Незеритовый лом')], ['⚒️', L('Anvil', 'Incudine', 'Наковальня')], ['⬛', L('Obsidian', 'Ossidiana', 'Обсидиан')],
               ['🛠️', L('Smithing Table', 'Banco da forgiatura', 'Стол кузнеца')], ['💎', L('Diamond Block', 'Blocco di diamante', 'Алмазный блок')], ['🔥', L('Blast Furnace', 'Forno fusorio', 'Плавильная печь')]],
-  // The Cold Forge: a Forge in the middle. Opens 9 days in.
+  // The Cold Forge: a Forge in the middle. Opens 7 days in.
   coldRecipe: [['🧊', '🟪', '🧊'], ['🟪', '🔨', '🟪'], ['🧊', '⭐', '🧊']],
   coldKey: [['🧊', L('Blue Ice', 'Ghiaccio azzurro', 'Синий лёд')], ['🟪', L('Netherite Ingot', 'Lingotto di netherite', 'Незеритовый слиток')], ['🔨', L('Forge', 'Forgia', 'Кузница')], ['⭐', L('Nether Star', 'Stella del Nether', 'Звезда Незера')]],
   cost:     L('2 Netherite Scrap a try', '2 Frammenti di netherite per tentativo', '2 незеритовых лома за попытку'),
@@ -579,15 +586,15 @@ export const ITEM_GROUPS = [
     ['🌙', 'Tramonto', L('The shadow blade, the other half: the same throws and pulls. By night its throws slow for 3 seconds and darken. Two people can hold one each, or one person both.',
                     'La lama dell\'ombra, l\'altra metà: stessi lanci e stesse trazioni. Di notte i suoi lanci rallentano per 3 secondi e danno Oscurità. Due persone possono tenerne una a testa, o una sola persona entrambe.',
                     'Клинок тени, вторая половина: те же броски и притягивания. Ночью его броски замедляют на 3 секунды и накладывают Тьму. Два человека могут держать по одному клинку, или один — оба.')],
-    ['🌑', 'Eclissi', L('Both blades joined (Sneak + F, 1 Polvere): half a block more reach, every swing hits twice, a throw bounces on three times. Chain different moves (a throw, a pull, a swing on the chain, a crater, a star) and each makes the next hit 25% harder, up to +125%; speed adds damage too. Pull someone up in the air, look down and hit: straight into the ground. Die and it leaves you, and your killer gets nothing. It can\'t be dropped or stored.',
-                    'Le due lame unite (Shift + F, 1 Polvere): mezzo blocco di portata in più, ogni fendente colpisce due volte, un lancio rimbalza altre tre volte. Concatena mosse diverse (un lancio, una trazione, un dondolo sulla catena, un cratere, una stella) e ognuna rende il colpo dopo più forte del 25%, fino al +125%; anche la velocità aggiunge danno. Tira qualcuno su in aria, guarda in basso e colpisci: dritto nel terreno. Se muori, la lama ti abbandona e chi ti uccide non prende niente. Non si può buttare né riporre.',
-                    'Оба клинка вместе (Shift + F, 1 Polvere): на полблока больше дальность, каждый взмах бьёт дважды, бросок отскакивает ещё три раза. Чередуй разные приёмы (бросок, притягивание, раскачку на цепи, кратер, звезду) — каждый усиливает следующий удар на 25%, до +125%; скорость тоже добавляет урон. Подтяни кого-нибудь в воздух, посмотри вниз и ударь — прямо в землю. Если умрёшь, клинок покинет тебя, и твой убийца ничего не получит. Его нельзя выбросить или убрать в хранилище.')],
+    ['🌑', 'Eclissi', L('Both blades joined (Sneak + F, 1 Polvere): half a block more reach, every swing hits twice, a throw bounces on three times. Chain different moves (a throw, a pull, a swing on the chain, a crater, a star) and each makes the next hit 20% harder, up to +80%; speed adds damage too. Pull someone up in the air, look down and hit: straight into the ground. Die and it leaves you, and your killer gets nothing. It can\'t be dropped or stored.',
+                    'Le due lame unite (Shift + F, 1 Polvere): mezzo blocco di portata in più, ogni fendente colpisce due volte, un lancio rimbalza altre tre volte. Concatena mosse diverse (un lancio, una trazione, un dondolo sulla catena, un cratere, una stella) e ognuna rende il colpo dopo più forte del 20%, fino al +80%; anche la velocità aggiunge danno. Tira qualcuno su in aria, guarda in basso e colpisci: dritto nel terreno. Se muori, la lama ti abbandona e chi ti uccide non prende niente. Non si può buttare né riporre.',
+                    'Оба клинка вместе (Shift + F, 1 Polvere): на полблока больше дальность, каждый взмах бьёт дважды, бросок отскакивает ещё три раза. Чередуй разные приёмы (бросок, притягивание, раскачку на цепи, кратер, звезду) — каждый усиливает следующий удар на 20%, до +80%; скорость тоже добавляет урон. Подтяни кого-нибудь в воздух, посмотри вниз и ударь — прямо в землю. Если умрёшь, клинок покинет тебя, и твой убийца ничего не получит. Его нельзя выбросить или убрать в хранилище.')],
     ['✨', 'Polvere di Stelle', L('Stardust: 1 Starsteel Shard makes 4. Every throw costs 1, and so does joining the blades.',
                     'Polvere di Stelle: 1 Starsteel Shard ne fa 4. Ogni lancio costa 1, e anche unire le lame.',
                     'Polvere di Stelle: из 1 Starsteel Shard получается 4. Каждый бросок стоит 1 штуку, как и соединение клинков.')],
-    ['🌠', 'Stella Cadente', L('2 Polvere and a glowstone dust make 2. In the off hand, right-click: a star drifts out through the air, and the blade holds on to it like a block. Star, pull, swing, let go, next star: that\'s how you cross the sky.',
-                    '2 Polvere e una polvere di luminite ne fanno 2. Nella mano secondaria, tasto destro: una stella si allontana lenta nell\'aria e la lama ci si aggrappa come a un blocco. Stella, trazione, dondolo, lascia, stella successiva: così si attraversa il cielo.',
-                    'Из 2 Polvere и светокаменной пыли получается 2. Возьми во вторую руку и нажми ПКМ: звезда медленно улетает по воздуху, и клинок цепляется за неё, как за блок. Звезда, притягивание, раскачка, отпустить, следующая звезда — так пересекают небо.')],
+    ['🌠', 'Stella Cadente', L('2 Polvere and a glowstone dust make 2. In the off hand, right-click: a star drifts out through the air, and the blade holds on to it like a block. Star, pull, swing, let go, next star: that\'s how you cross the sky. In a fight they\'re no way out: 5 seconds between stars, and they don\'t drift.',
+                    '2 Polvere e una polvere di luminite ne fanno 2. Nella mano secondaria, tasto destro: una stella si allontana lenta nell\'aria e la lama ci si aggrappa come a un blocco. Stella, trazione, dondolo, lascia, stella successiva: così si attraversa il cielo. In combattimento non sono una via di fuga: 5 secondi tra una stella e l\'altra, e non si allontanano.',
+                    'Из 2 Polvere и светокаменной пыли получается 2. Возьми во вторую руку и нажми ПКМ: звезда медленно улетает по воздуху, и клинок цепляется за неё, как за блок. Звезда, притягивание, раскачка, отпустить, следующая звезда — так пересекают небо. В бою это не путь к отступлению: 5 секунд между звёздами, и они не улетают.')],
     ['🔆', 'Sigillo dell\'Eclissi', L('32 Polvere, a Nether Star, 4 Echo Shards and 4 Glowstone. Used at sunrise or sunset it opens the Sottosopra, a ruined copy of the place you stand in, for you alone. The blades\' makers wait inside, and they fight for them. Win and a free blade is yours; die and you lose everything you carry. While both blades are held, nobody can open it.',
                     '32 Polvere, una Stella del Nether, 4 Schegge di risonanza e 4 Luminite. Usato all\'alba o al tramonto apre il Sottosopra, una copia in rovina del posto in cui sei, solo per te. Dentro ti aspettano gli autori delle lame, pronti a combattere per tenersele. Vinci e una lama libera è tua; muori e perdi tutto ciò che porti. Finché entrambe le lame hanno un possessore, nessuno può aprirlo.',
                     '32 Polvere, Звезда Незера, 4 осколка эха и 4 светокамня. Если использовать на рассвете или закате, открывает Sottosopra — разрушенную копию места, где ты стоишь, только для тебя. Внутри ждут создатели клинков, и они сражаются за них. Победишь — свободный клинок твой; умрёшь — потеряешь всё, что при тебе. Пока у обоих клинков есть владельцы, открыть его не может никто.')],
