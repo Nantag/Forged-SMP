@@ -4,7 +4,7 @@ The Season 3 site, at the root. Season 2's site is kept at `/s2/`; `/dev/` (the 
 
 - **Home / Rules:** "Season 3" in the hero; until `SITE.launch` is set it says "starting soon", then counts down, then
   shows the day. The Rules page has the season timeline (grace, PvP and the Rift, the Nether, the border, the Forge,
-  Tracking Hour, red rifts and calamity, the gem vault tiers, the Cold Forge) and counts down to each step once the
+  Tracking Hour, red rifts, the gem vault tiers, the Cold Forge) and counts down to each step once the
   launch date is set. The End is shown as closed.
 - **Gems:** the eleven gems with the live status of every one-of-a-kind item.
 - **Rift:** rare portals, downed and revive, red rifts, the 11 gem vaults and their keys.
