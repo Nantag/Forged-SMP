@@ -18,7 +18,7 @@
 //  ?fx=glitch    ?fx=reset forgets what this browser has already seen.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const L = (en, it) => ({ en, it });
+const L = (en, it, ru) => ({ en, it, ru });
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY = 'forged-fx-s3';
 const MUTE_KEY = 'forged-fx-mute';
@@ -29,31 +29,31 @@ const FRESH_UNLOCK = 3 * DAY;
 const FRESH_START = 4 * DAY;
 
 const TXT = {
-  unlocked:   L('Unlocked', 'Sbloccato'),
-  unlockedN:  L('{n} things opened while you were away', '{n} cose si sono aperte mentre non c\'eri'),
-  day:        L('Season 3 · day {d}', 'Stagione 3 · giorno {d}'),
-  seasonOnly: L('Season 3', 'Stagione 3'),
-  timeline:   L('See the timeline', 'Vedi la timeline'),
-  close:      L('Continue', 'Continua'),
-  connecting: L('> connecting to forged smp', '> connessione a forged smp'),
-  season:     L('SEASON 3', 'STAGIONE 3'),
-  logoAlt:    L('Forged SMP Season 3', 'Forged SMP Stagione 3'),
-  dayN:       L('Day {d}', 'Giorno {d}'),
-  soon:       L('Coming soon', 'In arrivo'),
-  startsInS:  L('Starts in {t}', 'Inizia tra {t}'),
-  soonLine:   L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.'),
-  graceLine:  L('The first hour is grace. Make your team.', 'La prima ora è tregua. Fai il tuo team.'),
-  openLine:   L('The world is open. Get in.', 'Il mondo è aperto. Entra.'),
-  begun:      L('has begun', 'è iniziata'),
-  forged:     L('The forge is lit', 'La forgia è accesa'),
-  join:       L('How to join', 'Come entrare'),
-  enter:      L('Enter the site', 'Entra nel sito'),
-  copy:       L('Copy', 'Copia'),
-  copied:     L('Copied', 'Copiato'),
-  startsIn:   L('Season 3 starts in', 'La Stagione 3 inizia tra'),
-  redacted:   L('???', '???'),
-  wrongGate:  L('Something opened. It shouldn\'t have.', 'Qualcosa si è aperto. Non doveva.'),
-  mute:       L('Mute', 'Muto'),
+  unlocked:   L('Unlocked', 'Sbloccato', 'Открыто'),
+  unlockedN:  L('{n} things opened while you were away', '{n} cose si sono aperte mentre non c\'eri', 'Пока тебя не было, открылось нового: {n}'),
+  day:        L('Season 3 · day {d}', 'Stagione 3 · giorno {d}', 'Сезон 3 · день {d}'),
+  seasonOnly: L('Season 3', 'Stagione 3', 'Сезон 3'),
+  timeline:   L('See the timeline', 'Vedi la timeline', 'Смотреть хронологию'),
+  close:      L('Continue', 'Continua', 'Продолжить'),
+  connecting: L('> connecting to forged smp', '> connessione a forged smp', '> подключение к forged smp'),
+  season:     L('SEASON 3', 'STAGIONE 3', 'СЕЗОН 3'),
+  logoAlt:    L('Forged SMP Season 3', 'Forged SMP Stagione 3', 'Forged SMP — Сезон 3'),
+  dayN:       L('Day {d}', 'Giorno {d}', 'День {d}'),
+  soon:       L('Coming soon', 'In arrivo', 'Скоро'),
+  startsInS:  L('Starts in {t}', 'Inizia tra {t}', 'Начало через {t}'),
+  soonLine:   L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.', 'В этом мире что-то не так. Куй несмотря ни на что.'),
+  graceLine:  L('The first hour is grace. Make your team.', 'La prima ora è tregua. Fai il tuo team.', 'Первый час — перемирие. Собери команду.'),
+  openLine:   L('The world is open. Get in.', 'Il mondo è aperto. Entra.', 'Мир открыт. Заходи.'),
+  begun:      L('has begun', 'è iniziata', 'начался'),
+  forged:     L('The forge is lit', 'La forgia è accesa', 'Кузница разожжена'),
+  join:       L('How to join', 'Come entrare', 'Как зайти'),
+  enter:      L('Enter the site', 'Entra nel sito', 'Перейти на сайт'),
+  copy:       L('Copy', 'Copia', 'Копировать'),
+  copied:     L('Copied', 'Copiato', 'Скопировано'),
+  startsIn:   L('Season 3 starts in', 'La Stagione 3 inizia tra', 'Сезон 3 начнётся через'),
+  redacted:   L('???', '???', '???'),
+  wrongGate:  L('Something opened. It shouldn\'t have.', 'Qualcosa si è aperto. Non doveva.', 'Что-то открылось. А не должно было.'),
+  mute:       L('Mute', 'Muto', 'Без звука'),
 };
 
 let C; // { SEASON, SITE, t, esc, launchAt }
@@ -454,7 +454,8 @@ function introScreen() {
 }
 function shortLeft(ms) {
   const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
-  return d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m % 60}m`;
+  const [ud, uh, um] = C.t(L(['d', 'h', 'm'], ['g', 'h', 'm'], ['д', 'ч', 'м']));
+  return d ? `${d}${ud} ${h}${uh}` : h ? `${h}${uh} ${m % 60}${um}` : `${m % 60}${um}`;
 }
 
 // The LAUNCH: the first time the site is opened after the season has started.
