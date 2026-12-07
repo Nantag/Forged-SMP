@@ -42,7 +42,7 @@ const TXT = {
   soon:       L('December 12 · time TBA', '12 dicembre · orario da definire', '12 декабря · время уточняется'),
   startsInS:  L('Starts in {t}', 'Inizia tra {t}', 'Начало через {t}'),
   soonLine:   L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.', 'В этом мире что-то не так. Куй несмотря ни на что.'),
-  graceLine:  L('The first hour is grace. Make your team.', 'La prima ora è tregua. Fai il tuo team.', 'Первый час — перемирие. Собери команду.'),
+  graceLine:  L('The first hour is grace. Make your team.', 'La prima ora è di tregua. Forma il tuo team.', 'Первый час — перемирие. Собери команду.'),
   openLine:   L('The world is open. Get in.', 'Il mondo è aperto. Entra.', 'Мир открыт. Заходи.'),
   begun:      L('has begun', 'è iniziata', 'начался'),
   forged:     L('The forge is lit', 'La forgia è accesa', 'Кузница разожжена'),
@@ -53,7 +53,7 @@ const TXT = {
   startsIn:   L('Season 3 starts in', 'La Stagione 3 inizia tra', 'Сезон 3 начнётся через'),
   redacted:   L('???', '???', '???'),
   wrongGate:  L('Something opened. It shouldn\'t have.', 'Qualcosa si è aperto. Non doveva.', 'Что-то открылось. А не должно было.'),
-  mute:       L('Mute', 'Muto', 'Без звука'),
+  mute:       L('Mute', 'Disattiva audio', 'Без звука'),
 };
 
 let C; // { SEASON, SITE, t, esc, launchAt }

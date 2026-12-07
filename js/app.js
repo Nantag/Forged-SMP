@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207m';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207m';
+} from './data.js?v=20261207n';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207n';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). English is the default; the EN/IT/RU switch in the
@@ -34,7 +34,7 @@ const U = {
   home: L('Home', 'Home', 'Главная'), gems: L('Gems', 'Gemme', 'Самоцветы'), rift: L('The Rift', 'La Rift', 'Rift'),
   forge: L('Forge', 'Forgia', 'Кузница'), bosses: L('Bosses', 'Boss', 'Боссы'), pvp: L('PvP', 'PvP', 'PvP'), items: L('Items', 'Oggetti', 'Предметы'), rules: L('Rules', 'Regole', 'Правила'), join: L('Join', 'Entra', 'Играть'), credits: L('Credits', 'Crediti', 'Авторы'),
   tagline: L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.', 'В этом мире что-то не так. Куй несмотря ни на что.'),
-  eyebrow: L('Minecraft Java · Story-driven survival SMP · Season 3', 'Minecraft Java · SMP survival con una storia · Stagione 3', 'Minecraft Java · сюжетный SMP на выживание · Сезон 3'),
+  eyebrow: L('Minecraft Java · Story-driven survival SMP · Season 3', 'Minecraft Java · SMP survival con una trama · Stagione 3', 'Minecraft Java · сюжетный SMP на выживание · Сезон 3'),
   intro: L('A heavily customised survival server built on around forty of our own plugins — made to be played, recorded and watched.',
            'Un server survival pesantemente personalizzato, costruito su una quarantina di plugin nostri — fatto per essere giocato, registrato e guardato.',
            'Глубоко переработанный сервер на выживание, построенный примерно на сорока наших собственных плагинах, — чтобы в нём играли, его записывали и смотрели.'),
@@ -52,7 +52,7 @@ const U = {
   stepsTitle: L('Get in, in three steps', 'Entra in tre passi', 'Три шага, чтобы зайти'),
   step1: L('Join the Discord', 'Entra nel Discord', 'Вступи в Discord'), step1t: L('Rules, announcements and the server guide live there.', 'Lì trovi regole, annunci e la guida del server.', 'Там правила, объявления и гид по серверу.'),
   step2: L('Connect', 'Connettiti', 'Подключись'), step2t: L(`Launch Minecraft ${SITE.version} and add the server address.`, `Avvia Minecraft ${SITE.version} e aggiungi l'indirizzo del server.`, `Запусти Minecraft ${SITE.version} и добавь адрес сервера.`),
-  step3: L('Make your team', 'Fai la tua squadra', 'Собери команду'), step3t: L('The first hour is grace: nobody can hurt anybody. Team up with /team before PvP opens.', 'La prima ora è di tregua: nessuno può ferire nessuno. Fai squadra con /team prima che si apra il PvP.', 'Первый час — перемирие: никто никого не может ранить. Объединись в команду через /team, пока не включилось PvP.'),
+  step3: L('Make your team', 'Forma il tuo team', 'Собери команду'), step3t: L('The first hour is grace: nobody can hurt anybody. Team up with /team before PvP opens.', 'La prima ora è di tregua: nessuno può ferire nessuno. Fai squadra con /team prima che si apra il PvP.', 'Первый час — перемирие: никто никого не может ранить. Объединись в команду через /team, пока не включилось PvP.'),
   news: L('Latest news', 'Ultime novità', 'Последние новости'),
   updated: L('Last updated', 'Ultimo aggiornamento', 'Последнее обновление'),
   notMojang: L('Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', 'Non è un prodotto ufficiale Minecraft. Non approvato né associato a Mojang o Microsoft.', 'Не является официальным продуктом Minecraft. Не одобрено компаниями Mojang и Microsoft и не связано с ними.'),
@@ -74,7 +74,7 @@ const U = {
                  'Каждый из этих предметов тоже существует в единственном экземпляре: снаряжение Riftborn куют, реликвии находят. Если такой предмет потерян, его можно добыть снова.'),
   wsLive: L('Live from the server', 'In diretta dal server', 'Прямо с сервера'),
   wsUpdated: L('updated {t}', 'aggiornato {t}', 'обновлено {t}'),
-  wsOwnedBy: L('Owned by', 'Di', 'Владелец:'),
+  wsOwnedBy: L('Owned by', 'Appartiene a', 'Владелец:'),
   wsCarried: L('carrying it', 'ce l\'ha addosso', 'при себе'),
   wsStashed: L('Somewhere in the world', 'Da qualche parte nel mondo', 'Где-то в мире'),
   wsStashedT: L('not on them right now', 'non ce l\'ha addosso ora', 'сейчас не при себе'),
@@ -86,8 +86,8 @@ const U = {
   wsFreeOther: L('Not in the world', 'Non è nel mondo', 'Отсутствует в мире'),
   wsFreeOtherT: L('it can be had again', 'si può riottenere', 'можно добыть снова'),
   wsOut: L('Out in the world', 'Nel mondo', 'В мире'),
-  wsOutT: L('not seen on anyone yet', 'non ancora vista addosso a nessuno', 'пока ни у кого не видели'),
-  wsSeen: L('seen {t}', 'vista {t}', 'видели {t}'),
+  wsOutT: L('not seen on anyone yet', 'nessun avvistamento finora', 'пока ни у кого не видели'),
+  wsSeen: L('seen {t}', 'ultimo avvistamento {t}', 'видели {t}'),
   wsJustNow: L('just now', 'adesso', 'только что'),
   wsAgo: L('{t} ago', '{t} fa', '{t} назад'),
   wsCounts: L('{held} carried · {stashed} elsewhere · {free} unclaimed', '{held} addosso · {stashed} altrove · {free} non reclamate', '{held} при владельцах · {stashed} в тайниках · {free} без владельца'),
@@ -120,7 +120,7 @@ const U = {
                'Сила Okay / Good / Flawless. Усиления — это обычные бонусы атрибутов, ничего активировать не нужно.'),
   coldTech: L('Frost techniques', 'Tecniche del gelo', 'Морозные техники'),
   coldTechNote: L('Okay / Good / Flawless strength. Okay and Good teach one technique; Flawless teaches two — you pick the first at full strength, the second comes at Good.',
-                  'Forza Okay / Good / Flawless. Okay e Good insegnano una tecnica; Flawless due — scegli la prima alla forza massima, la seconda arriva a Good.',
+                  'Forza Okay / Good / Flawless. Okay e Good insegnano una tecnica; Flawless due — scegli la prima alla forza massima, la seconda è di forza Good.',
                   'Сила Okay / Good / Flawless. Okay и Good обучают одной технике, Flawless — двум: первую ты выбираешь на полной силе, вторая идёт на уровне Good.'),
   runesNote: L('Common / Rare / Epic: the rune\'s own rarity, rolled when it drops.', 'Comune / Rara / Epica: la rarità della runa, decisa quando cade.', 'Обычная / Редкая / Эпическая: собственная редкость руны, определяется при выпадении.'),
   coldForge: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
@@ -136,13 +136,13 @@ const U = {
                 'Их одиннадцать, по одному в конце каждого хранилища. Каждый сражается тем самым самоцветом, который охраняет: знаешь самоцвет — знаешь и бой.'),
   // pvp
   pvpLead: L('PvP is on — with rules. Teams for your crew, bounties with real items, and a daily hour where nobody can hide.',
-             'Il PvP è attivo — con regole. Team per il tuo gruppo, taglie con oggetti veri e un\'ora al giorno in cui nessuno può nascondersi.',
+             'Il PvP è attivo — ma con delle regole. Team per il tuo gruppo, taglie con oggetti veri e un\'ora al giorno in cui nessuno può nascondersi.',
              'PvP включено — но по правилам. Команды для твоей компании, награды за голову из настоящих предметов и ежедневный час, когда никому не спрятаться.'),
   teams: L('Teams', 'Team', 'Команды'), teamsT: L('Up to 5 players. No stat boosts — only teamplay tools.', 'Fino a 5 giocatori. Nessun bonus alle statistiche — solo strumenti di squadra.', 'До 5 игроков. Никаких бонусов к характеристикам — только инструменты для командной игры.'),
   bounties: L('Bounties', 'Taglie', 'Награды за голову'), bountiesT: L('Put real items on someone\'s head. Whoever kills them next gets every item, instantly.', 'Metti oggetti veri sulla testa di qualcuno. Chi lo uccide per primo prende tutto, all\'istante.', 'Назначь настоящие предметы в награду за чью-то голову. Тот, кто убьёт цель следующим, мгновенно получит все предметы.'),
   tracking: L('Tracking Hour', 'Tracking Hour', 'Tracking Hour'),
   trackingT: L('From one day into the season, every day at 21:00 (Italian time) the Locator Bar — the HUD strip showing the direction of every other online player — switches on for everyone, for 15 minutes. Five minutes before, everyone gets a warning in chat: hide better, get safe, or get ready to hunt.',
-               'Da un giorno dopo l\'inizio della stagione, ogni giorno alle 21:00 (ora italiana) la Locator Bar — la barra dell\'HUD che mostra la direzione di ogni altro giocatore online — si accende per tutti, per 15 minuti. Cinque minuti prima arriva un avviso in chat: nasconditi meglio, mettiti al sicuro o preparati a cacciare.',
+               'A partire da un giorno dopo l\'inizio della stagione, ogni giorno alle 21:00 (ora italiana) la Locator Bar — la barra dell\'HUD che mostra la direzione di ogni altro giocatore online — si accende per tutti, per 15 minuti. Cinque minuti prima arriva un avviso in chat: nasconditi meglio, mettiti al sicuro o preparati a cacciare.',
                'Начиная со второго дня сезона, каждый день в 21:00 (по итальянскому времени) Locator Bar — полоса на HUD, показывающая направление на каждого другого игрока онлайн, — включается у всех на 15 минут. За пять минут до этого все получают предупреждение в чат: спрячься получше, уйди в безопасное место или готовься к охоте.'),
   tracker: L('The Tracker', 'Il Tracker', 'Tracker'),
   trackerT: L('A staff-given compass that ignores Tracking Hour and works any time. Pick an online player: they\'re warned immediately, a countdown sits on your action bar, and one minute later your compass locks onto their live position for 5 minutes. It can\'t be dropped or stored while running, and it\'s consumed at the end.',
@@ -150,7 +150,7 @@ const U = {
               'Компас, который выдаёт персонал: он игнорирует Tracking Hour и работает в любое время. Выбери игрока онлайн: он сразу получает предупреждение, на твоей панели действий идёт обратный отсчёт, а через минуту компас 5 минут указывает на текущую позицию цели. Пока компас работает, его нельзя выбросить или убрать в хранилище, а в конце он исчезает.'),
   // items
   itemsLead: L('Custom gear around the server. Much of it is crafted (look in your recipe book); the rest is found in the Rift or won from bosses.',
-               'Equipaggiamento personalizzato sul server. Gran parte si crafta (guarda nel ricettario); il resto si trova nella Rift o si vince dai boss.',
+               'Equipaggiamento personalizzato del server. Gran parte si crafta (guarda nel ricettario); il resto si trova nella Rift o si ottiene dai boss.',
                'Особое снаряжение сервера. Многое крафтится (загляни в книгу рецептов); остальное находят в Rift или получают за победу над боссами.'),
   // join
   joinLead: L('Everything you need to get on the server and find your way around.', 'Tutto ciò che serve per entrare e orientarsi.', 'Всё, что нужно, чтобы зайти на сервер и освоиться.'),
@@ -177,7 +177,7 @@ const U = {
                'Сезон 3 не выдаёт всё в первый же день. Он раскрывается по частям — каждый этап появляется с заголовком на экране, а во внутриигровом гиде (/guide) появляется своя страница.'),
   seasonStart: L('Start', 'Inizio', 'Старт'),
   inCombat: L('While in combat', 'Durante il combattimento', 'Во время боя'),
-  inCombatT: L('These apply only while you\'re flagged as in combat. Outside of combat, vanilla behavior applies.', 'Valgono solo mentre sei segnalato come in combattimento. Fuori dal combattimento vale il comportamento vanilla.', 'Это действует, только пока у тебя статус боя. Вне боя всё работает как в ванили.'),
+  inCombatT: L('These apply only while you\'re flagged as in combat. Outside of combat, vanilla behavior applies.', 'Valgono solo mentre sei in stato di combattimento. Fuori dal combattimento vale il comportamento vanilla.', 'Это действует, только пока у тебя статус боя. Вне боя всё работает как в ванили.'),
   gameRules: L('In-game rules', 'Regole in gioco', 'Правила в игре'),
   discordRules: L('Discord rules', 'Regole del Discord', 'Правила Discord'),
   notFound: L('This page slipped through a rift.', 'Questa pagina è finita in una rift.', 'Эта страница провалилась в рифт.'),
@@ -523,7 +523,7 @@ PAGES.rift = () => `
         ], [
           'Un colpo letale non ti uccide: vai <b>a terra</b>, e ti dissangui in 30 secondi se un compagno non si accovaccia accanto a te per 3,5 secondi per rialzarti. Non cade niente.',
           'Dissanguarti costa una vita e ti riporta all\'ultima stanza completata, con oggetti e XP.',
-          'Senza vite fai lo spettatore — tieni la tua roba e il credito se il team vince, ma non puoi saccheggiare i bauli.',
+          'Senza vite fai lo spettatore — tieni la tua roba e il completamento conta anche per te se il team vince, ma non puoi saccheggiare i bauli.',
           '<b class="warn">Perdere la rift ti costa tutto ciò che porti</b> (tutti senza vite o tempo scaduto). L\'XP resta. I caveau delle gemme funzionano allo stesso modo.',
           'Uscire tramite la magnetite in una rift ordinaria, o vincere, è sempre sicuro.',
           'I bauli di ender non si possono usare dentro.',
@@ -562,12 +562,12 @@ PAGES.rift = () => `
   ${section(u('modifiers'), `
     <div class="grid g2">
       <div class="card stat"><div class="stat-big">×1.35</div><h3>${t(L('Solo bonus', 'Bonus solo', 'Бонус за соло'))}</h3><p>${t(L('Finish a rift alone — nobody else ever enters — for more loot and XP.', 'Completa una rift da solo — nessun altro entra mai — per più bottino e XP.', 'Пройди рифт в одиночку — так, чтобы никто больше не входил, — и получи больше добычи и опыта.'))}</p></div>
-      <div class="card stat"><div class="stat-big">−15%</div><h3>${t(L('Streak fatigue', 'Affaticamento', 'Усталость от серии'))}</h3><p>${t(L('Each rift boss you killed in the last hour cuts your next rift\'s loot by 15%, down to 40%.', 'Ogni boss di rift ucciso nell\'ultima ora riduce il bottino della prossima del 15%, fino al 40%.', 'Каждый босс рифта, убитый тобой за последний час, урезает добычу следующего рифта на 15%, но не ниже 40%.'))}</p></div>
+      <div class="card stat"><div class="stat-big">−15%</div><h3>${t(L('Streak fatigue', 'Fatica da serie', 'Усталость от серии'))}</h3><p>${t(L('Each rift boss you killed in the last hour cuts your next rift\'s loot by 15%, down to 40%.', 'Ogni boss di rift ucciso nell\'ultima ora riduce il bottino della prossima del 15%, fino a un minimo del 40%.', 'Каждый босс рифта, убитый тобой за последний час, урезает добычу следующего рифта на 15%, но не ниже 40%.'))}</p></div>
     </div>
     <h3 class="sub">${u('challenges')}</h3>
     <p>${t(L('Optional goals shown on floating boards above the start room, vaults and shrines. Every one kept when the boss falls adds to your loot and XP multiplier — <b>one broken by anyone is lost for the whole party.</b>',
-             'Obiettivi facoltativi mostrati su pannelli sopra la stanza iniziale, i caveau e i santuari. Ognuno mantenuto quando cade il boss aumenta il moltiplicatore di bottino e XP — <b>se qualcuno ne rompe uno, è perso per tutto il gruppo.</b>',
-             'Необязательные цели на парящих табличках над стартовой комнатой, сокровищницами и святилищами. Каждая цель, выполненная к моменту гибели босса, повышает множитель добычи и опыта — <b>если кто-то её нарушит, она потеряна для всей группы.</b>'))}</p>
+             'Obiettivi facoltativi mostrati su pannelli sopra la stanza iniziale, i caveau e i santuari. Ogni obiettivo ancora rispettato quando cade il boss aumenta il moltiplicatore di bottino e XP — <b>se qualcuno ne viola uno, è perso per tutto il gruppo.</b>',
+             'Необязательные цели на парящих табличках над стартовой комнатой, сокровищницами и святилищами. Каждая цель, соблюдённая до гибели босса, повышает множитель добычи и опыта — <b>если кто-то её нарушит, она потеряна для всей группы.</b>'))}</p>
     <div class="grid g3">
       ${RIFT_CHALLENGES.map(c => `
         <div class="card challenge c-${c.level}"><div class="ch-head"><h3>${esc(t(c.name))}</h3><span class="ch-bonus">${c.bonus} ${t(L('each', 'l\'una', 'за каждое'))}</span></div>${list(c.list)}</div>`).join('')}
@@ -587,7 +587,7 @@ PAGES.rift = () => `
              'Una chiave è una cornice intorno all\'oggetto proprio della gemma — più la gemma è rara, più la cornice costa (Gem Shard e Gem Cluster vengono dal minerale di gemma, i Rift Core dalle rift rosse e dai boss). Ogni chiave è nel ricettario dall\'inizio, ma le rarità si aprono durante la stagione: Rare dopo 1 giorno, Epiche dopo 3, Leggendarie dopo 7, Mitiche dopo 14. La chiave di una gemma già nel mondo non si può fare né usare. Tasto destro per entrare — fino a 4 giocatori vicini vengono con te.',
              'Ключ — это рамка вокруг собственного предмета самоцвета: чем реже самоцвет, тем дороже рамка (Gem Shard и Gem Cluster добываются из руды самоцветов, Rift Core — в красных рифтах и с боссов). Все ключи есть в книге рецептов с самого начала, но уровни открываются по ходу сезона: редкие через 1 день, эпические через 3, легендарные через 7, мифические через 14. Ключ к самоцвету, который уже есть в мире, нельзя ни сделать, ни использовать. Нажми ПКМ, чтобы войти, — до 4 игроков поблизости пойдут с тобой.'))}</p>
     <p>${t(L('A Mythic key comes out dormant: carry it in the overworld for 20 minutes to attune it, under a beam of light that everyone can see — and come for. Log out and it starts over; die and the key drops. When a Mythic vault opens, its breach stays open behind you: up to 4 others can follow you in, and inside, PvP is on. Whoever finishes the ritual gets the gem.',
-             'Una chiave Mitica nasce dormiente: portala nell\'overworld per 20 minuti per attivarla, sotto un fascio di luce che tutti vedono — e possono venire a prendertela. Se esci, si ricomincia; se muori, la chiave cade. Quando un caveau Mitico si apre, la sua breccia resta aperta dietro di te: fino a 4 altri possono seguirti, e dentro il PvP è attivo. Chi completa il rituale prende la gemma.',
+             'Una chiave Mitica nasce dormiente: portala nell\'overworld per 20 minuti per attivarla, sotto un fascio di luce che tutti vedono — e possono venire a prendertela. Se esci dal gioco, si ricomincia da capo; se muori, la chiave cade. Quando un caveau Mitico si apre, la sua breccia resta aperta dietro di te: fino a 4 altri possono seguirti, e dentro il PvP è attivo. Chi completa il rituale prende la gemma.',
              'Мифический ключ появляется спящим: носи его в обычном мире 20 минут, чтобы активировать, — под лучом света, который видят все и по которому за тобой могут прийти. Выйдешь из игры — придётся начинать заново; умрёшь — ключ выпадет. Когда мифическое хранилище открывается, разлом за тобой остаётся открытым: ещё до 4 игроков могут последовать за тобой, и внутри включено PvP. Самоцвет получает тот, кто завершит ритуал.'))}</p>
 
     <div class="card keyvis">
@@ -665,7 +665,7 @@ PAGES.forge = () => `
           'Anyone can craft one and place it anywhere. Breaking it gives it back.',
           'It\'s always at full strength — which is why it\'s dear to make.',
         ], [
-          'La ricetta si sblocca <b>dodici ore dopo l\'inizio della stagione</b> — da lì è nel tuo ricettario.',
+          'La ricetta si sblocca <b>dodici ore dopo l\'inizio della stagione</b> — da quel momento è nel tuo ricettario.',
           'Chiunque può craftarne una e piazzarla ovunque. Rompendola la riprendi.',
           'È sempre alla massima potenza — ed è per questo che costa cara.',
         ], [
@@ -685,9 +685,9 @@ PAGES.forge = () => `
           `A hammer sweeps back and forth along a row of slots. The green slot is the sweet spot, with yellow on either side. <b>${FORGE.strikes} strikes</b>; the hammer speeds up after the first; a strike not made within ${FORGE.timeout} seconds is a miss.`,
           'The finished piece gets an enchant glow, and its tooltip lists the grade, the buffs and who forged it.',
         ], [
-          'Tieni in mano un pezzo d\'armatura — o spada, ascia, piccone, pala o zappa — e fai tasto destro sulla Forgia.',
-          `Ogni tentativo costa <b>${FORGE.cost.it.replace(' a tentativo', '')}</b> (un oggetto rinominato costa 1 Lingotto di netherite in più). Una persona alla volta.`,
-          `Un martello scorre avanti e indietro su una fila di caselle. La casella verde è il punto giusto, con il giallo ai lati. <b>${FORGE.strikes} colpi</b>; il martello accelera dopo il primo; un colpo non dato entro ${FORGE.timeout} secondi è mancato.`,
+          'Tieni nella mano principale un pezzo d\'armatura — o spada, ascia, piccone, pala o zappa — e fai tasto destro sulla Forgia.',
+          `Ogni tentativo costa <b>${FORGE.cost.it.replace(' per tentativo', '')}</b> (un oggetto rinominato costa 1 Lingotto di netherite in più). Una persona alla volta.`,
+          `Un martello scorre avanti e indietro su una fila di caselle. La casella verde è il punto giusto, con il giallo ai lati. <b>${FORGE.strikes} colpi</b>; il martello accelera dopo il primo; un colpo non dato entro ${FORGE.timeout} secondi conta come mancato.`,
           'Il pezzo finito brilla come incantato, e la descrizione mostra voto, potenziamenti e chi l\'ha forgiato.',
         ], [
           'Возьми в основную руку предмет брони — или меч, топор, кирку, лопату или мотыгу — и нажми ПКМ по Кузнице.',
@@ -722,7 +722,7 @@ PAGES.forge = () => `
           'It\'s also the only way to open a <b>rune slot</b>: miss at most one strike on that pass.',
         ], [
           'La ricetta si sblocca <b>nove giorni dopo l\'inizio della stagione</b>: una Forgia, circondata da Lingotti di netherite e Ghiaccio azzurro, e una Stella del Nether.',
-          `Accetta solo corazza, spada o piccone già forgiati <b>Flawless</b>, e costa <b>${FORGE.coldCost.it.replace(' a tentativo', '')}</b>.`,
+          `Accetta solo corazza, spada o piccone già forgiati <b>Flawless</b>, e costa <b>${FORGE.coldCost.it.replace(' per tentativo', '')}</b>.`,
           'Stesso martello, ma invece di altre statistiche insegna al pezzo una <b>tecnica del gelo</b> — qualcosa che fa in combattimento, o in miniera.',
           'È anche l\'unico modo per aprire uno <b>slot per rune</b>: puoi mancare al massimo un colpo in quel passaggio.',
         ], [
@@ -745,9 +745,9 @@ PAGES.forge = () => `
         'Socket: the piece in your main hand, the rune in your off hand, sneak + right-click.',
         'Sneak + right-click with an empty off hand pulls it back out, unbroken.',
       ], [
-        'Sono oggetti a sé, si trovano nei bauli delle rift (soprattutto in quelli del boss, le epiche nelle rift rosse).',
+        'Sono oggetti a sé, si trovano nei bauli delle rift (soprattutto in quelli del boss, quelle epiche nelle rift rosse).',
         'Una runa va in uno <b>slot per rune</b> — arma, corazza o piccone ne ottengono uno da un buon passaggio alla Forgia Fredda.',
-        'Incastonare: il pezzo in mano, la runa nella mano secondaria, shift + tasto destro.',
+        'Incastonare: il pezzo nella mano principale, la runa nella mano secondaria, shift + tasto destro.',
         'Shift + tasto destro con la mano secondaria vuota la toglie, intatta.',
       ], [
         'Отдельные предметы, их находят в сундуках рифтов (чаще всего в сундуках босса, эпические — в красных рифтах).',
@@ -1024,7 +1024,7 @@ const roleChip = r => r.yt
 PAGES.credits = () => {
   const m = CREDITS.maker, st = CREDITS.star, e = CREDITS.eclissi;
   return `
-  ${head(u('credits'), t(L('The people behind Forged SMP. Move over them, and click.', 'Le persone dietro Forged SMP. Passaci sopra, e clicca.', 'Люди, стоящие за Forged SMP. Наведи на них курсор и кликни.')), t(L('FORGED SMP · CREDITS', 'FORGED SMP · CREDITI', 'FORGED SMP · АВТОРЫ')))}
+  ${head(u('credits'), t(L('The people behind Forged SMP. Move over them, and click.', 'Le persone dietro Forged SMP. Passaci sopra col mouse e clicca.', 'Люди, стоящие за Forged SMP. Наведи на них курсор и кликни.')), t(L('FORGED SMP · CREDITS', 'FORGED SMP · CREDITI', 'FORGED SMP · АВТОРЫ')))}
 
   <section class="block">
     <article class="card cr-card cr-maker" style="--c:${m.c}">
@@ -1120,9 +1120,9 @@ const ESCALATION = [
 ];
 const MEME = {
   maker: [L('Ability too OP?', 'Abilità troppo OP?', 'Способность слишком OP?'), L('Make an even more OP counter', 'Fai un counter ancora più OP', 'Сделай контру ещё более OP')],
-  star: [L('And that\'s why', 'Ed ecco perché', 'Вот поэтому'), L('ItsSt4rDust is the balancer', 'ItsSt4rDust fa il bilanciamento', 'ItsSt4rDust отвечает за баланс')],
+  star: [L('And that\'s why', 'Ed ecco perché', 'Вот поэтому'), L('ItsSt4rDust is the balancer', 'ItsSt4rDust si occupa del bilanciamento', 'ItsSt4rDust отвечает за баланс')],
 };
-const NERF = { size: 'nerf', who: 'ItsSt4rDust', c: '#c23cff', title: 'HOTFIX', lines: [L('Everyone: −45% size.', 'Tutti: −45% di taglia.', 'Все: −45% к размеру.'), L('Way too strong.', 'Decisamente troppo forti.', 'Слишком уж сильные.')] };
+const NERF = { size: 'nerf', who: 'ItsSt4rDust', c: '#c23cff', title: 'HOTFIX', lines: [L('Everyone: −45% size.', 'Tutti: −45% di dimensioni.', 'Все: −45% к размеру.'), L('Way too strong.', 'Decisamente troppo forti.', 'Слишком уж сильные.')] };
 // Tiny pixel art for the crew eggs, drawn here: one character per pixel, '.' is empty.
 const pixArt = (rows, pal) => {
   let px = '';
