@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207k';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207k';
+} from './data.js?v=20261207l';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207l';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). English is the default; the EN/IT/RU switch in the
@@ -95,7 +95,7 @@ const U = {
   // rift
   riftLead: L('Instanced cave-dungeon expeditions for a party of up to 4, built fresh every time. PvE only — nobody can hurt anybody inside. You\'re kept in adventure mode (water buckets still work), and what you carry goes in and comes back with you.',
               'Spedizioni in dungeon-grotta istanziati per un gruppo fino a 4, generati da zero ogni volta. Solo PvE — nessuno può ferire nessuno. Sei in modalità avventura (i secchi d\'acqua funzionano), e ciò che porti entra ed esce con te.',
-              'Экспедиции в отдельные пещерные данжи для группы до 4 игроков, каждый раз генерируемые заново. Только PvE — внутри никто никого не может ранить. Ты остаёшься в режиме приключения (вёдра с водой работают), а всё, что при тебе, уходит туда и возвращается вместе с тобой.'),
+              'Экспедиции в отдельные пещерные данжи для группы до 4 игроков, каждый раз генерируемые заново. Только PvE — внутри никто никого не может ранить. Ты остаёшься в режиме приключений (вёдра с водой работают), а всё, что при тебе, уходит туда и возвращается вместе с тобой.'),
   gettingIn: L('Getting in', 'Come entrare', 'Как попасть внутрь'),
   kinds: L('Kinds of rift', 'Tipi di rift', 'Виды рифтов'), rooms: L('Rooms', 'Stanze', 'Комнаты'), timeLimit: L('Time', 'Tempo', 'Время'), lives: L('Lives', 'Vite', 'Жизни'),
   difficulty: L('Difficulty: gear score & tiers', 'Difficoltà: gear score e livelli', 'Сложность: gear score и уровни'),
@@ -109,8 +109,8 @@ const U = {
   riftCmds: L('Your record', 'Il tuo registro', 'Твой журнал'),
   // forge
   forgeLead: L('The Forge is a block you craft and place, like a smithing table. Hammer a piece of gear on it in a timing minigame to earn a permanent buff — or ruin it. Each piece gets exactly one shot, ever.',
-               'La Forgia è un blocco che si crafta e si piazza, come un tavolo da forgiatura. Martellaci sopra un pezzo di equipaggiamento in un minigioco a tempo per un potenziamento permanente — o rovinalo. Ogni pezzo ha un solo tentativo, per sempre.',
-               'Кузница — это блок, который крафтят и ставят, как кузнечный стол. Куй на ней снаряжение в мини-игре на тайминг, чтобы получить постоянное усиление, — или испорти его. У каждой вещи ровно одна попытка, навсегда.'),
+               'La Forgia è un blocco che si crafta e si piazza, come un banco da forgiatura. Martellaci sopra un pezzo di equipaggiamento in un minigioco a tempo per un potenziamento permanente — o rovinalo. Ogni pezzo ha un solo tentativo, per sempre.',
+               'Кузница — это блок, который крафтят и ставят, как стол кузнеца. Куй на ней снаряжение в мини-игре на тайминг, чтобы получить постоянное усиление, — или испорти его. У каждой вещи ровно одна попытка, навсегда.'),
   forgeBlock: L('The Forge block', 'Il blocco della Forgia', 'Блок кузницы'),
   useForge: L('Using the forge', 'Usare la forgia', 'Как пользоваться кузницей'),
   grades: L('Grades', 'Voti', 'Оценки'),
@@ -413,9 +413,9 @@ PAGES.gems = () => {
   ${section(u('gemRules'), `
     <div class="grid g2 rule-cards">
       <div class="card rule good"><h3>☝️ ${t(L('One at a time', 'Una alla volta', 'По одному за раз'))}</h3><p>${t(L('Only one gem works: the one in your hand (main hand first, then off hand) — or, with none in hand, the first gem on your hotbar. Gems deeper in your bag do nothing. Switching is easy.', 'Funziona una gemma sola: quella in mano (prima la mano principale, poi la secondaria) — oppure, senza gemme in mano, la prima gemma della hotbar. Quelle più in fondo all\'inventario non fanno niente. Cambiarla è facile.', 'Работает только один самоцвет: тот, что в руке (сначала основная рука, потом вторая), — или, если в руках нет ни одного, первый самоцвет на хотбаре. Самоцветы глубже в инвентаре ничего не делают. Переключаться легко.'))}</p></div>
-      <div class="card rule"><h3>💀 ${t(L('Always dropped', 'Si perde sempre alla morte', 'Всегда выпадает'))}</h3><p>${t(L('Whoever dies with a gem drops it — always, even with keepInventory. No chest, ender chest, bundle, item frame or pot takes one, and mobs can\'t pick one up: a gem is in someone\'s hands, or on the ground.', 'Chi muore con una gemma la lascia cadere — sempre, anche con keepInventory. Nessuna cassa, ender chest, sacchetto, cornice o vaso la accetta, e i mob non la raccolgono: una gemma è in mano a qualcuno, o per terra.', 'Кто умирает с самоцветом, тот его роняет — всегда, даже с keepInventory. Его не принимают ни сундук, ни сундук Края, ни мешок, ни рамка, ни горшок, и мобы не могут его подобрать: самоцвет либо в чьих-то руках, либо на земле.'))}</p></div>
+      <div class="card rule"><h3>💀 ${t(L('Always dropped', 'Si perde sempre alla morte', 'Всегда выпадает при смерти'))}</h3><p>${t(L('Whoever dies with a gem drops it — always, even with keepInventory. No chest, ender chest, bundle, item frame or pot takes one, and mobs can\'t pick one up: a gem is in someone\'s hands, or on the ground.', 'Chi muore con una gemma la lascia cadere — sempre, anche con keepInventory. Nessun baule, baule di ender, sacchetto, cornice o vaso decorato la accetta, e i mob non la raccolgono: una gemma è in mano a qualcuno, o per terra.', 'Кто умирает с самоцветом, тот его роняет — всегда, даже с keepInventory. Его не принимают ни сундук, ни эндер-сундук, ни мешок, ни рамка, ни узорчатая ваза, и мобы не могут его подобрать: самоцвет либо в чьих-то руках, либо на земле.'))}</p></div>
       <div class="card rule"><h3>🕳️ ${t(L('Lost — and back in its vault', 'Persa — e di nuovo nel suo caveau', 'Потерян — и снова в своём хранилище'))}</h3><p>${t(L('A gem is lost if it falls into the void, lies on the ground for 30 minutes, or its holder stops playing for 7 days. Then its vault can be conquered again. Dropped in a rift? When the rift closes, it comes back to you.', 'Una gemma va persa se cade nel vuoto, resta per terra 30 minuti, o chi la tiene smette di giocare per 7 giorni. A quel punto il suo caveau si può conquistare di nuovo. Caduta in una rift? Quando la rift si chiude, torna da te.', 'Самоцвет теряется, если падает в пустоту, лежит на земле 30 минут или его владелец перестаёт играть на 7 дней. Тогда его хранилище снова можно захватить. Самоцвет выпал в рифте? Когда рифт закроется, он вернётся к тебе.'))}</p></div>
-      <div class="card rule"><h3>🪞 ${t(L('Copies crumble', 'Le copie si sbriciolano', 'Копии рассыпаются'))}</h3><p>${t(L('There is only one of each. Any copy that isn\'t the real one crumbles to dust.', 'Ce n\'è una sola per tipo. Qualsiasi copia che non sia quella vera si sbriciola in polvere.', 'Каждый существует в единственном экземпляре. Любая копия, кроме настоящего, рассыпается в пыль.'))}</p></div>
+      <div class="card rule"><h3>🪞 ${t(L('Copies crumble', 'Le copie si sbriciolano', 'Копии рассыпаются'))}</h3><p>${t(L('There is only one of each. Any copy that isn\'t the real one crumbles to dust.', 'Ce n\'è una sola per tipo. Qualsiasi copia che non sia quella vera si sbriciola in polvere.', 'Каждый самоцвет существует в единственном экземпляре. Любая подделка рассыпается в пыль.'))}</p></div>
     </div>`)}
 
   ${section(u('gemList'), `
@@ -472,7 +472,7 @@ PAGES.rift = () => `
                  'Рифты — редкость. Каждые 3 часа с вероятностью 50% открывается разрыв, по одному за раз: в 30–70 блоках от игрока, который в сети не меньше 10 минут, и никогда возле спавна. Его отмечает луч света, и все в радиусе 1200 блоков узнают направление. Он остаётся открытым 25 минут. Кликни по нему, чтобы приготовиться: все, кто кликнет в течение 20 секунд, войдут вместе, до 4 человек.'))}</p></div>
       <div class="card"><h3>🗝️ ${t(L('Rift Key: join to help', 'Rift Key: entra per aiutare', 'Rift Key: войти на помощь'))}</h3>
         <p>${t(L('A Rift Key lets you — and allies within 8 blocks — enter a rift someone else has already started, to help them. It can\'t open a rift on its own. A 60-minute key cooldown applies. Craft: 2 Echo Shards + an Ender Eye + an Amethyst Shard, shapeless.',
-                 'Una Rift Key fa entrare te — e gli alleati entro 8 blocchi — in una rift già avviata da altri, per aiutarli. Da sola non apre rift. Si applica un cooldown di 60 minuti. Craft: 2 Frammenti di eco + un Occhio di Ender + un Frammento di ametista, senza forma.',
+                 'Una Rift Key fa entrare te — e gli alleati entro 8 blocchi — in una rift già avviata da altri, per aiutarli. Da sola non apre rift. Si applica un cooldown di 60 minuti. Craft: 2 Schegge di risonanza + un Occhio di ender + una Scheggia di ametista, senza forma.',
                  'Rift Key позволяет тебе — и союзникам в радиусе 8 блоков — войти в рифт, который уже начал кто-то другой, чтобы помочь. Сам по себе ключ рифт не открывает. Действует перезарядка ключа — 60 минут. Крафт: 2 осколка эха + Око Эндера + осколок аметиста, в любом порядке.'))}</p>
         <div class="shapeless" aria-label="Rift Key recipe"><span title="Echo Shard">${ico('🔷', 'Echo Shard')}</span><span title="Echo Shard">${ico('🔷', 'Echo Shard')}</span><span title="Eye of Ender">${ico('👁️', 'Eye of Ender')}</span><span title="Amethyst Shard">${ico('💜', 'Amethyst Shard')}</span><b>→</b><span title="Rift Key">${ico('🗝️', 'Rift Key')}</span></div></div>
     </div>`)}
@@ -523,17 +523,17 @@ PAGES.rift = () => `
         ], [
           'Un colpo letale non ti uccide: vai <b>a terra</b>, e ti dissangui in 30 secondi se un compagno non si accovaccia accanto a te per 3,5 secondi per rialzarti. Non cade niente.',
           'Dissanguarti costa una vita e ti riporta all\'ultima stanza completata, con oggetti e XP.',
-          'Senza vite fai lo spettatore — tieni la tua roba e il credito se il team vince, ma non puoi saccheggiare i forzieri.',
+          'Senza vite fai lo spettatore — tieni la tua roba e il credito se il team vince, ma non puoi saccheggiare i bauli.',
           '<b class="warn">Perdere la rift ti costa tutto ciò che porti</b> (tutti senza vite o tempo scaduto). L\'XP resta. I caveau delle gemme funzionano allo stesso modo.',
           'Uscire tramite la magnetite in una rift ordinaria, o vincere, è sempre sicuro.',
-          'Gli ender chest non si possono usare dentro.',
+          'I bauli di ender non si possono usare dentro.',
         ], [
           'Смертельный удар не убивает: ты <b>падаешь без сил</b> и истекаешь кровью за 30 секунд, если союзник не присядет рядом на 3,5 секунды, чтобы тебя поднять. Ничего не выпадает.',
           'Если истечёшь кровью, теряешь жизнь и возвращаешься в последнюю пройденную комнату — с вещами и опытом.',
           'Без жизней ты становишься наблюдателем — сохраняешь вещи и засчитанное прохождение, если команда победит, но не можешь лутать сундуки.',
           '<b class="warn">Проигрыш рифта стоит всего, что при тебе</b> (у всех кончились жизни или вышло время). Опыт остаётся. Хранилища самоцветов работают так же.',
           'Выйти через магнетит в обычном рифте или победить — всегда безопасно.',
-          'Сундуки Края внутри использовать нельзя.',
+          'Эндер-сундуки внутри использовать нельзя.',
         ]))}
       </div>
       <div class="card">
@@ -544,14 +544,14 @@ PAGES.rift = () => `
           'Netherite doesn\'t scale: a few ancient debris, some scrap and the occasional ingot.',
           'Chests sometimes hold a <b>forge rune</b> (the boss\'s chests far more often), and vaults sometimes a <b>Phoenix Feather</b>.',
         ], [
-          'Il boss lascia da 2 a 4 forzieri, di più ai livelli difficili — uno in più in una rift rossa. Hai 3 minuti per saccheggiare prima che la rift si chiuda.',
-          'Diamanti, smeraldi, bottiglie d\'XP, mele d\'oro, perle, libri incantati (Riparazione, Protezione IV, Affilatezza V, Fortuna III, Efficienza V dal livello 3), totem, mele d\'oro incantate, blocchi di diamante, gusci di shulker. Al livello massimo: un modello di potenziamento in netherite e, raramente, una Stella del Nether.',
+          'Il boss lascia da 2 a 4 bauli, di più ai livelli difficili — uno in più in una rift rossa. Hai 3 minuti per saccheggiare prima che la rift si chiuda.',
+          'Diamanti, smeraldi, ampolle d\'esperienza, mele d\'oro, perle, libri incantati (Ripristino, Protezione IV, Affilatezza V, Fortuna III, Efficienza V dal livello 3), totem, mele d\'oro incantate, blocchi di diamante, gusci di shulker. Al livello massimo: uno schema di forgiatura per il miglioramento di netherite e, raramente, una Stella del Nether.',
           'Le rift ordinarie sono le più magre. <b>Le rift rosse pagano molto di più</b>, più una tabella tutta loro: Rift Core, rune epiche, netherite, totem e libri.',
           'La netherite non scala: qualche detrito antico, un po\' di frammenti e ogni tanto un lingotto.',
-          'I forzieri a volte hanno una <b>runa della forgia</b> (quelli del boss molto più spesso), e i caveau a volte una <b>Phoenix Feather</b>.',
+          'I bauli a volte hanno una <b>runa della forgia</b> (quelli del boss molto più spesso), e i caveau a volte una <b>Phoenix Feather</b>.',
         ], [
           'Босс оставляет от 2 до 4 сундуков, больше на сложных уровнях — и ещё один в красном рифте. На лут есть 3 минуты, потом рифт закроется.',
-          'Алмазы, изумруды, пузырьки опыта, золотые яблоки, жемчуг, зачарованные книги (Починка, Защита IV, Острота V, Удача III, Эффективность V с 3-го уровня), тотемы, зачарованные золотые яблоки, алмазные блоки, панцири шалкеров. Высший уровень: шаблон незеритового улучшения и изредка Звезда Незера.',
+          'Алмазы, изумруды, пузырьки опыта, золотые яблоки, жемчуг, зачарованные книги (Починка, Защита IV, Острота V, Удача III, Эффективность V с 3-го уровня), тотемы, зачарованные золотые яблоки, алмазные блоки, панцири шалкеров. Высший уровень: кузнечный шаблон «Незеритовое улучшение» и изредка Звезда Незера.',
           'Обычные рифты — скромные. <b>Красные рифты платят гораздо больше</b>, плюс у них своя таблица: Rift Core, эпические руны, незерит, тотемы и книги.',
           'Незерит не масштабируется: немного древних обломков, чуть-чуть лома и изредка слиток.',
           'В сундуках иногда попадается <b>руна кузницы</b> (в сундуках босса гораздо чаще), а в сокровищницах — иногда <b>Phoenix Feather</b>.',
@@ -588,7 +588,7 @@ PAGES.rift = () => `
              'Ключ — это рамка вокруг собственного предмета самоцвета: чем реже самоцвет, тем дороже рамка (Gem Shard и Gem Cluster добываются из руды самоцветов, Rift Core — в красных рифтах и с боссов). Все ключи есть в книге рецептов с самого начала, но уровни открываются по ходу сезона: редкие через 1 день, эпические через 3, легендарные через 7, мифические через 14. Ключ к самоцвету, который уже есть в мире, нельзя ни сделать, ни использовать. Нажми ПКМ, чтобы войти, — до 4 игроков поблизости пойдут с тобой.'))}</p>
     <p>${t(L('A Mythic key comes out dormant: carry it in the overworld for 20 minutes to attune it, under a beam of light that everyone can see — and come for. Log out and it starts over; die and the key drops. When a Mythic vault opens, its breach stays open behind you: up to 4 others can follow you in, and inside, PvP is on. Whoever finishes the ritual gets the gem.',
              'Una chiave Mitica nasce dormiente: portala nell\'overworld per 20 minuti per attivarla, sotto un fascio di luce che tutti vedono — e possono venire a prendertela. Se esci, si ricomincia; se muori, la chiave cade. Quando un caveau Mitico si apre, la sua breccia resta aperta dietro di te: fino a 4 altri possono seguirti, e dentro il PvP è attivo. Chi completa il rituale prende la gemma.',
-             'Мифический ключ появляется спящим: носи его в обычном мире 20 минут, чтобы настроить, — под лучом света, который видят все и по которому за тобой могут прийти. Выйдешь из игры — придётся начинать заново; умрёшь — ключ выпадет. Когда мифическое хранилище открывается, разлом за тобой остаётся открытым: ещё до 4 игроков могут последовать за тобой, и внутри включено PvP. Самоцвет получает тот, кто завершит ритуал.'))}</p>
+             'Мифический ключ появляется спящим: носи его в обычном мире 20 минут, чтобы активировать, — под лучом света, который видят все и по которому за тобой могут прийти. Выйдешь из игры — придётся начинать заново; умрёшь — ключ выпадет. Когда мифическое хранилище открывается, разлом за тобой остаётся открытым: ещё до 4 игроков могут последовать за тобой, и внутри включено PvP. Самоцвет получает тот, кто завершит ритуал.'))}</p>
 
     <div class="card keyvis">
       <div class="keyvis-grid-wrap">
@@ -721,7 +721,7 @@ PAGES.forge = () => `
           'Same hammer, but instead of more stats it teaches the piece a <b>frost technique</b> — something it does in a fight, or at the rock face.',
           'It\'s also the only way to open a <b>rune slot</b>: miss at most one strike on that pass.',
         ], [
-          'La ricetta si sblocca <b>nove giorni dopo l\'inizio della stagione</b>: una Forgia, circondata da Lingotti di netherite e Ghiaccio blu, e una Stella del Nether.',
+          'La ricetta si sblocca <b>nove giorni dopo l\'inizio della stagione</b>: una Forgia, circondata da Lingotti di netherite e Ghiaccio azzurro, e una Stella del Nether.',
           `Accetta solo corazza, spada o piccone già forgiati <b>Flawless</b>, e costa <b>${FORGE.coldCost.it.replace(' a tentativo', '')}</b>.`,
           'Stesso martello, ma invece di altre statistiche insegna al pezzo una <b>tecnica del gelo</b> — qualcosa che fa in combattimento, o in miniera.',
           'È anche l\'unico modo per aprire uno <b>slot per rune</b>: puoi mancare al massimo un colpo in quel passaggio.',
@@ -745,7 +745,7 @@ PAGES.forge = () => `
         'Socket: the piece in your main hand, the rune in your off hand, sneak + right-click.',
         'Sneak + right-click with an empty off hand pulls it back out, unbroken.',
       ], [
-        'Oggetti a parte, trovati nei forzieri delle rift (soprattutto in quelli del boss, le epiche nelle rift rosse).',
+        'Sono oggetti a sé, si trovano nei bauli delle rift (soprattutto in quelli del boss, le epiche nelle rift rosse).',
         'Una runa va in uno <b>slot per rune</b> — arma, corazza o piccone ne ottengono uno da un buon passaggio alla Forgia Fredda.',
         'Incastonare: il pezzo in mano, la runa nella mano secondaria, shift + tasto destro.',
         'Shift + tasto destro con la mano secondaria vuota la toglie, intatta.',
@@ -1059,7 +1059,7 @@ PAGES.credits = () => {
       <p class="cr-duo-text"><b>${esc(e.name)}</b> — ${esc(t(e.text))}</p>
     </article>`)}
 
-  ${section(esc(t(L('Thanks to', 'Grazie a', 'Спасибо'))), `
+  ${section(esc(t(L('Thanks to', 'Grazie a', 'Благодарности'))), `
     <div class="grid g3 cr-crew">
       ${CREDITS.crew.map(p => `
         <article class="card cr-card cr-small" style="--c:${p.c}">
@@ -1116,7 +1116,7 @@ const ESCALATION = [
   { size: 'b3', who: 'nantag', c: '#ff3b4e', title: 'S1 · PATCH 1.0.3',
     lines: [L('Everything counters everything.', 'Tutto fa da counter a tutto.', 'Всё контрит всё.'), L('Everyone one-shots everyone.', 'Tutti shottano tutti.', 'Все ваншотают всех.'), L('Working as intended.', 'Funziona come previsto.', 'Работает как задумано.')] },
   { size: '', who: 'ItsSt4rDust', c: '#c23cff', title: 'HOTFIX 1.0.4',
-    lines: [L('ItsSt4rDust joined the game.', 'ItsSt4rDust è entrato in gioco.', 'ItsSt4rDust присоединился к игре.'), L('Everything nerfed. Balanced.', 'Tutto nerfato. Bilanciato.', 'Всё понерфлено. Сбалансировано.'), L('"Please stop adding counters."', '"Per favore smettila di aggiungere counter."', '«Пожалуйста, хватит добавлять контры».')] },
+    lines: [L('ItsSt4rDust joined the game.', 'ItsSt4rDust si è unito/a alla partita.', 'ItsSt4rDust присоединился к игре.'), L('Everything nerfed. Balanced.', 'Tutto nerfato. Bilanciato.', 'Всё понерфлено. Сбалансировано.'), L('"Please stop adding counters."', '"Per favore smettila di aggiungere counter."', '«Пожалуйста, хватит добавлять контры».')] },
 ];
 const MEME = {
   maker: [L('Ability too OP?', 'Abilità troppo OP?', 'Способность слишком OP?'), L('Make an even more OP counter', 'Fai un counter ancora più OP', 'Сделай контру ещё более OP')],
@@ -1334,8 +1334,8 @@ MOUNT.credits = () => {
       crewLater(1500, () => {
         card.insertAdjacentHTML('beforeend', `
           <div class="mc-died" role="status">
-            <b>${esc(t(L('You Died!', 'Sei morto!', 'Вы погибли!')))}</b>
-            <span>${esc(t(L('Keibongo was shot by Skeleton', 'Keibongo è stato trafitto da uno Scheletro', 'Keibongo застрелил скелет')))}</span>
+            <b>${esc(t(L('You Died!', 'Sei morto/a!', 'Вы умерли!')))}</b>
+            <span>${esc(t(L('Keibongo was shot by Skeleton', 'Keibongo è stato/a trafitto/a da Scheletro', 'Keibongo был застрелен скелетом')))}</span>
             <span>${esc(t(L('Score', 'Punteggio', 'Счёт')))}: <em>${N}</em></span>
             <button type="button">${esc(t(L('Respawn', 'Rinasci', 'Возродиться')))}</button>
           </div>`);

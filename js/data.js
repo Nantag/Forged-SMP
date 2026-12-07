@@ -29,7 +29,7 @@ export const NEWS = [
     body: L(
       'The combat AI behind the <a href="#/bosses">rift bosses and the gem guardians</a> has been rebuilt from the ground up. They read your combos and break out of them, throw pearls that land where they mean them to, lead their shots, get the shield up faster and see a mace dive coming. Same rules as you — they just play better.',
       'L\'IA di combattimento dietro i <a href="#/bosses">boss della Rift e i guardiani delle gemme</a> è stata rifatta da zero. Leggono le tue combo e ne escono, lanciano perle che arrivano esattamente dove vogliono, anticipano i tiri, alzano lo scudo più in fretta e vedono arrivare un colpo di mazza dall\'alto. Le regole sono le stesse che valgono per te — solo che giocano meglio.',
-      'Боевой ИИ <a href="#/bosses">боссов рифтов и стражей самоцветов</a> переписан с нуля. Они читают твои комбо и выходят из них, бросают жемчуг Края точно туда, куда нужно, стреляют на упреждение, быстрее поднимают щит и замечают, когда на них пикируют с булавой. Правила у них те же, что и у тебя, — просто играют они лучше.'),
+      'Боевой ИИ <a href="#/bosses">боссов рифтов и стражей самоцветов</a> переписан с нуля. Они читают твои комбо и выходят из них, бросают эндер-жемчуг точно туда, куда нужно, стреляют на упреждение, быстрее поднимают щит и замечают, когда на них пикируют с булавой. Правила у них те же, что и у тебя, — просто играют они лучше.'),
   },
   {
     date: '2026-11-11',
@@ -62,7 +62,7 @@ export const PILLARS = [
   { icon: '🕳️', page: 'rift', title: L('The Rift', 'La Rift', 'Rift'),
     text: L('Rare portals into instanced dungeons for parties of up to 4, built fresh every time. Red rifts drag you in.',
             'Portali rari verso dungeon istanziati per gruppi fino a 4, generati da zero ogni volta. Le rift rosse ti trascinano dentro.',
-            'Редкие порталы в отдельные данжи для групп до 4 игроков, каждый раз генерируемые заново. Красные рифты затягивают тебя сами.') },
+            'Редкие порталы в отдельные данжи для групп до 4 игроков; каждый данж генерируется заново. Красные рифты затягивают тебя сами.') },
   { icon: '🔨', page: 'forge', title: L('The Forge', 'La Forgia', 'Кузница'),
     text: L('Craft a Forge, place it, and hammer your gear on it in a timing minigame for a permanent buff — or ruin it.',
             'Crafta una Forgia, piazzala e martellaci sopra il tuo equipaggiamento in un minigioco a tempo per un potenziamento permanente — o rovinalo.',
@@ -139,7 +139,7 @@ export const GEMS = [
          'Magma Bolt (2 заряда): сгусток магмы, который поджигает цель и покрывает землю раскалённой коркой там, куда падает.'),
     sf: L('Eruption: the ground bursts around you, throwing everyone up in flames — anyone already burning is Melted first, their armour counting for half.',
           'Eruption: il terreno esplode intorno a te e scaglia tutti in aria tra le fiamme — chi sta già bruciando subisce prima Melted, e la sua armatura conta per metà.',
-          'Eruption: земля вокруг тебя взрывается и подбрасывает всех в пламени — на тех, кто уже горит, сначала действует Melted, и их броня считается лишь наполовину.') },
+          'Eruption: земля вокруг тебя взрывается и подбрасывает всех в воздух, охваченных пламенем, — на тех, кто уже горит, сначала действует Melted, и их броня считается лишь наполовину.') },
   { id: 'gem:venom', key: 'venom', tier: 'epic', icon: '🧪', name: 'Venom Gem', theme: L('poison', 'veleno', 'яд'),
     gifts: L(['Toxic Edge: your hits stack Venom, which eats through armour every second.', 'Antivenom: poison can\'t take you.'],
              ['Toxic Edge: i tuoi colpi accumulano cariche di Venom, che ogni secondo fanno danno passando attraverso l\'armatura.', 'Antivenom: il veleno non ha effetto su di te.'],
@@ -212,7 +212,7 @@ export const GEMS = [
           'Warden\'s Call: звуковой удар туда, куда ты смотришь, — и Тьма со Свечением для всех вокруг.') },
   { id: 'gem:sanguine', key: 'briar', tier: 'mythic', icon: '🌹', name: 'Briar Gem', theme: L('thorns', 'spine', 'шипы'),
     gifts: L(['Barbed: your hits always land as critical hits.', 'Thorned: your hits on a Thorned foe deal more.', 'Deep Roots: Strength from potions and beacons lasts four times as long.', 'Barkskin: no single blow takes more than 8 hearts from you.'],
-             ['Barbed: i tuoi colpi sono sempre critici.', 'Thorned: i tuoi colpi su un nemico con Thorned fanno più danno.', 'Deep Roots: la Forza da pozioni e beacon dura quattro volte tanto.', 'Barkskin: nessun colpo singolo ti toglie più di 8 cuori.'],
+             ['Barbed: i tuoi colpi sono sempre critici.', 'Thorned: i tuoi colpi su un nemico con Thorned fanno più danno.', 'Deep Roots: la Forza da pozioni e fari dura quattro volte tanto.', 'Barkskin: nessun colpo singolo ti toglie più di 8 cuori.'],
              ['Barbed: твои удары всегда критические.', 'Thorned: твои удары по врагу с Thorned наносят больше урона.', 'Deep Roots: Сила от зелий и маяков длится в четыре раза дольше.', 'Barkskin: ни один удар не снимет с тебя больше 8 сердец.']),
     f: L('Thornwheel (2 charges): a wheel of thorns that bounces off walls and Thorns whoever it cuts.',
          'Thornwheel (2 cariche): una ruota di spine che rimbalza sui muri e dà Thorned a chi taglia.',
@@ -337,8 +337,8 @@ export const OTHER_UNIQUES = [
 // ── Bosses ──────────────────────────────────────────────────────────────────
 // The gem vaults' guardians: each fights with the gem it guards.
 export const GUARDIANS = [
-  { gem: 'magma',   name: 'Pyrrhos',   title: L('the Living Forge', 'la Forgia Vivente', 'Живая Кузня'),          style: L('Molten bolts and burning ground; slag from above, the forge\'s own breath.', 'Dardi fusi e terreno in fiamme; scorie dall\'alto, il respiro della forgia.', 'Огненные сгустки и горящая земля; шлак сверху — дыхание самой кузни.') },
-  { gem: 'venom',   name: 'Vesska',    title: L('the Blight Mother', 'la Madre della Peste', 'Мать Порчи'),      style: L('Everything she touches carries her venom; her brood comes, and the air goes bad.', 'Tutto ciò che tocca porta il suo veleno; arriva la sua covata, e l\'aria si guasta.', 'Всё, к чему она прикасается, несёт её яд; приходит её выводок, и воздух отравлен.') },
+  { gem: 'magma',   name: 'Pyrrhos',   title: L('the Living Forge', 'la Forgia Vivente', 'Живая Кузница'),          style: L('Molten bolts and burning ground; slag from above, the forge\'s own breath.', 'Dardi fusi e terreno in fiamme; scorie dall\'alto, il respiro della forgia.', 'Огненные сгустки и горящая земля; шлак сверху — дыхание самой кузницы.') },
+  { gem: 'venom',   name: 'Vesska',    title: L('the Blight Mother', 'la Madre della Peste', 'Мать Порчи'),      style: L('Everything she touches carries her venom; her brood comes, and the air goes bad.', 'Tutto ciò che tocca porta il suo veleno; arriva la sua covata, e l\'aria si guasta.', 'Всё, к чему она прикасается, несёт её яд; приходит её выводок, и воздух становится ядовитым.') },
   { gem: 'fortune', name: 'Aurum',     title: L('the Gilded Hoarder', 'l\'Accumulatore Dorato', 'Золочёный Скряга'),   style: L('It sweeps through anything near it, flings its gold, and calls its keepers.', 'Spazza tutto ciò che ha vicino, scaglia il suo oro e chiama i suoi custodi.', 'Сметает всё рядом с собой, швыряется золотом и зовёт своих хранителей.') },
   { gem: 'rime',    name: 'Isolde',    title: L('the White Silence', 'il Silenzio Bianco', 'Белое Безмолвие'),        style: L('Lances of ice, walls of it, and a whiteout nobody sees through.', 'Lance di ghiaccio, muri di ghiaccio, e una tormenta in cui nessuno vede.', 'Ледяные копья, ледяные стены и белая мгла, сквозь которую никто не видит.') },
   { gem: 'tempest', name: 'Kaelos',    title: L('the Unbroken Storm', 'la Tempesta Indomita', 'Несломленная Буря'),     style: L('Always in the air, always somewhere else; the sky answers it.', 'Sempre in aria, sempre altrove; il cielo gli risponde.', 'Всегда в воздухе, всегда где-то ещё; ему отвечает небо.') },
@@ -353,7 +353,7 @@ export const GUARDIANS = [
 export const RIFT_BOSSES = [
   { name: 'The Rift Sovereign', where: L('Ordinary rifts', 'Rift ordinarie', 'Обычные рифты'),
     moves: L(['A giant that slams the ground in a telegraphed ring.', 'Calls its court at 66% and 33% health — it takes less damage while they live.', 'Rains marked meteors, blinks onto a player and slams.', 'Ends by marking every player for explosions.'],
-             ['Un gigante che colpisce il suolo in un anello segnalato.', 'Chiama la sua corte al 66% e al 33% di vita — subisce meno danni finché sono vivi.', 'Fa piovere meteore segnalate, si teletrasporta su un giocatore e colpisce.', 'Finisce marchiando ogni giocatore per delle esplosioni.'],
+             ['Un gigante che si schianta al suolo con un\'onda circolare annunciata in anticipo.', 'Chiama la sua corte al 66% e al 33% di vita — subisce meno danni finché sono vivi.', 'Fa piovere meteore segnalate, si teletrasporta su un giocatore e colpisce.', 'Per finire, marchia ogni giocatore con un\'esplosione in arrivo.'],
              ['Великан, который бьёт по земле, заранее показывая кольцо удара.', 'Призывает свою свиту при 66% и 33% здоровья — пока они живы, он получает меньше урона.', 'Обрушивает помеченные метеориты, телепортируется к игроку и бьёт.', 'В конце помечает каждого игрока для взрыва.']) },
   { name: 'The Crimson Sovereign', where: L('Red rifts', 'Rift rosse', 'Красные рифты'),
     moves: L(['Meteor showers and blink-strikes.', 'A black-hole pull followed by a slam.', 'Hexes.', 'Enrages at 20% health.'],
@@ -376,24 +376,24 @@ export const RIFT_KINDS = [
 ];
 
 export const RIFT_TIERS = [
-  { tier: 1, score: '0+',  mobs: L('Zombies and skeletons', 'Zombie e scheletri', 'Зомби и скелеты') },
-  { tier: 2, score: '12+', mobs: L('Tougher mixes', 'Mix più tosti', 'Смесь посложнее') },
+  { tier: 1, score: '0+',  mobs: L('Zombies and skeletons', 'Zombi e scheletri', 'Зомби и скелеты') },
+  { tier: 2, score: '12+', mobs: L('Tougher mixes', 'Mix più tosti', 'Мобы посложнее') },
   { tier: 3, score: '24+', mobs: L('Middle tier — full diamond, Protection IV, no supplies', 'Livello medio — diamante completo, Protezione IV, niente scorte', 'Средний уровень — полный алмазный комплект, Защита IV, без расходников') },
   { tier: 4, score: '36+', mobs: L('A properly stocked player', 'Un giocatore ben rifornito', 'Хорошо экипированный игрок') },
-  { tier: 5, score: '44+', mobs: L('Full diamond and a full inventory: vindicators, wither skeletons, evokers', 'Diamante completo e inventario pieno: vindicatori, scheletri wither, evocatori', 'Полный алмазный комплект и полный инвентарь: поборники, скелеты-иссушители, заклинатели') },
+  { tier: 5, score: '44+', mobs: L('Full diamond and a full inventory: vindicators, wither skeletons, evokers', 'Diamante completo e inventario pieno: vendicatori, scheletri di Wither, evocatori', 'Полный алмазный комплект и полный инвентарь: поборники, визер-скелеты, заклинатели') },
 ];
 
 export const RIFT_ROOMS = [
-  { icon: '🧟', name: L('Hollows', 'Hollows', 'Hollows'), text: L('Waves of mobs; the last wave brings an elite.', 'Ondate di mob; l\'ultima porta un\'élite.', 'Волны мобов; последняя приводит элитного.') },
+  { icon: '🧟', name: L('Hollows', 'Hollows', 'Hollows'), text: L('Waves of mobs; the last wave brings an elite.', 'Ondate di mob; l\'ultima porta un\'élite.', 'Волны мобов; в последней — элитный моб.') },
   { icon: '🔷', name: L('Sigil Chamber', 'Sigil Chamber', 'Sigil Chamber'), text: L('Four coloured pillars flash a sequence — strike them in the same order. Each round adds a step; a wrong one calls mobs.', 'Quattro pilastri colorati lampeggiano una sequenza — colpiscili nello stesso ordine. Ogni turno aggiunge un passo; uno sbagliato evoca mob.', 'Четыре цветных столба мигают в определённой последовательности — ударь по ним в том же порядке. Каждый раунд добавляет шаг; ошибка призывает мобов.') },
-  { icon: '📦', name: L('Vault', 'Caveau', 'Сокровищница'), text: L('Chests to loot.', 'Forzieri da saccheggiare.', 'Сундуки с добычей.') },
-  { icon: '✨', name: L('Shrine', 'Santuario', 'Святилище'), text: L('Touch the enchanting table for a full heal and a returned life (once each).', 'Tocca il tavolo da incantesimi per una cura completa e una vita restituita (una volta a testa).', 'Коснись стола зачарований, чтобы полностью вылечиться и вернуть одну жизнь (один раз на каждого).') },
+  { icon: '📦', name: L('Vault', 'Caveau', 'Сокровищница'), text: L('Chests to loot.', 'Bauli da saccheggiare.', 'Сундуки с добычей.') },
+  { icon: '✨', name: L('Shrine', 'Santuario', 'Святилище'), text: L('Touch the enchanting table for a full heal and a returned life (once each).', 'Tocca il tavolo per incantesimi per una cura completa e una vita restituita (una volta a testa).', 'Коснись чародейского стола, чтобы полностью вылечиться и вернуть одну жизнь (один раз на каждого).') },
   { icon: '👑', name: L('The boss', 'Il boss', 'Босс'), text: L('The Rift Sovereign waits at the end.', 'Il Rift Sovereign aspetta alla fine.', 'В конце ждёт Rift Sovereign.') },
 ];
 
 export const RIFT_CHALLENGES = [
   { level: 'easy',   bonus: '+0.10×', name: L('Easy', 'Facile', 'Лёгкий'),
-    list: L(['Solve every sigil first time', 'No ender pearls', 'Clear in under half the time limit'], ['Risolvi ogni sigillo al primo tentativo', 'Niente perle di Ender', 'Completa in meno di metà del tempo'], ['Реши каждый сигил с первой попытки', 'Без жемчуга Края', 'Пройди быстрее чем за половину лимита времени']) },
+    list: L(['Solve every sigil first time', 'No ender pearls', 'Clear in under half the time limit'], ['Risolvi ogni sigillo al primo tentativo', 'Niente perle di ender', 'Completa in meno di metà del tempo'], ['Реши каждый сигил с первой попытки', 'Без эндер-жемчуга', 'Пройди быстрее чем за половину лимита времени']) },
   { level: 'medium', bonus: '+0.25×', name: L('Medium', 'Media', 'Средний'),
     list: L(['Nobody dies', 'No enchanted golden apples', 'No totems used'], ['Nessuno muore', 'Niente mele d\'oro incantate', 'Nessun totem usato'], ['Никто не умирает', 'Без зачарованных золотых яблок', 'Без тотемов']) },
   { level: 'hard',   bonus: '+1.0×',  name: L('Hard', 'Difficile', 'Сложный'),
@@ -401,7 +401,7 @@ export const RIFT_CHALLENGES = [
 ];
 
 export const GEM_KEY_FRAMES = {
-  epic:      { corner: { icon: '🔷', name: L('Gem Cluster', 'Gem Cluster', 'Gem Cluster') }, vert: { icon: '👁️', name: L('Eye of Ender', 'Occhio di Ender', 'Око Эндера') }, side: { icon: '💎', name: L('Diamond Block', 'Blocco di diamante', 'Алмазный блок') } },
+  epic:      { corner: { icon: '🔷', name: L('Gem Cluster', 'Gem Cluster', 'Gem Cluster') }, vert: { icon: '👁️', name: L('Eye of Ender', 'Occhio di ender', 'Око Эндера') }, side: { icon: '💎', name: L('Diamond Block', 'Blocco di diamante', 'Алмазный блок') } },
   legendary: { corner: { icon: '🔷', name: L('Gem Cluster', 'Gem Cluster', 'Gem Cluster') }, vert: { icon: '🔮', name: L('Rift Core', 'Rift Core', 'Rift Core') }, side: { icon: '💎', name: L('Diamond Block', 'Blocco di diamante', 'Алмазный блок') } },
   mythic:    { corner: { icon: '🔷', name: L('Gem Cluster', 'Gem Cluster', 'Gem Cluster') }, vert: { icon: '🔮', name: L('Rift Core', 'Rift Core', 'Rift Core') }, side: { icon: '⭐', name: L('Nether Star', 'Stella del Nether', 'Звезда Незера') } },
 };
@@ -410,17 +410,17 @@ export const GEM_VAULTS = [
   { gem: 'magma',    dungeon: 'The Ember Forge',      centre: ['🔥', L('Blaze Rod', 'Verga di blaze', 'Огненный стержень')],          guardian: 'Pyrrhos, the Living Forge' },
   { gem: 'venom',    dungeon: 'The Blight Hollow',    centre: ['🐡', L('Pufferfish', 'Pesce palla', 'Иглобрюх')],            guardian: 'Vesska, the Blight Mother' },
   { gem: 'fortune',  dungeon: 'The Gilded Hoard',     centre: ['🟩', L('Emerald Block', 'Blocco di smeraldo', 'Изумрудный блок')],  guardian: 'Aurum, the Gilded Hoarder' },
-  { gem: 'rime',     dungeon: 'The Frozen Cathedral', centre: ['🧊', L('Blue Ice', 'Ghiaccio blu', 'Синий лёд')],             guardian: 'Isolde, the White Silence' },
-  { gem: 'tempest',  dungeon: 'The Tempest Spire',    centre: ['🌬️', L('Breeze Rod', 'Verga di brezza', 'Стержень вихря')],        guardian: 'Kaelos, the Unbroken Storm',
+  { gem: 'rime',     dungeon: 'The Frozen Cathedral', centre: ['🧊', L('Blue Ice', 'Ghiaccio azzurro', 'Синий лёд')],             guardian: 'Isolde, the White Silence' },
+  { gem: 'tempest',  dungeon: 'The Tempest Spire',    centre: ['🌬️', L('Breeze Rod', 'Verga di brezza', 'Вихревой стержень')],        guardian: 'Kaelos, the Unbroken Storm',
     note: L('The parkour can only be crossed with wind charges.', 'Il parkour si attraversa solo con le cariche di vento.', 'Паркур можно пройти только с зарядами ветра.') },
-  { gem: 'umbral',   dungeon: 'The Hollow Between',   centre: ['💀', L('Wither Skeleton Skull', 'Teschio di scheletro wither', 'Череп скелета-иссушителя')], guardian: 'Sable, the Quiet Knife' },
+  { gem: 'umbral',   dungeon: 'The Hollow Between',   centre: ['💀', L('Wither Skeleton Skull', 'Teschio di scheletro di Wither', 'Череп визер-скелета')], guardian: 'Sable, the Quiet Knife' },
   { gem: 'lumen',    dungeon: 'The Sky Sanctum',      centre: ['🗿', L('Totem of Undying', 'Totem dell\'immortalità', 'Тотем бессмертия')], guardian: 'Auriel, the Last Light',
     note: L('The parkour can only be crossed with wind charges.', 'Il parkour si attraversa solo con le cariche di vento.', 'Паркур можно пройти только с зарядами ветра.') },
-  { gem: 'echo',     dungeon: 'The Listening Deep',   centre: ['🌀', L('Echo Shard', 'Frammento di eco', 'Осколок эха')],       guardian: 'Hollowmaw, the Listener',
+  { gem: 'echo',     dungeon: 'The Listening Deep',   centre: ['🌀', L('Echo Shard', 'Scheggia di risonanza', 'Осколок эха')],       guardian: 'Hollowmaw, the Listener',
     note: L('The pit is crossed in the dark.', 'Il baratro si attraversa al buio.', 'Пропасть преодолевают в темноте.') },
-  { gem: 'briar',    dungeon: 'The Overgrowth',       centre: ['🥚', L('Sniffer Egg', 'Uovo di sniffer', 'Яйцо нюхача')],       guardian: 'Morwen, the Thorn Queen' },
+  { gem: 'briar',    dungeon: 'The Overgrowth',       centre: ['🥚', L('Sniffer Egg', 'Uovo di fiutatore', 'Яйцо нюхача')],       guardian: 'Morwen, the Thorn Queen' },
   { gem: 'anchor',   dungeon: 'The Drowned Citadel',  centre: ['🌊', L('Heart of the Sea', 'Cuore del mare', 'Сердце моря')],    guardian: 'Thalassar, the Drowned Admiral' },
-  { gem: 'chrono',   dungeon: 'The Hour Vault',       centre: ['🧭', L('Recovery Compass', 'Bussola di recupero', 'Компас восстановления')], guardian: 'Aeon, the Hour Thief' },
+  { gem: 'chrono',   dungeon: 'The Hour Vault',       centre: ['🧭', L('Recovery Compass', 'Bussola del recupero', 'Возвратный компас')], guardian: 'Aeon, the Hour Thief' },
 ];
 
 // ── The Forge ───────────────────────────────────────────────────────────────
@@ -428,10 +428,10 @@ export const FORGE = {
   // The Forge block's recipe, row by row (Forge plugin). Opens 12 hours in.
   recipe: [['🟫', '⚒️', '🟫'], ['⬛', '🛠️', '⬛'], ['💎', '🔥', '💎']],
   recipeKey: [['🟫', L('Netherite Scrap', 'Frammento di netherite', 'Незеритовый лом')], ['⚒️', L('Anvil', 'Incudine', 'Наковальня')], ['⬛', L('Obsidian', 'Ossidiana', 'Обсидиан')],
-              ['🛠️', L('Smithing Table', 'Tavolo da forgiatura', 'Кузнечный стол')], ['💎', L('Diamond Block', 'Blocco di diamante', 'Алмазный блок')], ['🔥', L('Blast Furnace', 'Altoforno', 'Плавильная печь')]],
+              ['🛠️', L('Smithing Table', 'Banco da forgiatura', 'Стол кузнеца')], ['💎', L('Diamond Block', 'Blocco di diamante', 'Алмазный блок')], ['🔥', L('Blast Furnace', 'Forno fusorio', 'Плавильная печь')]],
   // The Cold Forge: a Forge in the middle. Opens 9 days in.
   coldRecipe: [['🧊', '🟪', '🧊'], ['🟪', '🔨', '🟪'], ['🧊', '⭐', '🧊']],
-  coldKey: [['🧊', L('Blue Ice', 'Ghiaccio blu', 'Синий лёд')], ['🟪', L('Netherite Ingot', 'Lingotto di netherite', 'Незеритовый слиток')], ['🔨', L('Forge', 'Forgia', 'Кузница')], ['⭐', L('Nether Star', 'Stella del Nether', 'Звезда Незера')]],
+  coldKey: [['🧊', L('Blue Ice', 'Ghiaccio azzurro', 'Синий лёд')], ['🟪', L('Netherite Ingot', 'Lingotto di netherite', 'Незеритовый слиток')], ['🔨', L('Forge', 'Forgia', 'Кузница')], ['⭐', L('Nether Star', 'Stella del Nether', 'Звезда Незера')]],
   cost:     L('2 Netherite Scrap a try', '2 Frammenti di netherite a tentativo', '2 незеритовых лома за попытку'),
   coldCost: L('2 Netherite Ingots a try', '2 Lingotti di netherite a tentativo', '2 незеритовых слитка за попытку'),
   strikes:  5,
@@ -449,41 +449,41 @@ export const FORGE = {
   // [name, okay, good, flawless, stat]
   buffs: [
     { slot: L('Helmet', 'Elmo', 'Шлем'), icon: '🪖', rows: [
-      ['Vitality', '+1', '+2', '+5', L('Max Health', 'Vita massima', 'Макс. здоровье')],
-      ['Resolve', '+0.5', '+1', '+2.5', L('Armor Toughness', 'Robustezza armatura', 'Твёрдость брони')],
-      ['Deep Breath', '+1', '+2', '+5', L('Breath', 'Respiro', 'Запас воздуха')],
-      ['Steadfast', '+5%', '+10%', '+25%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление отбрасыванию')] ] },
+      ['Vitality', '+1', '+2', '+5', L('Max Health', 'Salute massima', 'Максимальное здоровье')],
+      ['Resolve', '+0.5', '+1', '+2.5', L('Armor Toughness', 'Solidità dell\'armatura', 'Твёрдость брони')],
+      ['Deep Breath', '+1', '+2', '+5', L('Breath', 'Ossigeno aggiuntivo', 'Бонус к кислороду')],
+      ['Steadfast', '+5%', '+10%', '+25%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление к отбрасыванию')] ] },
     { slot: L('Chestplate', 'Corazza', 'Нагрудник'), icon: '🛡️', rows: [
       ['Bulwark', '+1', '+2', '+4', L('Armor', 'Armatura', 'Броня')],
-      ['Resolve', '+1', '+2', '+4', L('Armor Toughness', 'Robustezza armatura', 'Твёрдость брони')],
-      ['Vitality', '+2', '+4', '+8', L('Max Health', 'Vita massima', 'Макс. здоровье')],
-      ['Ironhide', '+10%', '+20%', '+40%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление отбрасыванию')],
-      ['Blast Ward', '+20%', '+40%', '+80%', L('Explosion Knockback Res.', 'Res. contraccolpo esplosioni', 'Сопр. отбрасыванию от взрывов')] ] },
+      ['Resolve', '+1', '+2', '+4', L('Armor Toughness', 'Solidità dell\'armatura', 'Твёрдость брони')],
+      ['Vitality', '+2', '+4', '+8', L('Max Health', 'Salute massima', 'Максимальное здоровье')],
+      ['Ironhide', '+10%', '+20%', '+40%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление к отбрасыванию')],
+      ['Blast Ward', '+20%', '+40%', '+80%', L('Explosion Knockback Res.', 'Resistenza al contraccolpo delle esplosioni', 'Сопротивление к отбрасыванию взрывом')] ] },
     { slot: L('Leggings', 'Gambali', 'Поножи'), icon: '👖', rows: [
       ['Swiftstep', '+3%', '+5%', '+12%', L('Move Speed', 'Velocità', 'Скорость')],
       ['Bulwark', '+0.5', '+1', '+2.5', L('Armor', 'Armatura', 'Броня')],
-      ['Ironhide', '+5%', '+10%', '+25%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление отбрасыванию')],
-      ['Resolve', '+0.5', '+1', '+2.5', L('Armor Toughness', 'Robustezza armatura', 'Твёрдость брони')] ] },
+      ['Ironhide', '+5%', '+10%', '+25%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление к отбрасыванию')],
+      ['Resolve', '+0.5', '+1', '+2.5', L('Armor Toughness', 'Solidità dell\'armatura', 'Твёрдость брони')] ] },
     { slot: L('Boots', 'Stivali', 'Ботинки'), icon: '🥾', rows: [
-      ['Featherfall', '−10%', '−20%', '−50%', L('Fall Damage', 'Danni da caduta', 'Урон от падения')],
+      ['Featherfall', '−10%', '−20%', '−50%', L('Fall Damage', 'Moltiplicatore del danno da caduta', 'Множитель урона от падения')],
       ['Sure-Footed', '+0.2', '+0.3', '+0.6', L('Step Height', 'Altezza del passo', 'Высота шага')],
       ['Swiftstep', '+3%', '+5%', '+12%', L('Move Speed', 'Velocità', 'Скорость')],
-      ['Ironhide', '+5%', '+10%', '+25%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление отбрасыванию')] ] },
+      ['Ironhide', '+5%', '+10%', '+25%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление к отбрасыванию')] ] },
     { slot: L('Sword', 'Spada', 'Меч'), icon: '🗡️', rows: [
-      ['Keen', '+0.25', '+0.5', '+1', L('Attack Damage', 'Danno d\'attacco', 'Урон атаки')],
+      ['Keen', '+0.25', '+0.5', '+1', L('Attack Damage', 'Danni per colpo', 'Урон при атаке')],
       ['Swift Blade', '+0.05', '+0.1', '+0.2', L('Attack Speed', 'Velocità d\'attacco', 'Скорость атаки')],
-      ['Sweeping Edge', '+10%', '+20%', '+40%', L('Sweep Damage', 'Danno della spazzata', 'Урон по площади')],
-      ['Long Reach', '+0.05', '+0.1', '+0.25', L('Attack Reach', 'Portata d\'attacco', 'Дальность атаки')] ] },
+      ['Sweeping Edge', '+10%', '+20%', '+40%', L('Sweep Damage', 'Rapporto del danno sferzante', 'Коэффициент разящего удара')],
+      ['Long Reach', '+0.05', '+0.1', '+0.25', L('Attack Reach', 'Raggio d\'interazione con le entità', 'Дальность взаимодействия с сущностями')] ] },
     { slot: L('Axe', 'Ascia', 'Топор'), icon: '🪓', rows: [
-      ['Keen', '+0.25', '+0.5', '+1', L('Attack Damage', 'Danno d\'attacco', 'Урон атаки')],
+      ['Keen', '+0.25', '+0.5', '+1', L('Attack Damage', 'Danni per colpo', 'Урон при атаке')],
       ['Swift Blade', '+0.05', '+0.1', '+0.2', L('Attack Speed', 'Velocità d\'attacco', 'Скорость атаки')],
-      ['Lumberjack', '+3', '+7', '+20', L('Chopping Speed', 'Velocità di taglio', 'Скорость рубки')],
-      ['Long Reach', '+0.05', '+0.1', '+0.25', L('Attack Reach', 'Portata d\'attacco', 'Дальность атаки')] ] },
+      ['Lumberjack', '+3', '+7', '+20', L('Chopping Speed', 'Efficienza d\'estrazione', 'Эффективность добычи')],
+      ['Long Reach', '+0.05', '+0.1', '+0.25', L('Attack Reach', 'Raggio d\'interazione con le entità', 'Дальность взаимодействия с сущностями')] ] },
     { slot: L('Pickaxe', 'Piccone', 'Кирка'), icon: '⛏️', rows: [
-      ['Excavator', '+6', '+14', '+40', L('Mining Speed', 'Velocità di scavo', 'Скорость добычи')],
-      ['Quickbreak', '+50%', '+100%', '+300%', L('Break Speed', 'Velocità di rottura', 'Скорость разрушения')],
-      ['Far Reach', '+1', '+2', '+4', L('Block Reach', 'Portata blocchi', 'Дальность до блоков')],
-      ['Deep Diver', '+20%', '+40%', '+80%', L('Underwater Mining', 'Scavo sott\'acqua', 'Добыча под водой')] ] },
+      ['Excavator', '+6', '+14', '+40', L('Mining Speed', 'Efficienza d\'estrazione', 'Эффективность добычи')],
+      ['Quickbreak', '+50%', '+100%', '+300%', L('Break Speed', 'Velocità di distruzione dei blocchi', 'Скорость разрушения блоков')],
+      ['Far Reach', '+1', '+2', '+4', L('Block Reach', 'Raggio d\'interazione con i blocchi', 'Дальность взаимодействия с блоками')],
+      ['Deep Diver', '+20%', '+40%', '+80%', L('Underwater Mining', 'Velocità d\'estrazione sott\'acqua', 'Скорость добычи под водой')] ] },
   ],
   // The Cold Forge's frost techniques: [name, okay, good, flawless, what it does]
   cold: [
@@ -495,32 +495,32 @@ export const FORGE = {
     { slot: L('Chestplate', 'Corazza', 'Нагрудник'), icon: '🛡️', rows: [
       ['Frost Shell', '2', '4', '6', L('hearts of ice when brought under 30% health (90 s cooldown)', 'cuori di ghiaccio quando scendi sotto il 30% di vita (cooldown 90 s)', 'ледяные сердца, когда здоровье падает ниже 30% (перезарядка 90 с)')],
       ['Chilling Retort', '1 s', '1.5 s', '2 s', L('whoever hits you in melee is slowed', 'chi ti colpisce in mischia viene rallentato', 'кто бьёт тебя в ближнем бою, тот замедляется')],
-      ['Thaw', '30%', '50%', '75%', L('weaker Grievous Wounds, Poison and Wither on you', 'Grievous Wounds, Veleno e Avvizzimento più deboli su di te', 'Grievous Wounds, Отравление и Иссушение действуют на тебя слабее')],
+      ['Thaw', '30%', '50%', '75%', L('weaker Grievous Wounds, Poison and Wither on you', 'Grievous Wounds, Avvelenamento e Avvizzimento più deboli su di te', 'Grievous Wounds, Отравление и Иссушение действуют на тебя слабее')],
       ['Cold Snap', '20%', '30%', '50%', L('less from the first hit after 10 s untouched', 'meno danno dal primo colpo dopo 10 s senza essere colpito', 'меньше урона от первого удара после 10 с без попаданий по тебе')] ] },
     { slot: L('Pickaxe', 'Piccone', 'Кирка'), icon: '⛏️', rows: [
       ['Cold Fortune', '5%', '10%', '20%', L('chance of one more drop from an ore', 'probabilità di un drop in più da un minerale', 'шанс получить с руды на один предмет больше')],
       ['Lava Seal', '33%', '66%', '100%', L('chance lava you uncover freezes over', 'probabilità che la lava che scopri si congeli', 'шанс, что открытая тобой лава застынет')],
-      ['Deep Cold', '30%', '50%', '80%', L('weaker Mining Fatigue on you', 'Affaticamento più debole su di te', 'Усталость действует на тебя слабее')],
+      ['Deep Cold', '30%', '50%', '80%', L('weaker Mining Fatigue on you', 'Affaticamento più debole su di te', 'Утомление действует на тебя слабее')],
       ['Hardened Haft', '25%', '40%', '50%', L('slower wear (after Unbreaking)', 'si consuma più piano (dopo Indistruttibilità)', 'изнашивается медленнее (поверх Прочности)')] ] },
   ],
   // Runes: [name, common, rare, epic, stat]
   runes: [
     { slot: L('Weapon', 'Arma', 'Оружие'), icon: '⚔️', rows: [
-      ['Brutal Edge', '+1.5', '+3', '+6', L('Attack Damage', 'Danno d\'attacco', 'Урон атаки')],
+      ['Brutal Edge', '+1.5', '+3', '+6', L('Attack Damage', 'Danni per colpo', 'Урон при атаке')],
       ['Frenzy', '+0.15', '+0.3', '+0.6', L('Attack Speed', 'Velocità d\'attacco', 'Скорость атаки')],
-      ['Reach', '+0.1', '+0.2', '+0.4', L('Attack Reach', 'Portata d\'attacco', 'Дальность атаки')],
-      ['Sweeper', '+30%', '+60%', '+120%', L('Sweep Damage', 'Danno della spazzata', 'Урон по площади')] ] },
+      ['Reach', '+0.1', '+0.2', '+0.4', L('Attack Reach', 'Raggio d\'interazione con le entità', 'Дальность взаимодействия с сущностями')],
+      ['Sweeper', '+30%', '+60%', '+120%', L('Sweep Damage', 'Rapporto del danno sferzante', 'Коэффициент разящего удара')] ] },
     { slot: L('Chestplate', 'Corazza', 'Нагрудник'), icon: '🛡️', rows: [
-      ['Titan\'s Heart', '+2', '+3', '+6', L('Max Health', 'Vita massima', 'Макс. здоровье')],
+      ['Titan\'s Heart', '+2', '+3', '+6', L('Max Health', 'Salute massima', 'Максимальное здоровье')],
       ['Aegis', '+2', '+4', '+8', L('Armor', 'Armatura', 'Броня')],
-      ['Unshakable', '+5%', '+10%', '+20%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление отбрасыванию')],
-      ['Juggernaut', '+2', '+4', '+8', L('Armor Toughness', 'Robustezza armatura', 'Твёрдость брони')],
+      ['Unshakable', '+5%', '+10%', '+20%', L('Knockback Resistance', 'Resistenza al contraccolpo', 'Сопротивление к отбрасыванию')],
+      ['Juggernaut', '+2', '+4', '+8', L('Armor Toughness', 'Solidità dell\'armatura', 'Твёрдость брони')],
       ['Featherweight', '+5%', '+10%', '+20%', L('Move Speed', 'Velocità', 'Скорость')] ] },
     { slot: L('Pickaxe', 'Piccone', 'Кирка'), icon: '⛏️', rows: [
-      ['Deep Vein', '+10', '+25', '+60', L('Mining Speed', 'Velocità di scavo', 'Скорость добычи')],
-      ['Overclock', '+100%', '+200%', '+500%', L('Break Speed', 'Velocità di rottura', 'Скорость разрушения')],
-      ['Long Arm', '+0.5', '+1', '+2', L('Block Reach', 'Portata blocchi', 'Дальность до блоков')],
-      ['Prospector', '+1', '+2', '+4', L('Luck', 'Fortuna', 'Удача')] ] },
+      ['Deep Vein', '+10', '+25', '+60', L('Mining Speed', 'Efficienza d\'estrazione', 'Эффективность добычи')],
+      ['Overclock', '+100%', '+200%', '+500%', L('Break Speed', 'Velocità di distruzione dei blocchi', 'Скорость разрушения блоков')],
+      ['Long Arm', '+0.5', '+1', '+2', L('Block Reach', 'Raggio d\'interazione con i blocchi', 'Дальность взаимодействия с блоками')],
+      ['Prospector', '+1', '+2', '+4', L('Luck', 'Fortuna', 'Везение')] ] },
   ],
 };
 
@@ -537,7 +537,7 @@ export const TEAM_COMMANDS = [
 
 export const TEAM_PERKS = [
   ['🚫', L('No friendly fire from abilities', 'Niente fuoco amico dalle abilità', 'Способности не бьют по своим'), L('Gem and item abilities can\'t hurt teammates. Plain sword swings still land — no cheap shots.', 'Le abilità di gemme e oggetti non feriscono i compagni. I colpi normali di spada però colpiscono — niente scorciatoie.', 'Способности самоцветов и предметов не ранят союзников. Обычные удары мечом по-прежнему проходят — так что без подлостей.')],
-  ['📦', L('Shared Team Chest', 'Team Chest condivisa', 'Общий Team Chest'), L('A live, always-in-sync inventory only your team can open. Needs 2+ members.', 'Un inventario sempre sincronizzato che solo il tuo team può aprire. Servono 2+ membri.', 'Живой, всегда синхронизированный инвентарь, который может открыть только твоя команда. Нужно от 2 участников.')],
+  ['📦', L('Shared Team Chest', 'Team Chest condivisa', 'Общий Team Chest'), L('A live, always-in-sync inventory only your team can open. Needs 2+ members.', 'Un inventario sempre sincronizzato che solo il tuo team può aprire. Servono 2+ membri.', 'Всегда синхронизированный инвентарь, который может открыть только твоя команда. Нужно от 2 участников.')],
   ['👁️', L('Teammate glow', 'Bagliore dei compagni', 'Подсветка союзников'), L('Craft a Sight Vial, sneak + right-click to toggle: your team glows through walls, even invisible. Only your team sees it.', 'Crafta una Sight Vial, shift + tasto destro per attivarla: il tuo team brilla attraverso i muri, anche se invisibile. Lo vede solo il tuo team.', 'Скрафти Sight Vial и переключай эффект через Shift + ПКМ: твоя команда светится сквозь стены, даже под невидимостью. Это видит только твоя команда.')],
   ['❤️', L('Low-health alerts', 'Avvisi vita bassa', 'Оповещения о низком здоровье'), L('Everyone is pinged when a teammate drops below 30% health.', 'Tutti ricevono un avviso quando un compagno scende sotto il 30% di vita.', 'Все получают сигнал, когда у союзника остаётся меньше 30% здоровья.')],
 ];
@@ -550,7 +550,7 @@ export const BOUNTY_RULES = L([
   'Teammates can\'t kill each other to claim a bounty.',
   '/bounty list opens a menu of everyone with a price on their head (look-only preview). /bounty list <player> gives a quick summary. /bounty cancel <player> takes yours back.',
 ], [
-  '/bounty put <giocatore> apre una cassa: metti fino a 45 stack e clicca Conferma. Il bersaglio viene avvisato.',
+  '/bounty put <giocatore> apre la schermata di un baule: metti fino a 45 stack e clicca Conferma. Il bersaglio viene avvisato.',
   'Solo l\'uccisione da parte di un giocatore la riscatta — mob, cadute, lava e vuoto non contano; la taglia resta.',
   'Le taglie si sommano: il killer riceve ogni oggetto di ogni taglia in un colpo, direttamente nell\'inventario (l\'eccesso cade ai suoi piedi).',
   'Non puoi mettere una taglia su te stesso. Il bersaglio deve solo aver già giocato — può essere offline.',
@@ -581,15 +581,15 @@ export const ITEM_GROUPS = [
                     'Клинок тени, вторая половина: те же броски и притягивания. Ночью его броски замедляют на 3 секунды и накладывают Тьму. Два человека могут держать по одному клинку, или один — оба.')],
     ['🌑', 'Eclissi', L('Both blades joined (Sneak + F, 1 Polvere): half a block more reach, every swing hits twice, a throw bounces on three times. Chain different moves (a throw, a pull, a swing on the chain, a crater, a star) and each makes the next hit 25% harder, up to +125%; speed adds damage too. Pull someone up in the air, look down and hit: straight into the ground. Die and it leaves you, and your killer gets nothing. It can\'t be dropped or stored.',
                     'Le due lame unite (Shift + F, 1 Polvere): mezzo blocco di portata in più, ogni colpo colpisce due volte, un lancio rimbalza tre volte. Concatena mosse diverse (un lancio, una trazione, un dondolo sulla catena, un cratere, una stella) e ognuna rende il colpo dopo più forte del 25%, fino al +125%; anche la velocità aggiunge danno. Tira qualcuno su in aria, guarda in basso e colpisci: dritto nel terreno. Se muori ti lascia, e chi ti uccide non prende niente. Non si può buttare né riporre.',
-                    'Оба клинка вместе (Shift + F, 1 Polvere): на полблока больше дальность, каждый взмах бьёт дважды, бросок отскакивает ещё три раза. Связывай разные приёмы (бросок, притягивание, раскачку на цепи, кратер, звезду) — каждый усиливает следующий удар на 25%, до +125%; скорость тоже добавляет урон. Подтяни кого-нибудь в воздух, посмотри вниз и ударь — прямо в землю. Если умрёшь, клинок покинет тебя, и твой убийца ничего не получит. Его нельзя выбросить или убрать в хранилище.')],
+                    'Оба клинка вместе (Shift + F, 1 Polvere): на полблока больше дальность, каждый взмах бьёт дважды, бросок отскакивает ещё три раза. Чередуй разные приёмы (бросок, притягивание, раскачку на цепи, кратер, звезду) — каждый усиливает следующий удар на 25%, до +125%; скорость тоже добавляет урон. Подтяни кого-нибудь в воздух, посмотри вниз и ударь — прямо в землю. Если умрёшь, клинок покинет тебя, и твой убийца ничего не получит. Его нельзя выбросить или убрать в хранилище.')],
     ['✨', 'Polvere di Stelle', L('Stardust: 1 Starsteel Shard makes 4. Every throw costs 1, and so does joining the blades.',
                     'Polvere di Stelle: 1 Starsteel Shard ne fa 4. Ogni lancio costa 1, e anche unire le lame.',
                     'Polvere di Stelle: из 1 Starsteel Shard получается 4. Каждый бросок стоит 1 штуку, как и соединение клинков.')],
     ['🌠', 'Stella Cadente', L('2 Polvere and a glowstone dust make 2. In the off hand, right-click: a star drifts out through the air, and the blade holds on to it like a block. Star, pull, swing, let go, next star: that\'s how you cross the sky.',
                     '2 Polvere e una polvere di luminite ne fanno 2. Nella mano secondaria, tasto destro: una stella parte nell\'aria e la lama ci si aggrappa come a un blocco. Stella, trazione, dondolo, molla, stella successiva: così si attraversa il cielo.',
-                    'Из 2 Polvere и светокаменной пыли получается 2. Во второй руке, ПКМ: звезда медленно улетает по воздуху, и клинок цепляется за неё, как за блок. Звезда, притягивание, раскачка, отпустить, следующая звезда — так пересекают небо.')],
+                    'Из 2 Polvere и светокаменной пыли получается 2. Возьми во вторую руку и нажми ПКМ: звезда медленно улетает по воздуху, и клинок цепляется за неё, как за блок. Звезда, притягивание, раскачка, отпустить, следующая звезда — так пересекают небо.')],
     ['🔆', 'Sigillo dell\'Eclissi', L('32 Polvere, a Nether Star, 4 Echo Shards and 4 Glowstone. Used at sunrise or sunset it opens the Sottosopra, a ruined copy of the place you stand in, for you alone. The blades\' makers wait inside, and they fight for them. Win and a free blade is yours; die and you lose everything you carry. While both blades are held, nobody can open it.',
-                    '32 Polvere, una Stella del Nether, 4 Frammenti di eco e 4 Luminite. Usato all\'alba o al tramonto apre il Sottosopra, una copia in rovina del posto in cui sei, solo per te. Dentro aspettano gli autori delle lame, e se le contendono. Vinci e una lama libera è tua; muori e perdi tutto ciò che porti. Finché entrambe le lame hanno un possessore, nessuno può aprirlo.',
+                    '32 Polvere, una Stella del Nether, 4 Schegge di risonanza e 4 Luminite. Usato all\'alba o al tramonto apre il Sottosopra, una copia in rovina del posto in cui sei, solo per te. Dentro aspettano gli autori delle lame, e se le contendono. Vinci e una lama libera è tua; muori e perdi tutto ciò che porti. Finché entrambe le lame hanno un possessore, nessuno può aprirlo.',
                     '32 Polvere, Звезда Незера, 4 осколка эха и 4 светокамня. Если использовать на рассвете или закате, открывает Sottosopra — разрушенную копию места, где ты стоишь, только для тебя. Внутри ждут создатели клинков, и они сражаются за них. Победишь — свободный клинок твой; умрёшь — потеряешь всё, что при тебе. Пока у обоих клинков есть владельцы, открыть его не может никто.')],
   ]},
   { name: L('Relics', 'Reliquie', 'Реликвии'), items: [
@@ -599,12 +599,12 @@ export const ITEM_GROUPS = [
     ['🕰️', 'The Stopped Clock', L('A boss reward — whoever lands the killing blow takes it. Right-click: time stops for everyone else within 8 blocks, players and bots alike. For 4 seconds they can\'t move, swing, shoot, eat or use anything (they can still look around, and still be hit). You aren\'t frozen. Reusable, 2-minute cooldown. A boss can never be stopped by it.', 'Ricompensa di un boss — la prende chi sferra il colpo mortale. Tasto destro: il tempo si ferma per tutti gli altri nel raggio di 8 blocchi, giocatori e bot. Per 4 secondi non possono muoversi, colpire, sparare, mangiare né usare nulla (possono ancora guardarsi intorno e subire colpi). Tu non resti bloccato. Riutilizzabile, cooldown di 2 minuti. Non può mai fermare un boss.', 'Награда за босса — достаётся тому, кто нанёс смертельный удар. ПКМ: время останавливается для всех остальных в радиусе 8 блоков, и для игроков, и для ботов. 4 секунды они не могут двигаться, бить, стрелять, есть или что-либо использовать (но могут осматриваться, и по ним можно бить). Тебя это не замораживает. Многоразового использования, перезарядка 2 минуты. Босса так остановить нельзя.')],
   ]},
   { name: L('Potions', 'Pozioni', 'Зелья'), items: [
-    ['⚔️', 'Combat Potion', L('Fire Resistance, Speed and Strength II in one. Brew a Battle Catalyst (blaze rods, magma cream, sugar and a diamond) into a Potion of Strength II. Glowstone: Speed II.', 'Resistenza al fuoco, Velocità e Forza II in una. Distilla un Battle Catalyst (verghe di blaze, crema di magma, zucchero e un diamante) in una Pozione di Forza II. Polvere di luminite: Velocità II.', 'Огнестойкость, Скорость и Сила II в одном зелье. Свари Battle Catalyst (огненные стержни, сгусток магмы, сахар и алмаз) с зельем силы II. Светокаменная пыль: Скорость II.')],
-    ['⛏️', 'Potion of Haste', L('An amethyst shard on an Awkward Potion. Corrupted: Mining Fatigue.', 'Un frammento di ametista su una Pozione Strana. Corrotta: Affaticamento.', 'Осколок аметиста в грубое зелье. Испорченное: Усталость.')],
-    ['🛡️', 'Potion of Armor Resistance', L('An armadillo scute on an Awkward Potion — your armour wears at half.', 'Una scaglia di armadillo su una Pozione Strana — la tua armatura si consuma la metà.', 'Щиток броненосца в грубое зелье — твоя броня изнашивается вдвое медленнее.')],
-    ['💥', 'Potion of Fragility', L('Only from Armor Resistance and a Brittle Eye (4 echo shards round a fermented spider eye). Throw it: armour and shields wear far faster, Unbreaking or not, and every hit does more.', 'Solo da Armor Resistance e un Brittle Eye (4 frammenti di eco intorno a un occhio di ragno fermentato). Lanciala: armature e scudi si consumano molto più in fretta, Indistruttibilità o no, e ogni colpo fa più danno.', 'Только из зелья Armor Resistance и Brittle Eye (4 осколка эха вокруг приготовленного паучьего глаза). Брось его: броня и щиты изнашиваются гораздо быстрее, с Прочностью или без, а каждый удар наносит больше урона.')],
-    ['🕊️', 'Elixir of Flight', L('A golden apple on Slow Falling. You fly until it runs out — even starting in mid-air. Not in a fight. Glowstone: faster. Corrupted: Levitation.', 'Una mela d\'oro su Caduta lenta. Voli finché dura — anche partendo a mezz\'aria. Non durante uno scontro. Polvere di luminite: più veloce. Corrotta: Levitazione.', 'Золотое яблоко в зелье плавного падения. Ты летаешь, пока оно действует, — даже если начать в воздухе. Не в бою. Светокаменная пыль: быстрее. Испорченное: Левитация.')],
-    ['🕶️', 'Potion of Concealment', L('An ink sac on an Awkward Potion. You vanish from the Locator Bar (Tracking Hour included), a Tracker\'s compass and the Echo Gem\'s senses — 2:00, or 5:00 with Redstone. Milk or dying ends it. Drink, splash or lingering.', 'Una sacca d\'inchiostro su una Pozione Strana. Sparisci dalla Locator Bar (anche durante la Tracking Hour), dalla bussola di un Tracker e dai sensi della gemma Echo — 2:00, o 5:00 con la redstone. Il latte o la morte ne annullano l\'effetto. Da bere, splash o persistente.', 'Чернильный мешок в грубое зелье. Ты исчезаешь с Locator Bar (в том числе во время Tracking Hour), с компаса Tracker и из чутья самоцвета Echo — на 2:00 или на 5:00 с редстоуном. Действие прекращают молоко или смерть. Бывает обычным, взрывным и оседающим.')],
+    ['⚔️', 'Combat Potion', L('Fire Resistance, Speed and Strength II in one. Brew a Battle Catalyst (blaze rods, magma cream, sugar and a diamond) into a Potion of Strength II. Glowstone: Speed II.', 'Resistenza al fuoco, Velocità e Forza II in una. Distilla un Battle Catalyst (verghe di blaze, crema di magma, zucchero e un diamante) in una Pozione di forza II. Polvere di luminite: Velocità II.', 'Огнестойкость, Скорость и Сила II в одном зелье. Свари Battle Catalyst (огненные стержни, сгусток магмы, сахар и алмаз) с зельем силы II. Светокаменная пыль: Скорость II.')],
+    ['⛏️', 'Potion of Haste', L('An amethyst shard on an Awkward Potion. Corrupted: Mining Fatigue.', 'Una scheggia di ametista su una Pozione strana. Corrotta: Affaticamento.', 'Осколок аметиста в мутное зелье. Испорченное: Утомление.')],
+    ['🛡️', 'Potion of Armor Resistance', L('An armadillo scute on an Awkward Potion — your armour wears at half.', 'Una squama di armadillo su una Pozione strana — la tua armatura si consuma a metà velocità.', 'Щиток броненосца в мутное зелье — твоя броня изнашивается вдвое медленнее.')],
+    ['💥', 'Potion of Fragility', L('Only from Armor Resistance and a Brittle Eye (4 echo shards round a fermented spider eye). Throw it: armour and shields wear far faster, Unbreaking or not, and every hit does more.', 'Solo da Armor Resistance e un Brittle Eye (4 schegge di risonanza intorno a un occhio di ragno fermentato). Lanciala: armature e scudi si consumano molto più in fretta, Indistruttibilità o no, e ogni colpo fa più danno.', 'Только из зелья Armor Resistance и Brittle Eye (4 осколка эха вокруг маринованного паучьего глаза). Брось его: броня и щиты изнашиваются гораздо быстрее, с Прочностью или без, а каждый удар наносит больше урона.')],
+    ['🕊️', 'Elixir of Flight', L('A golden apple on Slow Falling. You fly until it runs out — even starting in mid-air. Not in a fight. Glowstone: faster. Corrupted: Levitation.', 'Una mela d\'oro su una Pozione di caduta lenta. Voli finché dura — anche partendo a mezz\'aria. Non durante uno scontro. Polvere di luminite: più veloce. Corrotta: Levitazione.', 'Золотое яблоко в зелье плавного падения. Ты летаешь, пока оно действует, — даже если начать в воздухе. Не в бою. Светокаменная пыль: быстрее. Испорченное: Левитация.')],
+    ['🕶️', 'Potion of Concealment', L('An ink sac on an Awkward Potion. You vanish from the Locator Bar (Tracking Hour included), a Tracker\'s compass and the Echo Gem\'s senses — 2:00, or 5:00 with Redstone. Milk or dying ends it. Drink, splash or lingering.', 'Una sacca d\'inchiostro su una Pozione strana. Sparisci dalla Locator Bar (anche durante la Tracking Hour), dalla bussola di un Tracker e dai sensi della gemma Echo — 2:00, o 5:00 con la polvere di redstone. Il latte o la morte ne annullano l\'effetto. Da bere, da lancio o persistente.', 'Чернильный мешок в мутное зелье. Ты исчезаешь с Locator Bar (в том числе во время Tracking Hour), с компаса Tracker и из чутья самоцвета Echo — на 2:00 или на 5:00 с редстоуновой пылью. Действие прекращают молоко или смерть. Бывает обычным, взрывным и туманным.')],
   ]},
   { name: L('Consumables', 'Consumabili', 'Расходники'), items: [
     ['🪶', 'Phoenix Feather', L('Found in rift vaults. Revives a fallen teammate or restores a spent life. Does nothing outside a rift.', 'Si trova nei caveau delle rift. Rianima un compagno caduto o restituisce una vita. Fuori dalle rift non fa niente.', 'Встречается в хранилищах рифтов. Воскрешает павшего союзника или возвращает потраченную жизнь. Вне рифта ничего не делает.')],
@@ -612,14 +612,14 @@ export const ITEM_GROUPS = [
   { name: L('Tools', 'Strumenti', 'Инструменты'), items: [
     ['🛠️', 'Wifi Crafting Table / Ender Chest', L('Crafted (they\'re in your recipe book). Right-click to open anywhere; never placed.', 'Si craftano (sono nel ricettario). Tasto destro per aprirli ovunque; non si piazzano.', 'Крафтятся (они есть в книге рецептов). ПКМ открывает их где угодно; ставить их не нужно.')],
     ['🌀', 'Wifi Portal', L('Crafted: flint and steel ringed by obsidian. In the overworld it takes you to the matching spot in the Nether, carving out a room; from the Nether, back where you opened it — once.', 'Si crafta: acciarino circondato da ossidiana. Nell\'overworld ti porta nel punto corrispondente del Nether, scavando una stanza; dal Nether, di nuovo dove l\'hai aperto — una volta sola.', 'Крафтится: огниво в кольце обсидиана. В обычном мире переносит тебя в соответствующую точку Незера, вырезая там комнату; из Незера — обратно к месту, где его открыли, — один раз.')],
-    ['🗝️', 'Rift Key', L('2 Echo Shards, an Ender Eye and an Amethyst Shard, shapeless. Lets you join a rift someone else has already started, to help them.', '2 Frammenti di eco, un Occhio di Ender e un Frammento di ametista, senza forma. Ti fa entrare in una rift già avviata da altri, per aiutarli.', '2 осколка эха, Око Эндера и осколок аметиста, в любом порядке. Позволяет присоединиться к рифту, который уже начал кто-то другой, чтобы помочь.')],
+    ['🗝️', 'Rift Key', L('2 Echo Shards, an Ender Eye and an Amethyst Shard, shapeless. Lets you join a rift someone else has already started, to help them.', '2 Schegge di risonanza, un Occhio di ender e una Scheggia di ametista, senza forma. Ti fa entrare in una rift già avviata da altri, per aiutarli.', '2 осколка эха, Око Эндера и осколок аметиста, в любом порядке. Позволяет присоединиться к рифту, который уже начал кто-то другой, чтобы помочь.')],
     ['🧭', 'Tracker', L('Staff-given compass. Pick an online player: they\'re warned, and a minute later it locks onto them for 5 minutes. Then it\'s consumed.', 'Bussola data dallo staff. Scegli un giocatore online: viene avvisato e un minuto dopo la bussola lo segue per 5 minuti. Poi si consuma.', 'Компас, который выдаёт персонал. Выбери игрока онлайн: он получает предупреждение, а через минуту компас наводится на него на 5 минут. После этого компас исчезает.')],
     ['👁️', 'Sight Vial', L('Craftable. Toggles teammate glow for your whole team.', 'Craftabile. Attiva il bagliore dei compagni per tutto il team.', 'Крафтится. Включает и выключает подсветку союзников для всей команды.')],
-    ['🎒', 'Super Bundle', L('Crafted. A bundle with 9 real slots — and what\'s inside travels on the item itself.', 'Si crafta. Un bundle con 9 slot veri — e quello che c\'è dentro viaggia sull\'oggetto stesso.', 'Крафтится. Мешок с 9 настоящими слотами — а содержимое хранится в самом предмете.')],
-    ['🪨', 'Bedrock Drill', L('Craft a Drill Core, set it on a bedrock block and box it in with four iron blocks, then right-click: 30 seconds later that bedrock is gone — and most of the machine with it.', 'Crafta un Drill Core, mettilo su un blocco di bedrock e chiudilo con quattro blocchi di ferro, poi tasto destro: 30 secondi dopo quella bedrock non c\'è più — e con lei quasi tutta la macchina.', 'Скрафти Drill Core, поставь его на блок бедрока и обложи четырьмя железными блоками, затем ПКМ: через 30 секунд этого бедрока не станет — а вместе с ним и большей части машины.')],
+    ['🎒', 'Super Bundle', L('Crafted. A bundle with 9 real slots — and what\'s inside travels on the item itself.', 'Si crafta. Un sacchetto con 9 slot veri — e quello che c\'è dentro viaggia sull\'oggetto stesso.', 'Крафтится. Мешок с 9 настоящими слотами — а содержимое хранится в самом предмете.')],
+    ['🪨', 'Bedrock Drill', L('Craft a Drill Core, set it on a bedrock block and box it in with four iron blocks, then right-click: 30 seconds later that bedrock is gone — and most of the machine with it.', 'Crafta un Drill Core, mettilo su un blocco di roccia di fondo e chiudilo con quattro blocchi di ferro, poi tasto destro: 30 secondi dopo quella roccia di fondo non c\'è più — e con lei quasi tutta la macchina.', 'Скрафти Drill Core, поставь его на блок бедрока и обложи четырьмя железными блоками, затем ПКМ: через 30 секунд этого бедрока не станет — а вместе с ним и большей части машины.')],
   ]},
   { name: L('Traps', 'Trappole', 'Ловушки'), items: [
-    ['💣', 'Landmine', L('Crafted. Planted at your feet, armed until something sets it off: a click, then a TNT-strength blast that breaks blocks. A faint wisp of smoke gives it away. Never goes off on you.', 'Si crafta. Piazzata ai tuoi piedi, armata finché qualcosa non la fa scattare: un clic, poi un\'esplosione da TNT che rompe i blocchi. Un debole filo di fumo la rivela. Non scatta mai su di te.', 'Крафтится. Ставится у тебя под ногами и остаётся взведённой, пока её что-нибудь не активирует: щелчок, затем взрыв силы TNT, ломающий блоки. Выдаёт её лёгкая струйка дыма. На тебе никогда не срабатывает.')],
+    ['💣', 'Landmine', L('Crafted. Planted at your feet, armed until something sets it off: a click, then a TNT-strength blast that breaks blocks. A faint wisp of smoke gives it away. Never goes off on you.', 'Si crafta. Piazzata ai tuoi piedi, armata finché qualcosa non la fa scattare: un clic, poi un\'esplosione da TNT che rompe i blocchi. Un debole filo di fumo la rivela. Non scatta mai su di te.', 'Крафтится. Ставится у тебя под ногами и остаётся взведённой, пока её что-нибудь не активирует: щелчок, затем взрыв силы динамита, ломающий блоки. Выдаёт её лёгкая струйка дыма. На тебе никогда не срабатывает.')],
     ['🥄', 'Fake Trapper', L('Looks like an iron shovel. Mark two corners on soft ground (up to 6 blocks); 5 s later it arms. Anyone who steps in — even you — drops through. A redstone-powered area won\'t spring.', 'Sembra una pala di ferro. Segna due angoli su terreno morbido (fino a 6 blocchi); dopo 5 s si arma. Chiunque ci passi — anche tu — ci cade dentro. Se l\'area riceve redstone non scatta.', 'Выглядит как железная лопата. Отметь два угла на мягком грунте (до 6 блоков); через 5 с ловушка взводится. Любой, кто на неё наступит, — даже ты — проваливается. Участок, запитанный редстоуном, не срабатывает.')],
   ]},
 ];
@@ -659,7 +659,7 @@ export const FAQ = [
   [L('Can I use a minimap?', 'Posso usare una minimappa?', 'Можно ли пользоваться миникартой?'),
    L('No — minimaps and maps of any kind are banned. Waypoints are allowed.', 'No — minimappe e mappe di qualsiasi tipo sono vietate. I waypoint sono permessi.', 'Нет — миникарты и любые карты запрещены. Вейпоинты разрешены.')],
   [L('What happens if I log out mid-fight?', 'Cosa succede se esco durante un combattimento?', 'Что будет, если выйти посреди боя?'),
-   L('A Zombie spawns in your place. Killing it counts as killing you — your loot drops.', 'Al tuo posto compare uno Zombie. Ucciderlo vale come uccidere te — il tuo bottino cade.', 'На твоём месте появляется зомби. Убить его — всё равно что убить тебя: выпадает твой лут.')],
+   L('A Zombie spawns in your place. Killing it counts as killing you — your loot drops.', 'Al tuo posto compare uno zombi. Ucciderlo vale come uccidere te — il tuo bottino cade.', 'На твоём месте появляется зомби. Убить его — всё равно что убить тебя: выпадает твой лут.')],
   [L('Where are the rules?', 'Dove sono le regole?', 'Где правила?'),
    L('On the Rules page, and in the Discord.', 'Nella pagina Regole, e sul Discord.', 'На странице «Правила» и в Discord.')],
 ];
@@ -668,29 +668,29 @@ export const FAQ = [
 export const DIMENSIONS = [
   { key: 'nether', icon: '🔥', name: L('The Nether', 'Il Nether', 'Незер'), opensAfterHours: 2,
     text: L('Opens two hours into the season, when the border grows to 2,500 blocks each way.', 'Si apre due ore dopo l\'inizio della stagione, quando il confine cresce a 2.500 blocchi per lato.', 'Открывается через два часа после начала сезона, когда граница расширяется до 2500 блоков в каждую сторону.') },
-  { key: 'end', icon: '🌌', name: L('The End', 'L\'End', 'Край'), closed: true,
+  { key: 'end', icon: '🌌', name: L('The End', 'L\'End', 'Энд'), closed: true,
     text: L('Closed for now.', 'Chiuso, per ora.', 'Пока закрыт.') },
 ];
 
 export const MECHANICS = [
   { icon: '🟣', title: L('Pearls never vanish', 'Le perle non spariscono', 'Жемчуг не пропадает'),
     text: L('A thrown ender pearl stays until it pulls you: logging out, changing world or a restart don\'t eat it, and a stasis pearl survives your death. A pearl thrown mid-fight still disappears when you die.',
-            'Una perla di Ender lanciata resta finché non ti trasporta: uscire, cambiare mondo o un riavvio non la cancellano, e una perla in stasi sopravvive alla tua morte. Una perla lanciata in combattimento sparisce comunque quando muori.',
-            'Брошенный жемчуг Края остаётся, пока не перенесёт тебя: выход из игры, смена мира или рестарт его не уничтожают, а стазис-жемчуг переживает твою смерть. Жемчуг, брошенный посреди боя, всё же исчезает, если ты умрёшь.') },
+            'Una perla di ender lanciata resta finché non ti trasporta: uscire, cambiare mondo o un riavvio non la cancellano, e una perla in stasi sopravvive alla tua morte. Una perla lanciata in combattimento sparisce comunque quando muori.',
+            'Брошенный эндер-жемчуг остаётся, пока не перенесёт тебя: выход из игры, смена мира или рестарт его не уничтожают, а стазис-жемчуг переживает твою смерть. Жемчуг, брошенный посреди боя, всё же исчезает, если ты умрёшь.') },
   { icon: '💎', title: L('No crystal or anchor PvP', 'Niente crystal o anchor PvP', 'Никакого PvP на кристаллах и якорях'),
     text: L('End Crystals and Respawn Anchors can\'t be used to damage players.',
-            'I Cristalli dell\'End e le Ancore di rinascita non possono danneggiare i giocatori.',
-            'Кристаллами Края и якорями возрождения нельзя наносить урон игрокам.') },
+            'I Cristalli dell\'End e le Ancore della rinascita non possono danneggiare i giocatori.',
+            'Кристаллами Энда и якорями возрождения нельзя наносить урон игрокам.') },
   { icon: '⛓️', title: L('Netherite armor is disabled', 'Armatura di netherite disattivata', 'Незеритовая броня отключена'),
     text: L('Armor can\'t be upgraded to netherite at the smithing table — there are other ways to get it. Netherite tools and weapons are crafted as normal.',
-            'L\'armatura non si può potenziare in netherite al tavolo da forgiatura — ci sono altri modi per ottenerla. Strumenti e armi di netherite si craftano normalmente.',
-            'Броню нельзя улучшить до незеритовой на кузнечном столе — есть другие способы её получить. Незеритовые инструменты и оружие крафтятся как обычно.') },
+            'L\'armatura non si può potenziare in netherite al banco da forgiatura — ci sono altri modi per ottenerla. Strumenti e armi di netherite si craftano normalmente.',
+            'Броню нельзя улучшить до незеритовой на столе кузнеца — есть другие способы её получить. Незеритовые инструменты и оружие крафтятся как обычно.') },
   { icon: '🫥', title: L('Invisible kills are anonymous', 'Uccisioni invisibili anonime', 'Убийства под невидимостью анонимны'),
     text: L('Kill a player while invisible and your name is hidden from the death message.',
             'Se uccidi un giocatore mentre sei invisibile, il tuo nome non compare nel messaggio di morte.',
             'Если убьёшь игрока под невидимостью, твоё имя не появится в сообщении о смерти.') },
-  { icon: '🧑‍🌾', title: L('Endless villager trades', 'Scambi infiniti coi villager', 'Бесконечная торговля с жителями'),
-    text: L('Villager trades restock infinitely — they never lock.', 'Gli scambi dei villager si rigenerano all\'infinito — non si bloccano mai.', 'Сделки жителей пополняются бесконечно — они никогда не блокируются.') },
+  { icon: '🧑‍🌾', title: L('Endless villager trades', 'Scambi infiniti coi villici', 'Бесконечная торговля с крестьянами'),
+    text: L('Villager trades restock infinitely — they never lock.', 'Gli scambi dei villici si rigenerano all\'infinito — non si bloccano mai.', 'Сделки крестьян пополняются бесконечно — они никогда не блокируются.') },
 ];
 
 export const COMBAT_RULES = L([
@@ -698,11 +698,11 @@ export const COMBAT_RULES = L([
   'Golden Apple cooldown: <b>1 second</b>.',
   '<b>Combat logging</b> spawns a Zombie in your place. Killing it counts exactly like killing you: it drops your loot and is a valid kill for your attacker.',
 ], [
-  'Cooldown delle Perle di Ender: <b>35 secondi</b>.',
+  'Cooldown delle Perle di ender: <b>35 secondi</b>.',
   'Cooldown delle Mele d\'oro: <b>1 secondo</b>.',
-  '<b>Uscire in combattimento</b> fa comparire uno Zombie al tuo posto. Ucciderlo vale esattamente come uccidere te: lascia il tuo bottino e conta come uccisione valida per chi ti attaccava.',
+  '<b>Uscire in combattimento</b> fa comparire uno zombi al tuo posto. Ucciderlo vale esattamente come uccidere te: lascia il tuo bottino e conta come uccisione valida per chi ti attaccava.',
 ], [
-  'Перезарядка жемчуга Края: <b>35 секунд</b>.',
+  'Перезарядка эндер-жемчуга: <b>35 секунд</b>.',
   'Перезарядка золотого яблока: <b>1 секунда</b>.',
   '<b>Выход из игры в бою</b> оставляет на твоём месте зомби. Убить его — ровно то же самое, что убить тебя: выпадает твой лут, и атакующему засчитывается убийство.',
 ]);
@@ -757,7 +757,7 @@ export const RULES_GAME = L([
   'Lo staff può intervenire per abusi di bug o comportamenti che rovinano l\'esperienza a tutti.',
   'Se hai un oggetto unico (una gemma, un pezzo Riftborn o una reliquia unica) e per 7 giorni non giochi davvero — almeno 30 minuti, non AFK — lo perdi. (Entrare e uscire subito dopo non conta.)',
   'I contratti vincolano chi firma e il proprietario del libro: romperne uno porta a conseguenze da parte degli admin. Per essere valido, un contratto deve contenere da qualche parte la parola inglese "contract" ed essere firmato dalla seconda parte.',
-  '<b>È vietato usare l\'Elytra per scappare</b> (ban temporaneo e morte).',
+  '<b>È vietato usare le elitre per scappare</b> (ban temporaneo e morte).',
   'Massimo 5 persone per team. Ogni team va creato con il sistema di team in gioco; i team non registrati in gioco, o con membri in più, verranno puniti.',
   'Uccidere un compagno di team per la sua taglia è illegale.',
 ], [
@@ -765,7 +765,7 @@ export const RULES_GAME = L([
   '<b>Никаких читов</b>, X-ray, взломанных клиентов и модов, дающих нечестное преимущество. Никаких миникарт и карт любого рода — вейпоинты разрешены. <b>Перманентный бан.</b>',
   'Никаких лаг-машин и ферм, специально роняющих TPS.',
   'Никаких дюпов и абуза багов — вместо этого сообщай о багах персоналу.',
-  'Уважай чужие постройки: рейды и кражи разрешены, а бессмысленный разрушительный гриф (случайный спам TNT, снос целых построек без причины) — нет.',
+  'Уважай чужие постройки: рейды и кражи разрешены, а бессмысленный разрушительный гриф (случайный спам динамитом, снос целых построек без причины) — нет.',
   'Никаких твинков для обхода вайтлиста, банов или правил.',
   'Персонал может вмешаться при абузе багов или поведении, которое портит игру всем.',
   'Если у тебя уникальный предмет (самоцвет, вещь Riftborn или уникальная реликвия) и ты 7 дней по-настоящему не играешь — хотя бы 30 минут, не в AFK, — ты его теряешь. (Зайти и сразу выйти не считается.)',
