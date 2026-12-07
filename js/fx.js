@@ -39,7 +39,7 @@ const TXT = {
   season:     L('SEASON 3', 'STAGIONE 3', 'СЕЗОН 3'),
   logoAlt:    L('Forged SMP Season 3', 'Forged SMP Stagione 3', 'Forged SMP — Сезон 3'),
   dayN:       L('Day {d}', 'Giorno {d}', 'День {d}'),
-  soon:       L('Coming soon', 'In arrivo', 'Скоро'),
+  soon:       L('December 12 · time TBA', '12 dicembre · orario da definire', '12 декабря · время уточняется'),
   startsInS:  L('Starts in {t}', 'Inizia tra {t}', 'Начало через {t}'),
   soonLine:   L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.', 'В этом мире что-то не так. Куй несмотря ни на что.'),
   graceLine:  L('The first hour is grace. Make your team.', 'La prima ora è tregua. Fai il tuo team.', 'Первый час — перемирие. Собери команду.'),

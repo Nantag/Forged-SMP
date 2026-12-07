@@ -3,8 +3,8 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261207l';
-import { initFx, mountFx, sparks } from './fx.js?v=20261207l';
+} from './data.js?v=20261207m';
+import { initFx, mountFx, sparks } from './fx.js?v=20261207m';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). English is the default; the EN/IT/RU switch in the
@@ -45,7 +45,7 @@ const U = {
   copy: L('Copy', 'Copia', 'Копировать'), copied: L('Copied!', 'Copiato!', 'Скопировано!'),
   online: L('online', 'online', 'онлайн'), offline: L('Offline', 'Offline', 'Офлайн'), players: L('players', 'giocatori', 'игроков'),
   seasonName: L('Season 3', 'Stagione 3', 'Сезон 3'),
-  seasonSoon: L('starting soon — the date comes on Discord', 'in arrivo — la data verrà annunciata sul Discord', 'скоро старт — дату объявят в Discord'),
+  seasonSoon: L('starts December 12 — time TBA', 'inizia il 12 dicembre — orario da definire', 'старт 12 декабря — время уточняется'),
   seasonIn: L('starts in', 'inizia tra', 'начнётся через'),
   day: L('Day', 'Giorno', 'День'),
   pillarsTitle: L('What makes it different', 'Cosa lo rende diverso', 'Чем он отличается'),
