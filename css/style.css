@@ -1328,3 +1328,35 @@ html[lang="ru"] { --display: 'Exo 2', 'Inter', system-ui, sans-serif; }
 /* "КОПИРОВАТЬ" is long: keep the address row inside a phone screen */
 html[lang="ru"] .ip-value { gap: .5rem; }
 html[lang="ru"] .ip-copy { letter-spacing: 0; }
+
+/* ── The tear (js/tear.js) ───────────────────────────────────────────────── */
+.tr-tear { position: absolute; z-index: 45; display: block; filter: drop-shadow(0 0 1px #ffd27a) drop-shadow(0 0 5px rgba(255,122,26,.75)); }
+.tr-tear:hover { filter: drop-shadow(0 0 1px #fff3c4) drop-shadow(0 0 12px rgba(255,140,40,.95)); }
+.tr-in { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 60%, #ff8a2a 0, #a3300a 32%, #2a0a04 68%, #050203 100%); animation: tr-heat 2.6s ease-in-out infinite; }
+@keyframes tr-heat { 50% { filter: brightness(1.45); } }
+.tr-all { position: fixed; inset: 0; z-index: 94; background: radial-gradient(ellipse 80% 60% at 50% 100%, #3a1206, #0b0504 60%, #050203); transition: opacity 1s ease; }
+.tr-all.out { opacity: 0; pointer-events: none; }
+
+body.tr-on { background: radial-gradient(ellipse 90% 45% at 50% 105%, rgba(255,90,20,.2), transparent 70%) fixed, #060304; }
+body.tr-on .footer, body.tr-on .nav-discord { display: none; }
+.tr-doc { max-width: 720px; margin: 0 auto; padding: 3.5rem 0 5rem; font: 400 .95rem/1.95 var(--mono); color: #cdbfb4; }
+.tr-top { font-size: .72rem; letter-spacing: .08em; color: #8f6a55; margin-bottom: 1.4rem; }
+.tr-doc h1 { font-size: clamp(2rem, 6vw, 3.2rem); text-transform: uppercase; color: #f3e6da; text-shadow: 0 0 26px rgba(255,110,30,.45); }
+.tr-doc section { margin-top: 2.8rem; }
+.tr-doc h2 { font-size: 1.1rem; color: var(--ember2); margin-bottom: .9rem; }
+.tr-doc h2 span { color: #8a4a24; }
+.tr-doc b { color: #fff0e0; }
+.tr-doc ul { margin: 0 0 .9em; padding-left: 1.2rem; }
+.tr-doc li { margin-bottom: .3em; }
+.tr-doc li::marker { color: #8a4a24; content: '– '; }
+.tr-bar { font-style: normal; font-size: .9em; letter-spacing: -.02em; color: #33211b; word-break: break-all; transition: color 1.6s ease; }
+.tr-bar:hover { color: #c2481a; transition-duration: .08s; }
+.tr-doc p:nth-of-type(2n) .tr-bar:nth-of-type(3n+1) { animation: tr-smoulder 9s ease-in-out infinite; }
+.tr-doc section:nth-of-type(2n) .tr-bar:nth-of-type(4n+2) { animation: tr-smoulder 13s ease-in-out -5s infinite; }
+@keyframes tr-smoulder { 0%, 70%, 100% { color: #33211b; } 82% { color: #7a2c10; } }
+.tr-code { margin: 1.8rem 0 !important; padding: 1.3rem 1rem; text-align: center; font: 400 1.35rem/2 'Segoe UI Symbol', 'Noto Sans Symbols 2', system-ui, sans-serif; letter-spacing: .16em; word-spacing: .5em;
+  color: #ffb070; text-shadow: 0 0 14px rgba(255,110,30,.55); border-block: 1px solid #3a1d12; overflow-wrap: break-word; }
+.tr-back { display: inline-block; margin-top: 2.6rem; color: #8f6a55; font-size: .8rem; letter-spacing: .06em; }
+.tr-back:hover { color: var(--ember2); }
+.tr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .tr-in, .tr-doc .tr-bar { animation: none !important; } }

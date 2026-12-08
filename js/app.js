@@ -3,8 +3,9 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261208a';
-import { initFx, mountFx, sparks } from './fx.js?v=20261208a';
+} from './data.js?v=20261208b';
+import { initFx, mountFx, sparks } from './fx.js?v=20261208b';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261208b';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -1922,6 +1923,13 @@ MOUNT.notfound = () => {
     </div>`));
 };
 
+PAGES[TEAR_PAGE] = () => tearPage(t);
+MOUNT[TEAR_PAGE] = () => {
+  document.title = '██████';
+  document.body.classList.add('tr-on');
+  cleanupFns.push(() => document.body.classList.remove('tr-on'));
+};
+
 MOUNT.rift = () => {
   const grid = document.getElementById('key-grid');
   const info = document.getElementById('key-info');
@@ -2012,7 +2020,7 @@ function renderChrome(page) {
 }
 
 function route() {
-  closeInspect();
+  closeInspect(); closeTear();
   cleanupFns.forEach(f => f()); cleanupFns = [];
   const [, raw = '', anchor] = (location.hash || '#/').match(/^#\/?([^#/]*)(?:\/(.*))?/) || [];
   const name = raw === 'weapons' ? 'gems' : raw; // the old weapons page is the gems page now
@@ -2170,3 +2178,4 @@ document.addEventListener('pointerout', e => {
 addEventListener('hashchange', route);
 route();
 initFx({ SEASON, SITE, t, esc, launchAt });
+initTears(t);

@@ -230,6 +230,15 @@ function glitchSound() {
   }
   tone(55, { to: 40, gain: .25, decay: .9, type: 'sawtooth' });
 }
+// the tear: cloth ripping, then a low breath from behind it
+export function ripSound() {
+  wake();
+  setTimeout(() => {
+    for (let i = 0; i < 16; i++) noise({ at: i * .03 + Math.random() * .012, filter: 'bandpass', f: 1500 + i * 170 + Math.random() * 700, dur: .05, gain: .09 + i * .005, q: 1.5 });
+    noise({ at: .4, filter: 'lowpass', f: 700, fTo: 90, dur: 1.5, gain: .3, attack: .2 });
+    tone(62, { at: .45, to: 38, gain: .3, decay: 1.5 });
+  }, 30);
+}
 function crackle(el, density = 1) {
   const iv = setInterval(() => {
     if (!el.isConnected) { clearInterval(iv); return; }
