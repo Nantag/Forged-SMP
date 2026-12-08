@@ -23,7 +23,7 @@ const DOC = L([
   ['What it is', [
     'This is not the Forge you craft. You can\'t build this one, and you can\'t move it. There is only one, and it was here before {3} {6}.',
     'It\'s in a round room, deep {5} the {10}. {7} {3} {12} {4}. The first time we went in we thought it was dead: no light, no sound, a black lake and a bridge across it. {8} said we should {4}. We should have {8}.',
-    'It wasn\'t dead. It was asleep. There\'s a keyhole in the altar. The key isn\'t with it: someone hid it {6} the {8} {6}, on the floor, where you\'d walk past it. Turn it, and the bridge lights up. Then the rings catch fire, one after the other. Then the crust on the lake melts, so don\'t be standing on it. {9} was.',
+    'It wasn\'t dead. It was asleep. Now there\'s a locked door in front of it. Someone hid the key {6} the {8} {6}, on the floor, where you\'d walk past it. Turn it, the door goes up, and the bridge lights up ahead of you. Then the rings catch fire, one after the other. Then the crust on the lake melts, so don\'t be standing on it. {9} was.',
     'The last thing to wake up is the heart. {5} {2} {11}, and you feel it in your {5}. Until it beats, the altar does nothing.',
   ]],
   ['What it does', [
@@ -57,7 +57,7 @@ const DOC = L([
   ['Cos\'è', [
     'Questa non è la Forgia che si crafta. Non puoi costruirla e non puoi spostarla. Ce n\'è una sola, ed era qui prima {3} {6}.',
     'È in una stanza rotonda, in fondo {5} {10}. {7} {3} {12} {4}. La prima volta che siamo entrati pensavamo fosse morta: niente luce, nessun rumore, un lago nero e un ponte per attraversarlo. {8} ha detto che dovevamo {7}. Avremmo dovuto {8}.',
-    'Non era morta. Dormiva. Nell\'altare c\'è una serratura. La chiave non è lì: qualcuno l\'ha nascosta {6} {8} {6}, per terra, dove ci passi accanto senza vederla. Girala, e il ponte si accende. Poi prendono fuoco gli anelli, uno dopo l\'altro. Poi si scioglie la crosta sul lago, quindi non starci sopra. {9} c\'era.',
+    'Non era morta. Dormiva. Adesso davanti c\'è una porta chiusa a chiave. Qualcuno ha nascosto la chiave {6} {8} {6}, per terra, dove ci passi accanto senza vederla. Girala, la porta si alza, e il ponte si accende davanti a te. Poi prendono fuoco gli anelli, uno dopo l\'altro. Poi si scioglie la crosta sul lago, quindi non starci sopra. {9} c\'era.',
     'L\'ultima cosa a svegliarsi è il cuore. {5} {2} {11}, e lo senti nelle {4}. Finché non batte, l\'altare non fa niente.',
   ]],
   ['Cosa fa', [
@@ -91,7 +91,7 @@ const DOC = L([
   ['Что это', [
     'Это не та Кузница, которую крафтят. Её нельзя построить и нельзя перенести. Она одна, и она была здесь ещё до {3} {6}.',
     'Она в круглом зале, глубоко {3} {10}. {7} {3} {12} {4}. Когда мы вошли впервые, мы решили, что она мертва: ни света, ни звука, чёрное озеро и мост через него. {8} говорил, что надо {6}. Надо было {8}.',
-    'Она не была мертва. Она спала. В алтаре есть замочная скважина. Ключа рядом нет: кто-то спрятал его {6} {8} {6}, на полу, там, где пройдёшь мимо и не заметишь. Поверни его, и мост загорится. Потом вспыхнут кольца, одно за другим. Потом расплавится корка на озере, так что не стой на ней. {9} стоял.',
+    'Она не была мертва. Она спала. Теперь перед ней запертая дверь. Кто-то спрятал ключ {6} {8} {6}, на полу, там, где пройдёшь мимо и не заметишь. Поверни его, дверь поднимется, и мост загорится перед тобой. Потом вспыхнут кольца, одно за другим. Потом расплавится корка на озере, так что не стой на ней. {9} стоял.',
     'Последним просыпается сердце. {5} {2} {11}, и ты чувствуешь его в {6}. Пока оно не бьётся, алтарь ничего не делает.',
   ]],
   ['Что она делает', [
