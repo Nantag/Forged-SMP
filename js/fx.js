@@ -30,10 +30,10 @@ const FRESH_START = 4 * DAY;
 
 const TXT = {
   unlocked:   L('Unlocked', 'Sbloccato', 'Открыто'),
-  unlockedN:  L('{n} things opened while you were away', '{n} cose si sono aperte mentre non c\'eri', 'Пока тебя не было, открылось нового: {n}'),
+  unlockedN:  L('{n} new unlocks while you were away', 'Novità sbloccate mentre non c\'eri: {n}', 'Пока тебя не было, открылось нового: {n}'),
   day:        L('Season 3 · day {d}', 'Stagione 3 · giorno {d}', 'Сезон 3 · день {d}'),
   seasonOnly: L('Season 3', 'Stagione 3', 'Сезон 3'),
-  timeline:   L('See the timeline', 'Vedi la timeline', 'Смотреть хронологию'),
+  timeline:   L('See the timeline', 'Vedi il calendario', 'Смотреть хронологию'),
   close:      L('Continue', 'Continua', 'Продолжить'),
   connecting: L('> connecting to forged smp', '> connessione a forged smp', '> подключение к forged smp'),
   season:     L('SEASON 3', 'STAGIONE 3', 'СЕЗОН 3'),
@@ -42,7 +42,7 @@ const TXT = {
   soon:       L('December 12 · time TBA', '12 dicembre · orario da definire', '12 декабря · время уточняется'),
   startsInS:  L('Starts in {t}', 'Inizia tra {t}', 'Начало через {t}'),
   soonLine:   L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.', 'В этом мире что-то не так. Куй несмотря ни на что.'),
-  graceLine:  L('The first hour is grace. Make your team.', 'La prima ora è di tregua. Forma il tuo team.', 'Первый час — перемирие. Собери команду.'),
+  graceLine:  L('The first hour is grace. Make your team.', 'La prima ora è di tregua. Crea il tuo team.', 'Первый час — перемирие. Собери команду.'),
   openLine:   L('The world is open. Get in.', 'Il mondo è aperto. Entra.', 'Мир открыт. Заходи.'),
   begun:      L('has begun', 'è iniziata', 'начался'),
   forged:     L('The forge is lit', 'La forgia è accesa', 'Кузница разожжена'),

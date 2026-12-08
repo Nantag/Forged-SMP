@@ -4,7 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Forged SMP</title>
-  <meta name="description" content="Forged SMP Season 3 — a story-driven Minecraft survival server. One-of-a-kind gems, the Rift and the Forge." />
+  <script>
+    // The language before anything shows: the stored choice, else the browser's own, else English (as in js/app.js).
+    // Someone whose language the site has uses the EN/IT/RU switch, so the browser must not translate on top of it.
+    (function () {
+      var ours = ['en', 'it', 'ru'], html = document.documentElement, stored = '';
+      var theirs = (navigator.languages || [navigator.language || '']).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+      var match = theirs.filter(function (l) { return ours.indexOf(l) >= 0; })[0];
+      try { stored = localStorage.getItem('forged-lang'); } catch (e) { /* storage blocked */ }
+      html.lang = ours.indexOf(stored) >= 0 ? stored : match || 'en';
+      if (ours.indexOf(theirs[0]) >= 0) {
+        html.setAttribute('translate', 'no');
+        var m = document.createElement('meta'); m.name = 'google'; m.content = 'notranslate'; document.head.appendChild(m);
+      }
+    })();
+  </script>
+  <meta name="description" content="Forged SMP Season 3 — a Minecraft survival server with a story. One-of-a-kind gems, the Rift and the Forge." />
   <meta name="theme-color" content="#08070b" />
   <meta property="og:title" content="Forged SMP" />
   <meta property="og:description" content="Something in this world is wrong. Forge anyway." />
@@ -12,15 +27,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Exo+2:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261207q" />
-  <link rel="stylesheet" href="css/fx.css?v=20261207q" />
+  <link rel="stylesheet" href="css/style.css?v=20261208a" />
+  <link rel="stylesheet" href="css/fx.css?v=20261208a" />
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
   <div class="scanlines" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="#/" aria-label="Forged SMP — home">
+    <a class="brand" translate="no" href="#/" aria-label="Forged SMP — home">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22h36v8H40l-4 6v8h8v6H20v-6h8v-8l-4-6H14z"/></svg>
       <span class="brand-text glitch" data-text="FORGED SMP">FORGED SMP</span>
     </a>
@@ -39,6 +54,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=20261207q"></script>
+  <script type="module" src="js/app.js?v=20261208a"></script>
 </body>
 </html>

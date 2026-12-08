@@ -25,9 +25,9 @@ const U = {
   home: L('Home', 'Home'), races: L('Races', 'Razze'), weapons: L('Weapons', 'Armi'), rift: L('The Rift', 'La Rift'),
   forge: L('Forge', 'Forgia'), bosses: L('Bosses', 'Boss'), pvp: L('PvP', 'PvP'), items: L('Items', 'Oggetti'), rules: L('Rules', 'Regole'), join: L('Join', 'Entra'),
   tagline: L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.'),
-  eyebrow: L('Minecraft Java · Story-driven survival SMP', 'Minecraft Java · SMP survival a storia'),
-  intro: L('A heavily customised survival server built on around forty of our own plugins — made to be played, recorded and watched.',
-           'Un server survival pesantemente personalizzato, costruito su una quarantina di plugin nostri — fatto per essere giocato, registrato e guardato.'),
+  eyebrow: L('Minecraft Java · An SMP with a story', 'Minecraft Java · Un SMP con una storia'),
+  intro: L('A survival server with around forty plugins we made ourselves. Come and play it, record it, or just watch.',
+           'Un server survival con una quarantina di plugin fatti da noi. Da giocare, da registrare o anche solo da guardare.'),
   discordBtn: L('Join the Discord', 'Entra nel Discord'),
   howJoin: L('How to join', 'Come entrare'),
   address: L('Server address', 'Indirizzo del server'),
@@ -203,7 +203,7 @@ function ipCard() {
   if (!SITE.ip) return `
     <div class="ip-card">
       <div class="ip-label">${u('address')}</div>
-      <a class="ip-value ip-link" href="${SITE.discord}" target="_blank" rel="noopener">${u('addressDiscord')} ↗</a>
+      <a class="ip-value ip-link" translate="no" href="${SITE.discord}" target="_blank" rel="noopener">${u('addressDiscord')} ↗</a>
       <div class="ip-meta">${esc(SITE.version)}</div>
     </div>`;
   return `
@@ -311,7 +311,7 @@ PAGES.home = () => `
     <div class="hero-row">
       ${ipCard()}
       <div class="hero-cta">
-        <a class="btn btn-primary" href="${SITE.discord}" target="_blank" rel="noopener">${discordIcon()} ${u('discordBtn')}</a>
+        <a class="btn btn-primary" translate="no" href="${SITE.discord}" target="_blank" rel="noopener">${discordIcon()} ${u('discordBtn')}</a>
         <a class="btn btn-ghost" href="#/join">${u('howJoin')} →</a>
       </div>
     </div>
@@ -744,8 +744,8 @@ PAGES.join = () => `
   ${head(u('join'), u('joinLead'))}
   <div class="grid g2 join-top">
     ${ipCard()}
-    <a class="card card-link discord-card" href="${SITE.discord}" target="_blank" rel="noopener">
-      ${discordIcon()}<div><h3>Discord</h3><p>${u('step1t')}</p></div><span class="arrow">↗</span>
+    <a class="card card-link discord-card" translate="no" href="${SITE.discord}" target="_blank" rel="noopener">
+      ${discordIcon()}<div><h3 translate="no">Discord</h3><p>${u('step1t')}</p></div><span class="arrow">↗</span>
     </a>
   </div>
   ${section(u('stepsTitle'), `
@@ -933,7 +933,7 @@ function renderChrome(page) {
   document.documentElement.lang = lang;
   document.getElementById('nav').innerHTML = NAV.map(p =>
     `<a href="#/${p === 'home' ? '' : p}" class="${p === page ? 'on' : ''}"${p === page ? ' aria-current="page"' : ''}>${u(p)}</a>`).join('')
-    + `<a class="nav-discord" href="${SITE.discord}" target="_blank" rel="noopener">${discordIcon()} Discord</a>`;
+    + `<a class="nav-discord" translate="no" href="${SITE.discord}" target="_blank" rel="noopener">${discordIcon()} Discord</a>`;
   const langBtn = document.getElementById('lang');
   langBtn.hidden = !MULTILANG;
   langBtn.innerHTML = `<span class="${lang === 'it' ? 'on' : ''}">IT</span><span class="${lang === 'en' ? 'on' : ''}">EN</span>`;
@@ -942,7 +942,7 @@ function renderChrome(page) {
       <div class="footer-brand"><span class="glitch" data-text="FORGED SMP">FORGED SMP</span><p class="muted small">${u('tagline')}</p></div>
       <nav class="footer-nav" aria-label="Footer">${NAV.map(p => `<a href="#/${p === 'home' ? '' : p}">${u(p)}</a>`).join('')}</nav>
       <div class="footer-meta">
-        <a class="btn btn-ghost btn-sm" href="${SITE.discord}" target="_blank" rel="noopener">${discordIcon()} Discord</a>
+        <a class="btn btn-ghost btn-sm" translate="no" href="${SITE.discord}" target="_blank" rel="noopener">${discordIcon()} Discord</a>
         <p class="muted small">${u('updated')}: ${fmtDate(SITE.updated)}</p>
         <p class="muted tiny">${u('notMojang')}</p>
       </div>
