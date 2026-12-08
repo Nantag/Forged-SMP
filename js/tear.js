@@ -1,7 +1,7 @@
 // ── The tear ─────────────────────────────────────────────────────────────────
 // Now and then the page rips a little. Through the rip there's a page that isn't in the menu.
 // {n} in the texts is a redaction n letters long. Nothing is under it: what's cut out isn't in these files either.
-import { sparks, ripSound } from './fx.js?v=20261208b';
+import { sparks, ripSound } from './fx.js?v=20261208c';
 
 const L = (en, it, ru) => ({ en, it, ru });
 export const TEAR_PAGE = 'unlisted';
@@ -16,7 +16,7 @@ const TXT = {
   back:  L('close the tear', 'richiudi lo strappo', 'закрыть разрыв'),
 };
 
-const LINE = 'ᒲ⍑ᓭᓭ ʖ⚍ꖌꖎ|| ᔑ𝙹ꖎ ⚍ꖎᔑ𝙹ꖎ||. ᒲ⍊ʖ|| ꖎℸ╎ꖎ||⨅ ∷⚍⍊↸ ᔑ𝙹ꖎ ↸⍑⎓.';
+const LINE = 'ᔑ𝙹ꖎ 𝙹⍊ᔑᔑꖎ⨅ᔑ ᒲᓭ⍊⍊|| ↸⍑⨅ ⚍ꖎᓵꖎ|| ᔑ𝙹ꖎ ᓭ⍑⨅ᔑ. ᒲ⍊ʖ|| ꖎℸ╎ꖎ||⨅ ∷⚍⍊↸ ᔑ𝙹ꖎ ↸⍑⎓.';
 
 // [heading, paragraphs]; a paragraph that is an array is a list.
 const DOC = L([
