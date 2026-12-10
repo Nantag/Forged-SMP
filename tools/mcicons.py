@@ -171,6 +171,26 @@ for n in ['gem_cluster', 'gem_shard', 'rift_core', 'starsteel_ingot', 'starsteel
 for n in ['combat_potion', 'haste_potion', 'armor_potion', 'fragility_splash', 'flight_potion', 'concealment_potion', 'battle_catalyst']:
     JOBS[n] = (lambda n=n: custom(f'assets/alchemy/textures/item/{n}.png'))
 
+# vanilla - the rules and PvP pages
+for n in ['ender_pearl', 'end_crystal', 'emerald', 'writable_book', 'brewing_stand', 'glow_ink_sac', 'gold_ingot', 'golden_apple',
+          'name_tag', 'netherrack', 'netherite_chestplate', 'paper', 'diamond', 'ender_eye', 'iron_sword', 'rotten_flesh']:
+    JOBS.setdefault(n, (lambda n=n: vanilla(n)))
+JOBS['invisibility_potion'] = lambda: vanilla('potion', 'item/potion', color=(246, 246, 246))
+def sharp(im, room=112):
+    """A small sprite scaled by a whole number, centred: every pixel the same size."""
+    bb = im.getbbox(); im = im.crop(bb) if bb else im
+    k = max(1, room // max(im.width, im.height))
+    im = im.resize((im.width * k, im.height * k), Image.NEAREST)
+    out = Image.new('RGBA', (N, N)); out.alpha_composite(im, ((N - im.width) // 2, (N - im.height) // 2)); return out
+JOBS['heart'] = lambda: sharp(jtex('gui/sprites/hud/heart/full'))
+def chest():
+    """A chest seen from the front: the lid's front over the base's, the latch across the seam."""
+    t = jtex('entity/chest/normal')
+    lid, base, lock = t.crop((14, 14, 28, 19)), t.crop((14, 33, 28, 43)), t.crop((1, 1, 3, 5))
+    im = Image.new('RGBA', (14, 15)); im.alpha_composite(lid, (0, 0)); im.alpha_composite(base, (0, 5)); im.alpha_composite(lock, (6, 3))
+    return sharp(im)
+JOBS['chest'] = chest
+
 import os
 os.makedirs(OUT, exist_ok=True)
 only = sys.argv[4:]

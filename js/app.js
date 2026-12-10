@@ -3,9 +3,9 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261210b';
-import { initFx, mountFx, sparks } from './fx.js?v=20261210b';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210b';
+} from './data.js?v=20261210c';
+import { initFx, mountFx, sparks } from './fx.js?v=20261210c';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210c';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -377,7 +377,7 @@ function timelineHtml() {
         ${nodes.map((n, i) => {
           const glitch = n.steps.some(s => s.glitch), state = h >= n.at ? 'done' : (i === 0 || h >= nodes[i - 1].at) ? 'next' : '';
           return `<li class="ht-node ${state} ${glitch ? 'is-glitch' : ''}" tabindex="0">
-            <span class="ht-dot" aria-hidden="true">${n.steps.map(s => s.icon).join('')}</span>
+            <span class="ht-dot" aria-hidden="true">${n.steps.map(s => s.tex ? mcImg(s.tex, 26) : s.icon).join('')}</span>
             <span class="ht-when">${n.at === 0 ? esc(t(HOME.start)) : esc(afterLabel(n.at))}</span>
             <span class="ht-name">${n.steps.map(s => s.glitch ? glitchSpan(t(s.name), 'Redacted') : esc(t(s.name))).join('<br>')}</span>
             <span class="ht-pop" role="tooltip">${n.steps.map(s => `<b>${s.glitch ? '???' : esc(t(s.name))}</b>${esc(t(s.text))}`).join('<br><br>')}</span>
@@ -762,6 +762,10 @@ const TEX = {
 };
 const texName = n => typeof n === 'string' ? n : n && n.en;
 const mcImg = (file, size, alt = '') => `<img class="mc-ico" src="img/mc/${file}.png?v=1" width="${size}" height="${size}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
+// A texture in an inventory slot, as the game shows it.
+const mcSlot = (tex, size = 40, cls = '') => `<span class="mslot ${cls}" style="--ms:${size}px" aria-hidden="true">${mcImg(tex, size)}</span>`;
+// Chips that jump to a page's sections.
+const jumpNav = (items, page) => `<nav class="jump" aria-label="${esc(u(page))}">${items.map(([id, label]) => `<a href="#/${page}/${id}">${label}</a>`).join('')}</nav>`;
 // The icon for an item: its texture if it has one, its emoji if not.
 const ico = (emoji, name, size = 32) => { const f = TEX[texName(name)]; return f ? mcImg(f, size, texName(name)) : emoji; };
 
@@ -932,22 +936,37 @@ PAGES.bosses = () => `
 
 PAGES.pvp = () => `
   ${head(u('pvp'), u('pvpLead'))}
+  ${jumpNav([['teams', u('teams')], ['bounties', u('bounties')], ['tracking', u('tracking')]], 'pvp')}
 
   ${section(u('teams'), `
     <p>${u('teamsT')}</p>
-    <div class="grid g2">
-      <div class="cmd-table">${TEAM_COMMANDS.map(([c, d]) => `<div><code>${esc(c)}</code><span>${esc(t(d))}</span></div>`).join('')}</div>
-      <div class="perks">${TEAM_PERKS.map(([i, n, d]) => `<div class="card perk"><span class="perk-icon" aria-hidden="true">${i}</span><div><h3>${esc(t(n))}</h3><p>${esc(t(d))}</p></div></div>`).join('')}</div>
+    <div class="grid g2 px-teams">
+      <div class="term" aria-label="/team">
+        <div class="term-bar"><i></i><i></i><i></i>${mcSlot('name_tag', 22, 'tiny')}<span>/team</span></div>
+        <div class="term-body">${TEAM_COMMANDS.map(([c, d]) => `<div class="term-line"><code><span class="term-p">&gt;</span> ${esc(c)}</code><span>${esc(t(d))}</span></div>`).join('')}</div>
+      </div>
+      <div class="perks">${TEAM_PERKS.map(([tex, , n, d]) => `<div class="card perk">${mcSlot(tex, 34, tex === 'iron_sword' ? 'no' : '')}<div><h3>${esc(t(n))}</h3><p>${esc(t(d))}</p></div></div>`).join('')}</div>
     </div>`, 'teams')}
 
   ${section(u('bounties'), `
     <p>${u('bountiesT')}</p>
-    <div class="card bounty">${list(BOUNTY_RULES)}</div>`, 'bounties')}
+    <div class="px-bounty">
+      <div class="wanted" aria-hidden="true">
+        <p class="wanted-t">${esc(t(L('Wanted', 'Ricercato', 'Разыскивается')))}</p>
+        <div class="wanted-face"><span>?</span></div>
+        <p class="wanted-r">${esc(t(L('Reward', 'Taglia', 'Награда')))}</p>
+        <div class="wanted-loot">${['diamond', 'emerald', 'gold_ingot', 'netherite_ingot', 'totem_of_undying', 'golden_apple'].map(x => mcSlot(x, 26, 'tiny')).join('')}</div>
+        <p class="wanted-s">${esc(t(L('up to 45 stacks · paid on the kill', 'fino a 45 stack · pagata all\'uccisione', 'до 45 стаков · выплата за убийство')))}</p>
+      </div>
+      <div class="card bounty">${list(BOUNTY_RULES)}</div>
+    </div>`, 'bounties')}
 
   ${section(u('tracking'), `
-    <div class="grid g2">
-      <div class="card"><h3>📡 ${u('tracking')}</h3><p>${u('trackingT')}</p></div>
-      <div class="card"><h3>🧭 ${u('tracker')}</h3><p>${u('trackerT')}</p></div>
+    <div class="grid g2 px-track">
+      <div class="card trk"><div class="trk-art radar" aria-hidden="true"><i class="sweep"></i><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i>${mcSlot('clock', 34)}</div>
+        <div><h3>${u('tracking')}</h3><p>${u('trackingT')}</p></div></div>
+      <div class="card trk"><div class="trk-art seek" aria-hidden="true"><i class="ring"></i><i class="ring r2"></i>${mcSlot('compass', 34)}</div>
+        <div><h3>${u('tracker')}</h3><p>${u('trackerT')}</p></div></div>
     </div>`, 'tracking')}
 `;
 
@@ -1022,13 +1041,14 @@ function tickCountdowns() {
 
 PAGES.rules = () => `
   ${head(u('rules'), u('rulesLead'))}
+  ${jumpNav([['season', u('seasonT')], ['dimensions', u('dimensions')], ['mechanics', u('mechanics')], ['game', u('gameRules')], ['discord', u('discordRules')]], 'rules')}
 
   ${section(u('seasonT'), `
     <p>${u('seasonLead')}</p>
     <ol class="season">
       ${SEASON.map((s, i) => `
         <li class="season-step ${s.glitch ? 'is-glitch' : ''}">
-          <span class="season-icon" aria-hidden="true">${s.icon}</span>
+          <span class="season-icon" aria-hidden="true">${s.tex ? mcSlot(s.tex, 34) : `<span class="mslot glitchy">${s.icon}</span>`}</span>
           <div>
             <p class="season-when" data-step="${i}">${stepState(s)}</p>
             <h3>${s.glitch ? glitchSpan(t(s.name), 'Redacted') : esc(t(s.name))}</h3>
@@ -1040,19 +1060,25 @@ PAGES.rules = () => `
   ${section(u('dimensions'), `
     <div class="grid g2">
       ${DIMENSIONS.map(d => `
-        <div class="card dim dim-${d.key}"><div class="dim-top"><span class="item-icon" aria-hidden="true">${d.icon}</span><h3>${esc(t(d.name))}</h3></div>
-          <p>${esc(t(d.text))}</p><p class="dim-state" data-dim="${d.key}">${dimState(d)}</p></div>`).join('')}
-    </div>`)}
+        <div class="card dim dim-${d.key}">
+          <div class="dim-portal" aria-hidden="true"><i></i><i></i></div>
+          <div class="dim-top">${mcSlot(d.tex, 34)}<h3>${esc(t(d.name))}</h3></div>
+          <p>${esc(t(d.text))}</p><p class="dim-state" data-dim="${d.key}">${dimState(d)}</p>
+        </div>`).join('')}
+    </div>`, 'dimensions')}
 
   ${section(u('mechanics'), `
-    <div class="grid g3">
-      ${MECHANICS.map(m => `<div class="card"><div class="item-icon" aria-hidden="true">${m.icon}</div><h3>${esc(t(m.title))}</h3><p>${esc(t(m.text))}</p></div>`).join('')}
+    <div class="grid g3 mech">
+      ${MECHANICS.map(m => `<div class="card mech-card">${mcSlot(m.tex, 34)}<div><h3>${esc(t(m.title))}</h3><p>${esc(t(m.text))}</p></div></div>`).join('')}
     </div>
     <h3 class="sub">⚔️ ${u('inCombat')}</h3>
-    <div class="card combat"><p class="muted">${u('inCombatT')}</p>${list(COMBAT_RULES)}</div>`, 'mechanics')}
+    <p class="muted">${u('inCombatT')}</p>
+    <div class="grid g3 combat-tiles">
+      ${t(COMBAT_RULES).map((r, i) => `<div class="card combat-tile ct-${i}">${mcSlot(['ender_pearl', 'golden_apple', 'rotten_flesh'][i] || 'iron_sword', 34, i < 2 ? 'cd' : '')}<p>${r}</p></div>`).join('')}
+    </div>`, 'mechanics')}
 
   ${section(u('gameRules'), `<ol class="rules-list">${t(RULES_GAME).map(r => `<li>${r}</li>`).join('')}</ol>`, 'game')}
-  ${section(u('discordRules'), `<ol class="rules-list">${t(RULES_DISCORD).map(r => `<li>${esc(r)}</li>`).join('')}</ol>`, 'discord')}
+  ${section(u('discordRules'), `<ol class="rules-list rl-discord">${t(RULES_DISCORD).map(r => `<li>${esc(r)}</li>`).join('')}</ol>`, 'discord')}
 `;
 
 PAGES.notfound = () => `

@@ -92,35 +92,35 @@ export const PILLARS = [
 // ── The season, step by step (Season plugin) ─────────────────────────────────
 // at: hours after the start. Each step arrives with a title and a toast, and the in-game Guide fills in.
 export const SEASON = [
-  { at: 0, icon: '🕊️', name: L('Grace', 'Tregua', 'Перемирие'),
+  { at: 0, tex: 'feather', icon: '🕊️', name: L('Grace', 'Tregua', 'Перемирие'),
     text: L('The first hour: nobody can hurt anybody and nobody gets hungry. The world is 2,000 blocks across. Make your team.',
             'La prima ora: nessuno può ferire nessuno e non viene fame. Il mondo è largo 2.000 blocchi. Crea il tuo team.',
             'Первый час: никто не может никого ранить и никто не голодает. Мир — 2000 блоков в поперечнике. Собери команду.') },
-  { at: 1, icon: '⚔️', name: L('PvP & the Rift', 'PvP e Rift', 'PvP и Rift'),
+  { at: 1, tex: 'diamond_sword', icon: '⚔️', name: L('PvP & the Rift', 'PvP e Rift', 'PvP и Rift'),
     text: L('Grace ends: PvP is on, bounties open, and now and then a rift portal tears open.',
             'Finisce la tregua: PvP attivo, si possono mettere le taglie, e ogni tanto si apre un portale della Rift.',
             'Перемирие заканчивается: PvP включено, открываются награды за голову, и время от времени разверзается портал рифта.') },
-  { at: 2, icon: '🔥', name: L('The Nether · the full world · Relics · Starsteel', 'Il Nether · il mondo intero · Reliquie · Starsteel', 'Незер · весь мир · Реликвии · Starsteel'),
+  { at: 2, tex: 'netherrack', icon: '🔥', name: L('The Nether · the full world · Relics · Starsteel', 'Il Nether · il mondo intero · Reliquie · Starsteel', 'Незер · весь мир · Реликвии · Starsteel'),
     text: L('Nether portals work, and the border moves out to 2,500 blocks each way (5,000 across) for the rest of the season. Traps and wifi tools can be crafted, and Starsteel ingots made from Starsteel Ore.',
             'I portali del Nether funzionano, e il confine si allarga a 2.500 blocchi in ogni direzione (5.000 da un capo all\'altro) per il resto della stagione. Trappole e strumenti wifi si possono craftare, e i lingotti di Starsteel si fanno dal minerale di Starsteel.',
             'Порталы в Незер работают, а граница до конца сезона расходится до 2500 блоков в каждую сторону (5000 в поперечнике). Можно крафтить ловушки и wifi-инструменты, а из руды Starsteel — слитки Starsteel.') },
-  { at: 12, icon: '🔨', name: L('The Forge', 'La Forgia', 'Кузница'),
+  { at: 12, tex: 'smithing_table', icon: '🔨', name: L('The Forge', 'La Forgia', 'Кузница'),
     text: L('The Forge can be crafted: hammer your gear for a permanent buff.', 'La Forgia si può craftare: martella il tuo equipaggiamento per un potenziamento permanente.', 'Кузницу можно скрафтить: куй своё снаряжение ради постоянного усиления.') },
-  { at: 24, icon: '⚗️', name: L('Tracking Hour · Alchemy', 'Tracking Hour · Alchimia', 'Tracking Hour · Алхимия'),
+  { at: 24, tex: 'brewing_stand', icon: '⚗️', name: L('Tracking Hour · Alchemy', 'Tracking Hour · Alchimia', 'Tracking Hour · Алхимия'),
     text: L('The daily Tracking Hour starts, and the new potions can be brewed.',
             'Parte la Tracking Hour giornaliera, e si possono distillare le nuove pozioni.',
             'Начинается ежедневный Tracking Hour, и можно варить новые зелья.') },
-  { at: 72, icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
+  { at: 72, tex: 'trial_key', icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
     text: L('The Epic gem vaults open: Magma, Echo, Fortune.', 'Si aprono i caveau Epici: Magma, Echo, Fortune.', 'Открываются эпические хранилища: Magma, Echo, Fortune.') },
-  { at: 120, icon: '🩸', name: L('Red rifts', 'Rift rosse', 'Красные рифты'),
+  { at: 120, tex: 'rift_core', icon: '🩸', name: L('Red rifts', 'Rift rosse', 'Красные рифты'),
     text: L('Red rifts start tearing open — and they drag you in.', 'Iniziano ad aprirsi le rift rosse — e ti trascinano dentro.', 'Начинают открываться красные рифты — и они затягивают тебя внутрь.') },
-  { at: 120, icon: '💜', name: L('Legendary gem vaults', 'Caveau Leggendari', 'Легендарные хранилища'),
+  { at: 120, tex: 'ominous_trial_key', icon: '💜', name: L('Legendary gem vaults', 'Caveau Leggendari', 'Легендарные хранилища'),
     text: L('Rime, Tempest, Umbral, Lumen, Venom.', 'Rime, Tempest, Umbral, Lumen, Venom.', 'Rime, Tempest, Umbral, Lumen, Venom.') },
-  { at: 168, icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
+  { at: 168, tex: 'blue_ice', icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
     text: L('The Cold Forge can be crafted: frost techniques and rune slots for Flawless pieces.',
             'Si può craftare la Forgia Fredda: tecniche del gelo e slot per rune per i pezzi Flawless.',
             'Можно скрафтить Холодную кузницу: морозные техники и слоты для рун для вещей Flawless.') },
-  { at: 168, icon: '🌟', name: L('Mythic gem vaults', 'Caveau Mitici', 'Мифические хранилища'),
+  { at: 168, tex: 'nether_star', icon: '🌟', name: L('Mythic gem vaults', 'Caveau Mitici', 'Мифические хранилища'),
     text: L('Briar, Anchor, Chrono, Gambit — the keys must be attuned, and everyone can see you do it.',
             'Briar, Anchor, Chrono, Gambit — le chiavi vanno attivate, e tutti ti vedono mentre lo fai.',
             'Briar, Anchor, Chrono, Gambit — ключи нужно активировать, и все видят, как ты это делаешь.') },
@@ -562,10 +562,10 @@ export const TEAM_COMMANDS = [
 ];
 
 export const TEAM_PERKS = [
-  ['🚫', L('No friendly fire from abilities', 'Niente fuoco amico dalle abilità', 'Способности не бьют по своим'), L('Gem and item abilities can\'t hurt teammates. Normal sword hits still do, so watch your swing.', 'Le abilità di gemme e oggetti non feriscono i compagni. I normali colpi di spada invece sì, quindi occhio a dove colpisci.', 'Способности самоцветов и предметов не ранят союзников. Обычные удары мечом ранят, так что бей аккуратно.')],
-  ['📦', L('Shared Team Chest', 'Team Chest condivisa', 'Общий Team Chest'), L('A live, always-in-sync inventory only your team can open. Needs 2+ members.', 'Un inventario sempre sincronizzato che solo il tuo team può aprire. Servono 2+ membri.', 'Всегда синхронизированный инвентарь, который может открыть только твоя команда. Нужно от 2 участников.')],
-  ['👁️', L('Teammate glow', 'Bagliore dei compagni', 'Подсветка союзников'), L('Craft a Sight Vial, sneak + right-click to toggle: your team glows through walls, even invisible. Only your team sees it.', 'Crafta una Sight Vial, shift + tasto destro per attivarla: il tuo team brilla attraverso i muri, anche se invisibile. Lo vede solo il tuo team.', 'Скрафти Sight Vial и переключай эффект через Shift + ПКМ: твоя команда светится сквозь стены, даже под невидимостью. Это видит только твоя команда.')],
-  ['❤️', L('Low-health alerts', 'Avvisi di vita bassa', 'Оповещения о низком здоровье'), L('Everyone is pinged when a teammate drops below 30% health.', 'Tutti ricevono un avviso quando un compagno scende sotto il 30% di vita.', 'Все получают сигнал, когда у союзника остаётся меньше 30% здоровья.')],
+  ['iron_sword', '🚫', L('No friendly fire from abilities', 'Niente fuoco amico dalle abilità', 'Способности не бьют по своим'), L('Gem and item abilities can\'t hurt teammates. Normal sword hits still do, so watch your swing.', 'Le abilità di gemme e oggetti non feriscono i compagni. I normali colpi di spada invece sì, quindi occhio a dove colpisci.', 'Способности самоцветов и предметов не ранят союзников. Обычные удары мечом ранят, так что бей аккуратно.')],
+  ['chest', '📦', L('Shared Team Chest', 'Team Chest condivisa', 'Общий Team Chest'), L('A live, always-in-sync inventory only your team can open. Needs 2+ members.', 'Un inventario sempre sincronizzato che solo il tuo team può aprire. Servono 2+ membri.', 'Всегда синхронизированный инвентарь, который может открыть только твоя команда. Нужно от 2 участников.')],
+  ['glow_ink_sac', '👁️', L('Teammate glow', 'Bagliore dei compagni', 'Подсветка союзников'), L('Craft a Sight Vial, sneak + right-click to toggle: your team glows through walls, even invisible. Only your team sees it.', 'Crafta una Sight Vial, shift + tasto destro per attivarla: il tuo team brilla attraverso i muri, anche se invisibile. Lo vede solo il tuo team.', 'Скрафти Sight Vial и переключай эффект через Shift + ПКМ: твоя команда светится сквозь стены, даже под невидимостью. Это видит только твоя команда.')],
+  ['heart', '❤️', L('Low-health alerts', 'Avvisi di vita bassa', 'Оповещения о низком здоровье'), L('Everyone is pinged when a teammate drops below 30% health.', 'Tutti ricevono un avviso quando un compagno scende sotto il 30% di vita.', 'Все получают сигнал, когда у союзника остаётся меньше 30% здоровья.')],
 ];
 
 export const BOUNTY_RULES = L([
@@ -692,30 +692,30 @@ export const FAQ = [
 
 // ── Special mechanics ───────────────────────────────────────────────────────
 export const DIMENSIONS = [
-  { key: 'nether', icon: '🔥', name: L('The Nether', 'Il Nether', 'Незер'), opensAfterHours: 2,
+  { key: 'nether', tex: 'netherrack', icon: '🔥', name: L('The Nether', 'Il Nether', 'Незер'), opensAfterHours: 2,
     text: L('Opens two hours into the season, when the border grows to 2,500 blocks each way.', 'Si apre due ore dopo l\'inizio della stagione, quando il confine si allarga a 2.500 blocchi in ogni direzione.', 'Открывается через два часа после начала сезона, когда граница расширяется до 2500 блоков в каждую сторону.') },
-  { key: 'end', icon: '🌌', name: L('The End', 'L\'End', 'Энд'), closed: true,
+  { key: 'end', tex: 'ender_eye', icon: '🌌', name: L('The End', 'L\'End', 'Энд'), closed: true,
     text: L('Closed for now.', 'Chiuso, per ora.', 'Пока закрыт.') },
 ];
 
 export const MECHANICS = [
-  { icon: '🟣', title: L('Pearls never vanish', 'Le perle non spariscono', 'Жемчуг не пропадает'),
+  { tex: 'ender_pearl', icon: '🟣', title: L('Pearls never vanish', 'Le perle non spariscono', 'Жемчуг не пропадает'),
     text: L('A thrown ender pearl stays until it pulls you: logging out, changing world or a restart don\'t eat it, and a stasis pearl survives your death. A pearl thrown mid-fight still disappears when you die.',
             'Una perla di ender lanciata resta finché non ti trasporta: uscire, cambiare mondo o un riavvio non la cancellano, e una perla in stasi sopravvive alla tua morte. Una perla lanciata in combattimento sparisce comunque quando muori.',
             'Брошенный эндер-жемчуг остаётся, пока не перенесёт тебя: выход из игры, смена мира или рестарт его не уничтожают, а стазис-жемчуг переживает твою смерть. Жемчуг, брошенный посреди боя, всё же исчезает, если ты умрёшь.') },
-  { icon: '💎', title: L('No crystal or anchor PvP', 'Niente PvP con cristalli o ancore', 'Никакого PvP на кристаллах и якорях'),
+  { tex: 'end_crystal', icon: '💎', title: L('No crystal or anchor PvP', 'Niente PvP con cristalli o ancore', 'Никакого PvP на кристаллах и якорях'),
     text: L('End Crystals and Respawn Anchors can\'t be used to damage players.',
             'I Cristalli dell\'End e le Ancore della rinascita non possono danneggiare i giocatori.',
             'Кристаллами Энда и якорями возрождения нельзя наносить урон игрокам.') },
-  { icon: '⛓️', title: L('Netherite armor is disabled', 'Armatura di netherite disattivata', 'Незеритовая броня отключена'),
+  { tex: 'netherite_chestplate', icon: '⛓️', title: L('Netherite armor is disabled', 'Armatura di netherite disattivata', 'Незеритовая броня отключена'),
     text: L('Armor can\'t be upgraded to netherite at the smithing table — there are other ways to get it. Netherite tools and weapons are crafted as normal.',
             'L\'armatura non si può potenziare in netherite al banco da forgiatura — ci sono altri modi per ottenerla. Strumenti e armi di netherite si craftano normalmente.',
             'Броню нельзя улучшить до незеритовой на столе кузнеца — есть другие способы её получить. Незеритовые инструменты и оружие крафтятся как обычно.') },
-  { icon: '🫥', title: L('Invisible kills are anonymous', 'Uccisioni invisibili anonime', 'Убийства под невидимостью анонимны'),
+  { tex: 'invisibility_potion', icon: '🫥', title: L('Invisible kills are anonymous', 'Uccisioni invisibili anonime', 'Убийства под невидимостью анонимны'),
     text: L('Kill a player while invisible and your name is hidden from the death message.',
             'Se uccidi un giocatore mentre sei invisibile, il tuo nome non compare nel messaggio di morte.',
             'Если убьёшь игрока под невидимостью, твоё имя не появится в сообщении о смерти.') },
-  { icon: '🧑‍🌾', title: L('Endless villager trades', 'Scambi infiniti coi villici', 'Бесконечная торговля с крестьянами'),
+  { tex: 'emerald', icon: '🧑‍🌾', title: L('Endless villager trades', 'Scambi infiniti coi villici', 'Бесконечная торговля с крестьянами'),
     text: L('Villager trades restock infinitely — they never lock.', 'Gli scambi dei villici si rigenerano all\'infinito — non si bloccano mai.', 'Сделки крестьян пополняются бесконечно — они никогда не блокируются.') },
 ];
 
