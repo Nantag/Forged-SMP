@@ -1523,5 +1523,5 @@ body.tr-on .footer, body.tr-on .nav-discord { display: none; }
   .hx-ring, .hx-face, .hx-track, .hx-glow, .bx-portal i, .bx-portal span, .bx-bar .m, .bxa-forge .mc-ico, .bx-boss span, .bx-boss i, .ht-node.next .ht-dot { animation: none; }
   .hx-stage { transform: none; }
 }
-.ht-node.is-glitch { background: none; border: 0; box-shadow: none; }
+.ht-node.is-glitch { background: none !important; border-color: transparent !important; }
 .hx .tagline { margin-top: 1.7rem; }
