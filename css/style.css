@@ -1360,3 +1360,168 @@ body.tr-on .footer, body.tr-on .nav-discord { display: none; }
 .tr-back:hover { color: var(--ember2); }
 .tr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .tr-in, .tr-doc .tr-bar { animation: none !important; } }
+
+/* ── Home ────────────────────────────────────────────────────────────────── */
+/* the hero: the logo inside a ring of the twelve gems, the whole thing leaning toward the cursor */
+.hx { --px: 0; --py: 0; overflow: visible; padding-bottom: 2.6rem; }
+.hx-glow { position: absolute; left: 50%; top: 34%; width: min(1100px, 120vw); height: 520px; translate: -50% -50%; z-index: -2; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,122,26,.20), rgba(181,108,255,.07) 55%, transparent); filter: blur(10px); animation: hx-breathe 7s ease-in-out infinite; }
+@keyframes hx-breathe { 50% { opacity: .65; scale: 1.06; } }
+.hx-stage { position: relative; perspective: 2000px; transform-style: preserve-3d; margin: 1.2rem auto .4rem; max-width: min(980px, 94vw);
+  transform: rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 7deg)); transition: transform .5s cubic-bezier(.2,.7,.3,1); }
+.hx-stage .hero-logo { margin: 0 auto; position: relative; transform: translateZ(0); }
+.hx-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(84deg); pointer-events: none; }
+.hx-ring { transform-style: preserve-3d; animation: hx-spin 46s linear infinite; }
+.hx-gem { --R: min(540px, 47vw); position: absolute; left: 0; top: 0; transform-style: preserve-3d;
+  transform: rotateZ(var(--a)) translateY(var(--R)) rotateZ(calc(var(--a) * -1)); }
+.hx-face { display: block; translate: -50% -50%; transform-style: preserve-3d; animation: hx-face 46s linear infinite; }
+.hx-face .gem-sprite { filter: drop-shadow(0 0 10px var(--c)) drop-shadow(0 4px 4px rgba(0,0,0,.6)); }
+@keyframes hx-spin { to { transform: rotateZ(360deg); } }
+@keyframes hx-face { from { transform: rotateZ(0deg) rotateX(-84deg); } to { transform: rotateZ(-360deg) rotateX(-84deg); } }
+
+/* the ticker under the hero */
+.hx-ticker { position: relative; margin: 0 calc(50% - 50vw); overflow: hidden; border-block: 1px solid var(--line); background: linear-gradient(90deg, rgba(255,122,26,.06), rgba(181,108,255,.06)); padding: .7rem 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.hx-track { display: flex; gap: 1.4rem; width: max-content; animation: hx-tick 48s linear infinite; font: 700 .95rem var(--display); text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+.hx-track span { color: var(--text2); }
+.hx-track i { color: var(--ember); font-style: normal; font-size: .7rem; align-self: center; }
+@keyframes hx-tick { to { transform: translateX(-50%); } }
+
+/* the season as a track */
+.ht { position: relative; margin-top: 1.4rem; padding: .4rem 0 1rem; }
+.ht-rail { position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 2.15rem; height: 4px; border-radius: 2px; background: var(--line2); }
+.ht-rail i { position: absolute; inset: 0 auto 0 0; width: var(--fill); background: linear-gradient(90deg, var(--ember2), var(--ember)); box-shadow: 0 0 12px var(--ember); border-radius: 2px; }
+.ht-nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); position: relative; }
+.ht-node { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; padding: 0 .3rem; outline: none; cursor: default; }
+.ht-dot { position: relative; z-index: 1; display: grid; place-items: center; min-width: 3.4rem; height: 3.4rem; padding: 0 .5rem; border-radius: 1.7rem; background: var(--panel2); border: 2px solid var(--line2); font-size: 1.25rem; letter-spacing: .1em; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.ht-node.done .ht-dot { border-color: var(--ember); box-shadow: 0 0 14px rgba(255,122,26,.45); }
+.ht-node.next .ht-dot { border-color: var(--ember2); animation: ht-pulse 1.8s ease-in-out infinite; }
+@keyframes ht-pulse { 50% { box-shadow: 0 0 0 7px rgba(255,176,74,.12), 0 0 18px rgba(255,176,74,.5); } }
+.ht-node:hover .ht-dot, .ht-node:focus-visible .ht-dot { transform: translateY(-4px) scale(1.08); border-color: var(--ember2); }
+.ht-node.is-glitch .ht-dot { border-color: var(--corrupt); background: repeating-linear-gradient(0deg, #1a1222 0 3px, #120d18 3px 6px); animation: jitter 2.4s infinite steps(1); }
+.ht-when { font: 600 .72rem var(--mono); color: var(--ember2); text-transform: uppercase; letter-spacing: .05em; }
+.ht-name { font: 600 .86rem/1.3 var(--display); color: var(--text); }
+.ht-pop { position: absolute; z-index: 5; top: calc(100% + .4rem); left: 50%; width: 250px; translate: -50% 6px; text-align: left; font-size: .84rem; line-height: 1.45; color: var(--text2);
+  background: var(--panel2); border: 1px solid var(--line2); border-radius: 10px; padding: .75rem .85rem; box-shadow: 0 14px 34px rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .18s, translate .18s; }
+.ht-pop b { display: block; color: var(--text); font-family: var(--display); margin-bottom: .15rem; }
+.ht-node:hover .ht-pop, .ht-node:focus-visible .ht-pop { opacity: 1; translate: -50% 0; }
+.ht-node:first-child .ht-pop { left: 0; translate: 0 6px; } .ht-node:first-child:hover .ht-pop, .ht-node:first-child:focus-visible .ht-pop { translate: 0 0; }
+.ht-node:last-child .ht-pop { left: auto; right: 0; translate: 0 6px; } .ht-node:last-child:hover .ht-pop, .ht-node:last-child:focus-visible .ht-pop { translate: 0 0; }
+.hx-more { margin-top: .4rem; }
+
+/* the features as a bento */
+.bento { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas: "gems gems rift rift" "gems gems forge pvp" "items items bosses bosses"; }
+.bx { display: flex; flex-direction: column; gap: .9rem; overflow: hidden; isolation: isolate; }
+.bx-gems { grid-area: gems; } .bx-rift { grid-area: rift; } .bx-forge { grid-area: forge; } .bx-pvp { grid-area: pvp; } .bx-items { grid-area: items; } .bx-bosses { grid-area: bosses; }
+.bx-rift, .bx-items, .bx-bosses { flex-direction: row; align-items: center; }
+.bx-rift .bx-art, .bx-items .bx-art, .bx-bosses .bx-art { flex: 0 0 auto; }
+.bx-art { display: grid; place-items: center; }
+.bx-text h3 { font-size: 1.15rem; }
+.bx-go { display: inline-block; margin-top: .3rem; font: 600 .85rem var(--font); color: var(--ember2); }
+.bx:hover .bx-go { text-decoration: underline; }
+/* gems, by tier */
+.bx.bx-gems { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(190,90,255,.12), transparent 70%), var(--panel); }
+.bx-gems .bx-art { flex: 1; }
+.bxa-tiers { display: grid; gap: .9rem; width: 100%; }
+.bx-tier { display: grid; gap: .45rem; }
+.bx-tier-n { font: 600 .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c); }
+.bx-tier-row { display: flex; flex-wrap: wrap; gap: .55rem; }
+.bx-gem { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 22%, transparent), transparent), var(--bg2); border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); transition: transform .2s, box-shadow .2s; }
+.bx-gem .gem-sprite { filter: drop-shadow(0 3px 5px rgba(0,0,0,.5)); }
+.bx-gems:hover .bx-gem { animation: bx-bob 1.6s ease-in-out infinite; animation-delay: calc(var(--k, 0) * -.2s); }
+.bx-gem:nth-child(2) { --k: 1; } .bx-gem:nth-child(3) { --k: 2; } .bx-gem:nth-child(4) { --k: 3; } .bx-gem:nth-child(5) { --k: 4; }
+@keyframes bx-bob { 50% { transform: translateY(-4px); box-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); } }
+/* the Rift's portal */
+.bx-portal { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
+.bx-portal i { position: absolute; inset: 0; border-radius: 50%; }
+.bx-portal .p1 { background: conic-gradient(from 0deg, #b56cff, #3b1466, #ff5fd2, #1d0b33, #b56cff); filter: blur(2px); animation: hx-spin 6s linear infinite; mask: radial-gradient(closest-side, transparent 52%, #000 56%, #000 92%, transparent); }
+.bx-portal .p2 { inset: 14px; background: conic-gradient(from 90deg, transparent, rgba(181,108,255,.8), transparent 40%, rgba(53,242,224,.5), transparent 75%); animation: hx-spin 3.2s linear infinite reverse; mask: radial-gradient(closest-side, transparent 40%, #000 60%, transparent); }
+.bx-portal .p3 { inset: 28px; background: radial-gradient(closest-side, #05020a 55%, rgba(181,108,255,.45)); box-shadow: 0 0 30px rgba(181,108,255,.55); }
+.bx-portal span { position: relative; animation: bx-float 3.5s ease-in-out infinite; }
+.bx-rift:hover .bx-portal .p1 { animation-duration: 2s; } .bx-rift:hover .bx-portal .p2 { animation-duration: 1.1s; }
+@keyframes bx-float { 50% { transform: translateY(-5px) rotate(4deg); } }
+/* the Forge's timing bar */
+.bxa-forge { display: grid; gap: .7rem; justify-items: center; }
+.bx-bar { position: relative; width: 140px; height: 12px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--line2); overflow: hidden; }
+.bx-bar .z { position: absolute; left: 58%; width: 16%; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(95,227,106,.35), rgba(95,227,106,.8), rgba(95,227,106,.35)); }
+.bx-bar .m { position: absolute; top: -2px; bottom: -2px; width: 3px; left: 0; background: #fff; box-shadow: 0 0 8px var(--ember2); animation: bx-mark 1.7s ease-in-out infinite alternate; }
+@keyframes bx-mark { to { left: calc(100% - 3px); } }
+.bxa-forge .mc-ico { animation: bx-hit 1.7s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes bx-hit { 0%, 55%, 100% { transform: none; filter: none; } 60% { transform: scale(1.08, .94); filter: drop-shadow(0 0 12px var(--ember2)); } }
+/* PvP: two weapons crossing */
+.bxa-pvp { position: relative; width: 110px; height: 70px; }
+.bxa-pvp span { position: absolute; top: 6px; transition: transform .25s; }
+.bxa-pvp .a { left: 8px; transform: rotate(-8deg); } .bxa-pvp .b { right: 8px; transform: scaleX(-1) rotate(-8deg); }
+.bx.bx-pvp:hover .a { transform: translateX(14px) rotate(20deg); }
+.bx.bx-pvp:hover .b { transform: scaleX(-1) translateX(14px) rotate(20deg); }
+/* netherite out, Starsteel and Riftborn in */
+.bx-ores { display: flex; align-items: center; gap: .55rem; padding-right: .4rem; }
+.bx-ores .no { position: relative; filter: grayscale(.8) brightness(.6); }
+.bx-ores .no::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 3px; background: var(--danger); transform: rotate(-35deg); border-radius: 2px; box-shadow: 0 0 6px var(--danger); }
+.bx-ores .arrow { color: var(--muted); font: 700 1.2rem var(--mono); }
+.bx-ores .mc-ico { filter: drop-shadow(0 0 8px rgba(143,216,255,.35)); }
+/* the bosses: a star with a scanning eye */
+.bx-boss { position: relative; width: 104px; height: 104px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,74,74,.18), transparent); }
+.bx-boss span { animation: bx-float 4s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,255,255,.35)); }
+.bx-boss i { position: absolute; inset: 6px; border-radius: 50%; border: 1px dashed rgba(255,74,74,.5); animation: hx-spin 14s linear infinite; }
+.bx-boss i::before { content: ''; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+
+/* the three steps, joined */
+.hx-steps { position: relative; }
+.hx-steps li { transition: border-color .2s, transform .2s; }
+.hx-steps li:hover { border-color: rgba(255,122,26,.5); transform: translateY(-2px); }
+.hx-steps .step-n { text-shadow: 0 0 14px rgba(255,122,26,.6); }
+
+/* news: the newest big, the rest beside it */
+.hx-news { display: grid; gap: 1rem; }
+.hx-lead { border-color: rgba(255,122,26,.4); background: radial-gradient(ellipse 90% 70% at 0% 0%, rgba(255,122,26,.10), transparent 70%), var(--panel); padding: 1.5rem; }
+.hx-lead h3 { font-size: 1.45rem; }
+.hx-lead p { font-size: 1rem; }
+.card .hx-badge { display: inline-block; font: 700 .68rem var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #1a0c00; background: var(--ember2); padding: .2rem .5rem; border-radius: 5px; margin: 0 0 .7rem; }
+.hx-older { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); align-items: start; }
+.hx-older .news-item p { font-size: .88rem; }
+
+/* the people behind it */
+.hx-crew { display: block; color: inherit; text-decoration: none !important; overflow: hidden; background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(31,157,85,.10), transparent 70%), var(--panel); }
+.hx-crew-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; }
+.hx-crew-p { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.hx-crew-p .mstage { width: 100%; cursor: inherit; }
+.hx-crew-p:nth-child(3) .mstage { scale: 1.15; transform-origin: 50% 100%; }
+.hx-crew-p .cr-name { font: 700 .95rem var(--display); }
+.hx-crew-text { text-align: center; color: var(--text2); margin: 1rem 0 0; }
+.hx-crew:hover { border-color: rgba(95,227,106,.4); }
+
+/* the end */
+.hx-end-card { text-align: center; padding: 2.4rem 1.4rem; border-color: rgba(255,122,26,.35);
+  background: radial-gradient(ellipse 70% 90% at 50% 120%, rgba(255,122,26,.18), transparent 70%), var(--panel); }
+.hx-end-card h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .5rem; }
+.hx-end-card > p { max-width: 560px; margin: 0 auto 1.4rem; color: var(--text2); }
+
+@media (max-width: 760px) {
+  .ht-rail { left: calc(2.3rem - 2px); right: auto; top: 1.7rem; bottom: 2.7rem; width: 4px; height: auto; }
+  .ht-rail i { inset: 0 0 auto 0; width: auto; height: var(--fill); }
+  .ht-nodes { grid-template-columns: 1fr; gap: .9rem; }
+  .ht-node { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; row-gap: .1rem; text-align: left; align-items: center; justify-items: start; padding: 0; }
+  .ht-dot { grid-row: span 2; width: 4.6rem; }
+  .ht-when { align-self: end; } .ht-name { align-self: start; }
+  .ht-pop, .ht-node:first-child .ht-pop, .ht-node:last-child .ht-pop { position: static; grid-column: 2; width: auto; translate: none !important; display: none; opacity: 1; box-shadow: none; margin-top: .3rem; }
+  .ht-node:focus .ht-pop, .ht-node:hover .ht-pop { display: block; }
+}
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "gems gems" "rift rift" "forge pvp" "items items" "bosses bosses"; }
+}
+@media (max-width: 560px) {
+  .bento { grid-template-columns: 1fr; grid-template-areas: "gems" "rift" "forge" "pvp" "items" "bosses"; }
+  .bx-rift, .bx-items, .bx-bosses { flex-direction: column; align-items: stretch; }
+  .hx-crew-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hx-crew-p:nth-child(1), .hx-crew-p:nth-child(5) { display: none; }
+  .hx-gem { --R: 46vw; }
+  .hx-face .gem-sprite { --s: 28px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-ring, .hx-face, .hx-track, .hx-glow, .bx-portal i, .bx-portal span, .bx-bar .m, .bxa-forge .mc-ico, .bx-boss span, .bx-boss i, .ht-node.next .ht-dot { animation: none; }
+  .hx-stage { transform: none; }
+}
+.ht-node.is-glitch { background: none; border: 0; box-shadow: none; }
+.hx .tagline { margin-top: 1.7rem; }

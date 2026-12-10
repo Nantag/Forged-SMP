@@ -3,9 +3,9 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261210a';
-import { initFx, mountFx, sparks } from './fx.js?v=20261210a';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210a';
+} from './data.js?v=20261210b';
+import { initFx, mountFx, sparks } from './fx.js?v=20261210b';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210b';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -226,16 +226,18 @@ function ipCard() {
 }
 
 async function loadStatus() {
-  const el = document.querySelector('[data-status]');
-  if (!el || !SITE.ip) return;
+  const els = document.querySelectorAll('[data-status]');
+  if (!els.length || !SITE.ip) return;
   try {
     const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(SITE.ip)}`);
     const d = await res.json();
-    el.classList.toggle('on', !!d.online);
-    el.innerHTML = d.online
-      ? `<span class="dot"></span>${d.players?.online ?? 0}/${d.players?.max ?? '?'} ${u('players')} ${u('online')}`
-      : `<span class="dot"></span>${u('offline')}`;
-  } catch { el.innerHTML = `<span class="dot"></span>—`; }
+    els.forEach(el => {
+      el.classList.toggle('on', !!d.online);
+      el.innerHTML = d.online
+        ? `<span class="dot"></span>${d.players?.online ?? 0}/${d.players?.max ?? '?'} ${u('players')} ${u('online')}`
+        : `<span class="dot"></span>${u('offline')}`;
+    });
+  } catch { els.forEach(el => { el.innerHTML = `<span class="dot"></span>—`; }); }
 }
 
 // ── Live item status (written by the server's WeaponTracker plugin) ─────────
@@ -322,11 +324,99 @@ const PAGES = {};
 // The home page's cards: a texture for each page they lead to.
 const PILLAR_TEX = { rules: 'clock', rift: 'rift_core', forge: 'smithing_table', items: 'starsteel_ingot', pvp: 'diamond_sword', bosses: 'nether_star' };
 
-PAGES.home = () => `
-  <section class="hero">
-    <div class="embers" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
+// The home page. A hero with the twelve gems orbiting the logo, a ticker, the season as a track, the features as a
+// bento of small scenes (the Rift's portal, the Forge's timing bar, the gems by tier), the news, and the people
+// behind it in 3D (as on the credits page), looking at the cursor.
+const HOME = {
+  ticker: [L('12 gems · one of each', '12 gemme · una per tipo', '12 самоцветов · по одному'), L('The Rift', 'La Rift', 'Rift'),
+    L('The Forge', 'La Forgia', 'Кузница'), L('Starsteel', 'Starsteel', 'Starsteel'), L('Red rifts', 'Rift rosse', 'Красные рифты'),
+    L('Bounties', 'Taglie', 'Награды за голову'), L('Tracking Hour', 'Tracking Hour', 'Tracking Hour'),
+    L('Gem guardians', 'Guardiani delle gemme', 'Стражи самоцветов'), L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница')],
+  timeTitle: L('The season, step by step', 'La stagione, passo dopo passo', 'Сезон шаг за шагом'),
+  timeLead: L('It doesn\'t all open on day one. Move over a step to see what it brings.',
+    'Non si apre tutto il primo giorno. Passa sopra un passo per vedere cosa porta.',
+    'Не всё открывается в первый день. Наведи на шаг, чтобы увидеть, что он приносит.'),
+  timeAll: L('The whole timeline', 'Il calendario completo', 'Вся хронология'),
+  start: L('The start', 'L\'inizio', 'Старт'),
+  now: L('now', 'ora', 'сейчас'),
+  crewTitle: L('Made by players', 'Fatto da giocatori', 'Сделано игроками'),
+  crewText: L('One maker, a few testers and a lot of ideas.', 'Un creatore, qualche tester e un sacco di idee.',
+    'Один создатель, несколько тестеров и куча идей.'),
+  crewLink: L('Meet them in the credits', 'Conoscili nei crediti', 'Познакомься с ними в разделе «Авторы»'),
+  newer: L('Newest', 'La più recente', 'Свежее'),
+  endTitle: L('See you in the world', 'Ci vediamo nel mondo', 'Увидимся в мире'),
+  endText: L('Copy the address, join the Discord, and make your team before the grace hour ends.',
+    'Copia l\'indirizzo, entra nel Discord e fai il tuo team prima che finisca l\'ora di tregua.',
+    'Скопируй адрес, зайди в Discord и собери команду, пока не кончилось перемирие.'),
+  gemsMore: L('See all twelve', 'Vedi tutte e dodici', 'Смотреть все двенадцать'),
+};
+
+// the season's steps, those that open at the same hour together
+const seasonNodes = () => {
+  const nodes = [];
+  for (const s of SEASON) {
+    const last = nodes[nodes.length - 1];
+    if (last && last.at === s.at) last.steps.push(s); else nodes.push({ at: s.at, steps: [s] });
+  }
+  return nodes;
+};
+const hoursIn = () => { const at = launchAt(); return at == null || at > Date.now() ? -1 : (Date.now() - at) / HOUR_MS; };
+const HOUR_MS = 3600000;
+function timelineHtml() {
+  const nodes = seasonNodes(), h = hoursIn();
+  let fill = 0;
+  nodes.forEach((n, i) => {
+    if (h < n.at) return;
+    const next = nodes[i + 1];
+    fill = next ? i + Math.min(1, (h - n.at) / (next.at - n.at)) : i;
+  });
+  return `
+    <div class="ht" style="--n:${nodes.length};--fill:${(fill / (nodes.length - 1) * 100).toFixed(2)}%">
+      <div class="ht-rail" aria-hidden="true"><i></i></div>
+      <ol class="ht-nodes">
+        ${nodes.map((n, i) => {
+          const glitch = n.steps.some(s => s.glitch), state = h >= n.at ? 'done' : (i === 0 || h >= nodes[i - 1].at) ? 'next' : '';
+          return `<li class="ht-node ${state} ${glitch ? 'is-glitch' : ''}" tabindex="0">
+            <span class="ht-dot" aria-hidden="true">${n.steps.map(s => s.icon).join('')}</span>
+            <span class="ht-when">${n.at === 0 ? esc(t(HOME.start)) : esc(afterLabel(n.at))}</span>
+            <span class="ht-name">${n.steps.map(s => s.glitch ? glitchSpan(t(s.name), 'Redacted') : esc(t(s.name))).join('<br>')}</span>
+            <span class="ht-pop" role="tooltip">${n.steps.map(s => `<b>${s.glitch ? '???' : esc(t(s.name))}</b>${esc(t(s.text))}`).join('<br><br>')}</span>
+          </li>`;
+        }).join('')}
+      </ol>
+    </div>`;
+}
+
+// the bento's little scenes, one per page they lead to
+const BENTO_ART = {
+  gems: () => `<div class="bxa-tiers">${GEM_TIERS.map(tr => `
+      <div class="bx-tier" style="--c:${tr.color}"><span class="bx-tier-n">${esc(t(tr.name))}</span>
+        <div class="bx-tier-row">${GEMS.filter(g => g.tier === tr.key).map(g => `<span class="bx-gem" title="${esc(g.name)}">${gemImg(g, 46)}</span>`).join('')}</div>
+      </div>`).join('')}</div>`,
+  rift: () => `<div class="bx-portal" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i><span>${mcImg('rift_core', 54)}</span></div>`,
+  forge: () => `<div class="bxa-forge" aria-hidden="true">${mcImg('smithing_table', 58)}<div class="bx-bar"><i class="z"></i><i class="m"></i></div></div>`,
+  pvp: () => `<div class="bxa-pvp" aria-hidden="true"><span class="a">${mcImg('diamond_sword', 54)}</span><span class="b">${mcImg('mace', 54)}</span></div>`,
+  items: () => `<div class="bx-ores" aria-hidden="true"><span class="no">${mcImg('netherite_ingot', 46)}</span><span class="arrow">→</span>${mcImg('starsteel_ingot', 50)}${mcImg('riftborn_chestplate', 50)}</div>`,
+  bosses: () => `<div class="bx-boss" aria-hidden="true"><span>${mcImg('nether_star', 58)}</span><i></i></div>`,
+};
+const BENTO = ['gems', 'rift', 'forge', 'pvp', 'items', 'bosses'];
+
+PAGES.home = () => {
+  const crew = [CREDITS.star, CREDITS.crew[1], CREDITS.maker, CREDITS.crew[2], CREDITS.crew[0]];
+  const tick = HOME.ticker.map(x => `<span>${esc(t(x))}</span><i aria-hidden="true">◆</i>`).join('')
+    + `<span>${glitchSpan('???', 'Redacted')}</span><i aria-hidden="true">◆</i>`;
+  const [first, ...older] = NEWS;
+  return `
+  <section class="hero hx">
+    <div class="embers" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
+    <div class="hx-glow" aria-hidden="true"></div>
     <p class="eyebrow">${u('eyebrow')}</p>
-    <h1 class="hero-logo"><img src="img/logo-s3.png" width="1024" height="138" alt="Forged SMP Season 3" /></h1>
+    <div class="hx-stage">
+      <div class="hx-orbit" aria-hidden="true"><div class="hx-ring">
+        ${GEMS.map((g, i) => `<span class="hx-gem" style="--a:${(i * 360 / GEMS.length).toFixed(2)}deg;--c:${GEM_TIER[g.tier]?.color || '#fff'}"><span class="hx-face">${gemImg(g, 40)}</span></span>`).join('')}
+      </div></div>
+      <h1 class="hero-logo"><img src="img/logo-s3.png" width="1024" height="138" alt="Forged SMP Season 3" /></h1>
+    </div>
     <p class="tagline">${u('tagline')}</p>
     <p class="hero-intro">${u('intro')}</p>
     <div class="hero-row">
@@ -339,33 +429,64 @@ PAGES.home = () => `
     <p class="since">${seasonLine()}</p>
   </section>
 
+  <div class="hx-ticker" aria-hidden="true"><div class="hx-track">${tick}${tick}</div></div>
+
+  ${section(esc(t(HOME.timeTitle)), `
+    <p>${esc(t(HOME.timeLead))}</p>
+    ${timelineHtml()}
+    <p class="hx-more"><a href="#/rules/season">${esc(t(HOME.timeAll))} →</a></p>`)}
+
   ${section(u('pillarsTitle'), `
-    <div class="grid g3">
-      ${PILLARS.map(p => `
-        <a class="card card-link pillar" href="#/${p.page}">
-          <div class="pillar-icon ${PILLAR_TEX[p.page] || p.page === 'gems' ? 'has-tex' : ''}" aria-hidden="true">${p.page === 'gems' ? gemImg(GEM.magma, 48) : PILLAR_TEX[p.page] ? mcImg(PILLAR_TEX[p.page], 44) : p.icon}</div>
-          <h3>${t(p.title)}</h3>
-          <p>${t(p.text)}</p>
-        </a>`).join('')}
+    <div class="bento">
+      ${BENTO.map(page => {
+        const p = PILLARS.find(x => x.page === page);
+        return p ? `
+        <a class="card card-link bx bx-${page}" href="#/${page}">
+          <div class="bx-art">${BENTO_ART[page]()}</div>
+          <div class="bx-text"><h3>${esc(t(p.title))}</h3><p>${esc(t(p.text))}</p>${page === 'gems' ? `<span class="bx-go">${esc(t(HOME.gemsMore))} →</span>` : ''}</div>
+        </a>` : '';
+      }).join('')}
     </div>`)}
 
   ${section(u('stepsTitle'), `
-    <ol class="steps">
+    <ol class="steps hx-steps">
       <li><span class="step-n">01</span><div><h3>${u('step1')}</h3><p>${u('step1t')}</p></div></li>
       <li><span class="step-n">02</span><div><h3>${u('step2')}</h3><p>${u('step2t')}</p></div></li>
       <li><span class="step-n">03</span><div><h3>${u('step3')}</h3><p>${u('step3t')}</p></div></li>
     </ol>`)}
 
   ${section(u('news'), `
-    <div class="news">
-      ${NEWS.map(n => `
+    <div class="hx-news">
+      ${first ? `<article class="card news-item hx-lead">
+        <p class="hx-badge">${esc(t(HOME.newer))}</p>
+        <time datetime="${first.date}">${fmtDate(first.date)}</time>
+        <h3>${t(first.title)}</h3><p>${t(first.body)}</p>
+      </article>` : ''}
+      <div class="hx-older">${older.map(n => `
         <article class="card news-item">
           <time datetime="${n.date}">${fmtDate(n.date)}</time>
-          <h3>${t(n.title)}</h3>
-          <p>${t(n.body)}</p>
-        </article>`).join('')}
+          <h3>${t(n.title)}</h3><p>${t(n.body)}</p>
+        </article>`).join('')}</div>
     </div>`)}
+
+  ${section(esc(t(HOME.crewTitle)), `
+    <a class="card hx-crew" href="#/credits">
+      <div class="hx-crew-row">${crew.map(p => `<div class="hx-crew-p" style="--c:${p.c}">${stage(p, 4, 6)}${crName(p)}</div>`).join('')}</div>
+      <p class="hx-crew-text">${esc(t(HOME.crewText))} <span class="bx-go">${esc(t(HOME.crewLink))} →</span></p>
+    </a>`)}
+
+  <section class="block hx-end">
+    <div class="card hx-end-card">
+      <h2>${esc(t(HOME.endTitle))}</h2>
+      <p>${esc(t(HOME.endText))}</p>
+      <div class="hero-row">${ipCard()}<div class="hero-cta">
+        <a class="btn btn-primary" translate="no" href="${SITE.discord}" target="_blank" rel="noopener">${discordIcon()} ${u('discordBtn')}</a>
+        <a class="btn btn-ghost" href="#/join">${u('howJoin')} →</a>
+      </div></div>
+    </div>
+  </section>
 `;
+};
 
 const gemTierBadge = key => `<span class="rarity" style="--c:${GEM_TIER[key].color};color:${GEM_TIER[key].color}">${esc(t(GEM_TIER[key].name))}</span>`;
 
@@ -1093,7 +1214,36 @@ const THANKS_POSE = { nantag: ['wave'], ItsSt4rDust: ['bow'], LuckyFirstGold: ['
 
 const MOUNT = {};
 
-MOUNT.home = () => { loadStatus(); tickCountdowns(); };
+MOUNT.home = () => {
+  loadStatus(); tickCountdowns();
+  // the hero leans toward the cursor
+  const hero = document.querySelector('.hx');
+  if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.addEventListener('pointermove', ev => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--px', ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      hero.style.setProperty('--py', ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+  }
+  // the people behind it, in 3D, looking at the cursor
+  const crew = document.querySelector('.hx-crew');
+  if (!crew) return;
+  crew.querySelectorAll('.mstage').forEach(st => fillStage(st, st.dataset.ign));
+  crew.addEventListener('pointermove', ev => crew.querySelectorAll('.mstage').forEach(st => {
+    const r = st.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (ev.clientX - r.left) / r.width * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (ev.clientY - r.top - r.height * .25) / r.height * 2 - 1));
+    st.style.setProperty('--look', `${(x * 32).toFixed(1)}deg`);
+    st.style.setProperty('--hy', `${(x * 28).toFixed(1)}deg`);
+    st.style.setProperty('--hx', `${(-y * 22).toFixed(1)}deg`);
+    st.classList.add('looking');
+  }), { passive: true });
+  crew.addEventListener('pointerleave', () => crew.querySelectorAll('.mstage').forEach(st => {
+    st.classList.remove('looking');
+    ['--look', '--hy', '--hx'].forEach(k => st.style.removeProperty(k));
+  }));
+};
 MOUNT.rules = () => tickCountdowns();
 MOUNT.join = () => loadStatus();
 MOUNT.gems = () => loadItemStatus();
