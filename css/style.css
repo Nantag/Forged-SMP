@@ -1627,3 +1627,37 @@ body.tr-on .footer, body.tr-on .nav-discord { display: none; }
 }
 .ht-live { display: inline-flex; align-items: center; gap: .45rem; margin: 0 0 .9rem; font: 600 .74rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ok); }
 .ht > .ht-live { position: absolute; right: 0; top: -1.9rem; margin: 0; }
+
+/* ── Forge: the practice hammer ─────────────────────────────────────────── */
+.fg-game { padding: 1.3rem 1.4rem; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  background: radial-gradient(ellipse 70% 90% at 50% 120%, rgba(255,122,26,.14), transparent 70%), var(--panel); }
+.fg-game.live { cursor: crosshair; border-color: rgba(255,122,26,.5); }
+.fg-game.jolt { animation: fg-jolt .18s; }
+@keyframes fg-jolt { 30% { transform: translateY(2px); } }
+.fg-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.fg-name { display: inline-flex; align-items: center; gap: .6rem; font: 700 1.05rem var(--display); }
+.fg-pips { display: flex; gap: .35rem; }
+.fg-pips i { width: 14px; height: 14px; border-radius: 3px; background: var(--bg2); border: 1px solid var(--line2); transition: background .2s; }
+.fg-pips i.hit { background: var(--ok); box-shadow: 0 0 8px var(--ok); } .fg-pips i.near { background: #ffd84a; } .fg-pips i.miss { background: var(--danger); }
+.fg-track { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; max-width: 560px; margin: 0 auto; padding: 6px; background: #c6c6c6; border: 3px solid; border-color: #fff #555 #555 #fff; }
+.fg-slot { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: #8b8b8b; border: 2px solid; border-color: #373737 #fff #fff #373737; }
+.fg-slot.y { background: #d8c23a; } .fg-slot.g { background: #4fc142; }
+.fg-slot .mc-ico { width: 70%; height: 70%; opacity: 0; transform: translateY(-6px) rotate(-30deg); transition: opacity .05s; }
+.fg-slot.on .mc-ico { opacity: 1; }
+.fg-slot.on { outline: 2px solid #fff; outline-offset: -2px; }
+.fg-slot.struck .mc-ico { animation: fg-strike .25s ease-out; }
+@keyframes fg-strike { 0% { transform: translateY(-8px) rotate(-55deg); } 60% { transform: translateY(2px) rotate(10deg); } 100% { transform: translateY(-6px) rotate(-30deg); } }
+.fg-msg { text-align: center; margin: 1rem auto .8rem; max-width: 620px; color: var(--text2); min-height: 3em; }
+.fg-row { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ── Items: find ─────────────────────────────────────────────────────────── */
+.find { display: flex; align-items: center; gap: .8rem; margin: -.4rem 0 .4rem; }
+.find-in { flex: 1; max-width: 420px; font: 500 .95rem var(--font); color: var(--text); background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; padding: .65rem .9rem; outline: none; }
+.find-in:focus { border-color: var(--ember); box-shadow: 0 0 0 3px rgba(255,122,26,.15); }
+
+/* ── Rift ───────────────────────────────────────────────────────────────── */
+.h-slot { display: flex; align-items: center; gap: .6rem; }
+.room-icon .mslot { margin-bottom: .2rem; }
+.boss-card { padding-top: 1.3rem; }
+.boss-card .boss-star { position: absolute; top: 1rem; right: 1rem; }
+.boss-card .boss-star .mc-ico { animation: bx-float 4s ease-in-out infinite; }

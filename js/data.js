@@ -399,7 +399,7 @@ export const RIFT_KINDS = [
   { key: 'anomaly', color: '#35f2e0', name: L('▓▓▓▓▓▓▓', '▓▓▓▓▓▓▓', '▓▓▓▓▓▓▓'), rooms: '▓', time: '▓▓', lives: '▓', glitch: true,
     notes: L('[ENTRY REDACTED] — some portals look ordinary. Some aren\'t.', '[VOCE OSCURATA] — alcuni portali sembrano ordinari. Alcuni no.', '[ДАННЫЕ ЗАСЕКРЕЧЕНЫ] — некоторые порталы выглядят обычными. Некоторые — нет.') },
   { key: 'weapon', color: '#ffd84a', name: L('Gem Vaults', 'Caveau delle gemme', 'Хранилища самоцветов'), rooms: L('themed', 'a tema', 'тематические'), time: '45 min', lives: '3',
-    notes: L('11 sealed dungeons, one per gem, opened with that gem\'s key, up to 4 players. Fail and you lose what you carried in. See below.', '11 dungeon sigillati, uno per gemma, aperti con la chiave di quella gemma, fino a 4 giocatori. Se fallisci perdi ciò che avevi con te. Vedi sotto.', '11 запечатанных данжей, по одному на каждый самоцвет; открываются ключом этого самоцвета, до 4 игроков. Провал — и ты теряешь всё, что было при тебе. Подробнее ниже.') },
+    notes: L('12 sealed dungeons, one per gem, opened with that gem\'s key, up to 4 players. Fail and you lose what you carried in. See below.', '12 dungeon sigillati, uno per gemma, aperti con la chiave di quella gemma, fino a 4 giocatori. Se fallisci perdi ciò che avevi con te. Vedi sotto.', '12 запечатанных данжей, по одному на каждый самоцвет; открываются ключом этого самоцвета, до 4 игроков. Провал — и ты теряешь всё, что было при тебе. Подробнее ниже.') },
 ];
 
 export const RIFT_TIERS = [
@@ -411,11 +411,11 @@ export const RIFT_TIERS = [
 ];
 
 export const RIFT_ROOMS = [
-  { icon: '🧟', name: L('Hollows', 'Hollows', 'Hollows'), text: L('Waves of mobs; the last wave brings an elite.', 'Ondate di mob; l\'ultima porta un mob élite.', 'Волны мобов; в последней — элитный моб.') },
-  { icon: '🔷', name: L('Sigil Chamber', 'Sigil Chamber', 'Sigil Chamber'), text: L('Four coloured pillars flash a sequence — strike them in the same order. Each round adds a step; a wrong one calls mobs.', 'Quattro pilastri colorati si illuminano in sequenza: colpiscili nello stesso ordine. Ogni round aggiunge un passo; un errore evoca dei mob.', 'Четыре цветных столба мигают в определённой последовательности — ударь по ним в том же порядке. Каждый раунд добавляет шаг; ошибка призывает мобов.') },
-  { icon: '📦', name: L('Vault', 'Caveau', 'Сокровищница'), text: L('Chests to loot.', 'Bauli da saccheggiare.', 'Сундуки с добычей.') },
-  { icon: '✨', name: L('Shrine', 'Santuario', 'Святилище'), text: L('Touch the enchanting table for a full heal and a returned life (once each).', 'Tocca il tavolo per incantesimi per una cura completa e una vita restituita (una volta a testa).', 'Коснись чародейского стола, чтобы полностью вылечиться и вернуть одну жизнь (один раз на каждого).') },
-  { icon: '👑', name: L('The boss', 'Il boss', 'Босс'), text: L('The Rift Sovereign waits at the end.', 'Il Rift Sovereign aspetta alla fine.', 'В конце ждёт Rift Sovereign.') },
+  { tex: 'rotten_flesh', icon: '🧟', name: L('Hollows', 'Hollows', 'Hollows'), text: L('Waves of mobs; the last wave brings an elite.', 'Ondate di mob; l\'ultima porta un mob élite.', 'Волны мобов; в последней — элитный моб.') },
+  { tex: 'amethyst_shard', icon: '🔷', name: L('Sigil Chamber', 'Sigil Chamber', 'Sigil Chamber'), text: L('Four coloured pillars flash a sequence — strike them in the same order. Each round adds a step; a wrong one calls mobs.', 'Quattro pilastri colorati si illuminano in sequenza: colpiscili nello stesso ordine. Ogni round aggiunge un passo; un errore evoca dei mob.', 'Четыре цветных столба мигают в определённой последовательности — ударь по ним в том же порядке. Каждый раунд добавляет шаг; ошибка призывает мобов.') },
+  { tex: 'chest', icon: '📦', name: L('Vault', 'Caveau', 'Сокровищница'), text: L('Chests to loot.', 'Bauli da saccheggiare.', 'Сундуки с добычей.') },
+  { tex: 'golden_apple', icon: '✨', name: L('Shrine', 'Santuario', 'Святилище'), text: L('Touch the enchanting table for a full heal and a returned life (once each).', 'Tocca il tavolo per incantesimi per una cura completa e una vita restituita (una volta a testa).', 'Коснись чародейского стола, чтобы полностью вылечиться и вернуть одну жизнь (один раз на каждого).') },
+  { tex: 'nether_star', icon: '👑', name: L('The boss', 'Il boss', 'Босс'), text: L('The Rift Sovereign waits at the end.', 'Il Rift Sovereign aspetta alla fine.', 'В конце ждёт Rift Sovereign.') },
 ];
 
 export const RIFT_CHALLENGES = [

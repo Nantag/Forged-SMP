@@ -3,9 +3,9 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261210d';
-import { initFx, mountFx, sparks } from './fx.js?v=20261210d';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210d';
+} from './data.js?v=20261210e';
+import { initFx, mountFx, sparks } from './fx.js?v=20261210e';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210e';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -105,7 +105,7 @@ const U = {
   livesLoot: L('Lives, death and loot', 'Vite, morte e bottino', 'Жизни, смерть и добыча'),
   modifiers: L('Loot modifiers', 'Modificatori del bottino', 'Модификаторы добычи'),
   challenges: L('Challenges', 'Sfide', 'Испытания'),
-  gemVaults: L('The 11 gem vaults', 'Gli 11 caveau delle gemme', '11 хранилищ самоцветов'),
+  gemVaults: L('The 12 gem vaults', 'I 12 caveau delle gemme', '12 хранилищ самоцветов'),
   keyVis: L('Key recipe', 'Ricetta della chiave', 'Рецепт ключа'),
   riftBosses: L('Rift bosses', 'Boss della Rift', 'Боссы рифтов'),
   riftCmds: L('Your record', 'Il tuo diario', 'Твой журнал'),
@@ -635,11 +635,11 @@ PAGES.rift = () => `
 
   ${section(u('gettingIn'), `
     <div class="grid g2">
-      <div class="card"><h3>🌀 ${t(L('Random portals', 'Portali casuali', 'Случайные порталы'))}</h3>
+      <div class="card"><h3 class="h-slot">${mcSlot('rift_core', 26, 'tiny')} ${t(L('Random portals', 'Portali casuali', 'Случайные порталы'))}</h3>
         <p>${t(L('Rifts are rare. Every 3 hours there\'s an even chance a tear opens, one at a time: 30–70 blocks from a player who has been on for at least 10 minutes, never near spawn. A beam of light marks it, and everyone within 1,200 blocks is told the direction. It stays open 25 minutes. Click it to ready up: everyone who clicks within 20 seconds goes in together, up to 4.',
                  'Le rift sono rare. Ogni 3 ore c\'è una possibilità su due che si apra uno squarcio, uno alla volta: a 30–70 blocchi da un giocatore online da almeno 10 minuti, mai vicino allo spawn. Un fascio di luce lo segna, e chi è entro 1.200 blocchi ne riceve la direzione. Resta aperto 25 minuti. Cliccalo per prepararti: chi clicca entro 20 secondi entra insieme agli altri, fino a 4.',
                  'Рифты — редкость. Каждые 3 часа с вероятностью 50% открывается разрыв, по одному за раз: в 30–70 блоках от игрока, который в сети не меньше 10 минут, и никогда возле спавна. Его отмечает луч света, и все в радиусе 1200 блоков узнают направление. Он остаётся открытым 25 минут. Кликни по нему, чтобы приготовиться: все, кто кликнет в течение 20 секунд, войдут вместе, до 4 человек.'))}</p></div>
-      <div class="card"><h3>🗝️ ${t(L('Rift Key: join to help', 'Rift Key: entra per aiutare', 'Rift Key: войти на помощь'))}</h3>
+      <div class="card"><h3 class="h-slot">${mcSlot('echo_shard', 26, 'tiny')} ${t(L('Rift Key: join to help', 'Rift Key: entra per aiutare', 'Rift Key: войти на помощь'))}</h3>
         <p>${t(L('A Rift Key lets you — and allies within 8 blocks — enter a rift someone else has already started, to help them. It can\'t open a rift on its own. A 60-minute key cooldown applies. Craft: 2 Echo Shards + an Ender Eye + an Amethyst Shard, shapeless.',
                  'Una Rift Key fa entrare te — e gli alleati entro 8 blocchi — in una rift già avviata da altri, per aiutarli. Da sola non apre rift. Si applica un cooldown di 60 minuti. Craft: 2 Schegge di risonanza + un Occhio di ender + una Scheggia di ametista, senza forma.',
                  'Rift Key позволяет тебе — и союзникам в радиусе 8 блоков — войти в рифт, который уже начал кто-то другой, чтобы помочь. Сам по себе ключ рифт не открывает. Действует перезарядка ключа — 60 минут. Крафт: 2 осколка эха + Око Эндера + осколок аметиста, в любом порядке.'))}</p>
@@ -676,7 +676,7 @@ PAGES.rift = () => `
   ${section(u('inside'), `
     <p>${t(L('A chain of caverns joined by tunnels. Each room\'s exit is sealed by a purple barrier until the room is done.', 'Una catena di caverne unite da tunnel. L\'uscita di ogni stanza è sigillata da una barriera viola finché non la completi.', 'Цепь пещер, соединённых туннелями. Выход из каждой комнаты закрыт фиолетовым барьером, пока комната не пройдена.'))}</p>
     <div class="grid g5 rooms">
-      ${RIFT_ROOMS.map(r => `<div class="card room"><div class="room-icon" aria-hidden="true">${r.icon}</div><h3>${esc(t(r.name))}</h3><p>${esc(t(r.text))}</p></div>`).join('')}
+      ${RIFT_ROOMS.map(r => `<div class="card room"><div class="room-icon" aria-hidden="true">${r.tex ? mcSlot(r.tex, 34) : r.icon}</div><h3>${esc(t(r.name))}</h3><p>${esc(t(r.text))}</p></div>`).join('')}
     </div>`)}
 
   ${section(u('livesLoot'), `
@@ -745,7 +745,7 @@ PAGES.rift = () => `
   ${section(u('riftBosses'), `
     <div class="grid g2">
       ${RIFT_BOSSES.map(b => `
-        <article class="card boss-card"><p class="eyebrow">${esc(t(b.where))}</p><h3>${esc(b.name)}</h3>${list(b.moves)}</article>`).join('')}
+        <article class="card boss-card">${mcSlot('nether_star', 34, 'boss-star')}<p class="eyebrow">${esc(t(b.where))}</p><h3>${esc(b.name)}</h3>${list(b.moves)}</article>`).join('')}
     </div>`)}
 
   ${section(u('gemVaults'), `
@@ -826,6 +826,14 @@ const tabGroup = (group, sets) => `
   </div>
   <div class="tab-table" id="tab-${group}"></div>`;
 
+const FG_TXT = {
+  title: L('Try the hammer', 'Prova il martello', 'Попробуй молот'),
+  strikes: L('Strikes', 'Colpi', 'Удары'),
+  hint: L('Click, tap or press Space when the hammer is on the green slot. Yellow is worth half.', 'Clicca, tocca o premi Spazio quando il martello è sulla casella verde. Il giallo vale metà.', 'Кликни, коснись или нажми Пробел, когда молот на зелёной ячейке. Жёлтая — половина.'),
+  start: L('Start forging', 'Inizia a forgiare', 'Начать ковку'),
+  again: L('Again', 'Ancora', 'Ещё раз'),
+  note: L('Just practice: the real one is in game, at a Forge — same track, same speed.', 'Solo allenamento: quella vera è in gioco, su una Forgia — stessa fila, stessa velocità.', 'Только тренировка: настоящая — в игре, у Кузницы, с той же дорожкой и скоростью.'),
+};
 PAGES.forge = () => `
   ${head(u('forge'), u('forgeLead'), t(L('CRAFT · STRIKE · BUFF', 'CRAFTA · COLPISCI · POTENZIA', 'КРАФТ · УДАР · УСИЛЕНИЕ')))}
 
@@ -878,6 +886,14 @@ PAGES.forge = () => `
         <p class="muted small">${t(L('The score is how close your strikes land to the green slot.', 'Il punteggio dipende da quanto i tuoi colpi cadono vicino alla casella verde.', 'Очки зависят от того, насколько близко к зелёной ячейке ложатся твои удары.'))}</p>
       </div>
     </div>`)}
+
+  ${section(esc(t(FG_TXT.title)), `
+    <div class="card fg-game" data-fg>
+      <div class="fg-top"><span class="fg-name">${mcSlot('anvil', 26, 'tiny')} ${esc(t(FG_TXT.title))}</span><span class="fg-pips" aria-label="${esc(t(FG_TXT.strikes))}">${Array.from({ length: FORGE.strikes }, () => '<i></i>').join('')}</span></div>
+      <div class="fg-track" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<span class="fg-slot ${i === 4 ? 'g' : i === 3 || i === 5 ? 'y' : ''}">${mcImg('mace', 30)}</span>`).join('')}</div>
+      <p class="fg-msg" aria-live="polite">${esc(t(FG_TXT.hint))}</p>
+      <div class="fg-row"><button class="btn btn-primary fg-go" type="button">${esc(t(FG_TXT.start))}</button><span class="muted small">${esc(t(FG_TXT.note))}</span></div>
+    </div>`, 'try')}
 
   ${section(u('buffs'), `
     <p class="muted">${u('buffsNote')}</p>
@@ -960,7 +976,7 @@ PAGES.bosses = () => `
   ${head(u('bosses'), u('bossesLead'), t(L('BESTIARY', 'BESTIARIO', 'БЕСТИАРИЙ')))}
   ${section(u('riftBosses'), `
     <div class="grid g2">
-      ${RIFT_BOSSES.map(b => `<article class="card boss-card"><p class="eyebrow">${esc(t(b.where))}</p><h3>${esc(b.name)}</h3>${list(b.moves)}</article>`).join('')}
+      ${RIFT_BOSSES.map(b => `<article class="card boss-card">${mcSlot('nether_star', 34, 'boss-star')}<p class="eyebrow">${esc(t(b.where))}</p><h3>${esc(b.name)}</h3>${list(b.moves)}</article>`).join('')}
     </div>`)}
   ${section(u('guardians'), `
     <p>${u('guardiansT')}</p>
@@ -1018,6 +1034,7 @@ PAGES.pvp = () => `
 
 PAGES.items = () => `
   ${head(u('items'), u('itemsLead'))}
+  <div class="find"><input type="search" class="find-in" data-find placeholder="${esc(t(L('Find an item…', 'Cerca un oggetto…', 'Найти предмет…')))}" aria-label="${esc(t(L('Find an item', 'Cerca un oggetto', 'Найти предмет')))}"><span class="find-n muted small" data-find-n></span></div>
   ${ITEM_GROUPS.map(g => section(t(g.name), `
     <div class="grid g3">
       ${g.items.map(([icon, name, desc, redacted]) => `
@@ -1326,6 +1343,18 @@ MOUNT.home = () => {
 MOUNT.rules = () => tickCountdowns();
 MOUNT.join = () => loadStatus();
 MOUNT.gems = () => loadItemStatus();
+MOUNT.items = () => {
+  const box = document.querySelector('[data-find]'), count = document.querySelector('[data-find-n]');
+  if (!box) return;
+  const cards = [...document.querySelectorAll('.page-items .card.item')];
+  box.addEventListener('input', () => {
+    const q = box.value.trim().toLowerCase();
+    let n = 0;
+    cards.forEach(c => { const ok = !q || c.textContent.toLowerCase().includes(q); c.hidden = !ok; if (ok) n++; });
+    document.querySelectorAll('.page-items section.block').forEach(b => { b.hidden = !!q && !b.querySelector('.card.item:not([hidden])'); });
+    count.textContent = q ? fillIn(t(L('{n} found', '{n} trovati', 'найдено: {n}')), { n }) : '';
+  });
+};
 // Puts a skin on a stage; false if it couldn't be had.
 async function fillStage(st, ign) {
   const skin = await loadSkin(ign);
@@ -2183,7 +2212,61 @@ MOUNT.rift = () => {
   render(GEM_VAULTS[0].gem);
 };
 
+// The practice hammer: the in-game track (9 slots, green in the middle, yellow either side), the plugin's speeds
+// (3 ticks a step for the first strikes, then 2), FORGE.strikes strikes, a strike not made in FORGE.timeout s is a miss.
+function forgeGame(g) {
+  const slots = [...g.querySelectorAll('.fg-slot')], pips = [...g.querySelectorAll('.fg-pips i')];
+  const msg = g.querySelector('.fg-msg'), btn = g.querySelector('.fg-go'), steps = [150, 150, 100, 100, 100, 100, 100];
+  let pos = 0, dir = 1, strike = -1, score = 0, timer = 0, wait = 0, running = false;
+  const draw = () => slots.forEach((el, i) => el.classList.toggle('on', i === pos));
+  const stop = () => { clearInterval(timer); clearTimeout(wait); running = false; g.classList.remove('live'); };
+  const finish = () => {
+    stop();
+    const top = FORGE.strikes * 2, share = score / top;
+    const G = FORGE.grades.find(x => x.key === (share >= .85 ? 'flawless' : share >= .6 ? 'good' : share >= .35 ? 'okay' : 'botched'));
+    msg.innerHTML = `<b style="color:${G.color}">${esc(t(G.name))}</b> · ${score}/${top} — ${esc(t(G.text))}`;
+    btn.textContent = t(FG_TXT.again);
+    btn.hidden = false;
+    if (G.key === 'flawless') { const r = g.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 70, { colors: ['#fff', '#e0b3ff', '#c07bff'], speed: 8, lift: 2, size: 2.4 }); }
+  };
+  const next = () => {
+    strike++;
+    if (strike >= FORGE.strikes) return finish();
+    clearInterval(timer);
+    timer = setInterval(() => { if (pos + dir < 0 || pos + dir > 8) dir = -dir; pos += dir; draw(); }, steps[Math.min(strike, steps.length - 1)]);
+    clearTimeout(wait);
+    wait = setTimeout(() => hit(true), FORGE.timeout * 1000);
+  };
+  const hit = missed => {
+    if (!running) return;
+    const p = missed ? 0 : pos === 4 ? 2 : pos === 3 || pos === 5 ? 1 : 0;
+    score += p;
+    pips[strike].className = ['miss', 'near', 'hit'][p];
+    const r = slots[pos].getBoundingClientRect();
+    if (p) sparks(r.left + r.width / 2, r.top + r.height / 2, p === 2 ? 30 : 12, { colors: p === 2 ? ['#fff', '#ffd36b', '#ff8a1f'] : ['#ffd84a', '#ff8a1f'], speed: 5, lift: 1.5, size: 2 });
+    slots[pos].classList.remove('struck'); void slots[pos].offsetWidth; slots[pos].classList.add('struck');
+    g.classList.remove('jolt'); void g.offsetWidth; g.classList.add('jolt');
+    next();
+  };
+  const start = () => {
+    stop();
+    score = 0; strike = -1; pos = 0; dir = 1;
+    pips.forEach(x => { x.className = ''; });
+    msg.textContent = t(FG_TXT.hint);
+    btn.hidden = true;
+    running = true;
+    g.classList.add('live');
+    draw();
+    next();
+  };
+  btn.addEventListener('click', start);
+  g.addEventListener('pointerdown', e => { if (running && !e.target.closest('button')) { e.preventDefault(); hit(false); } });
+  const key = e => { if (running && (e.code === 'Space' || e.code === 'Enter')) { e.preventDefault(); hit(false); } };
+  addEventListener('keydown', key);
+  cleanupFns.push(() => { stop(); removeEventListener('keydown', key); });
+}
 MOUNT.forge = () => {
+  document.querySelectorAll('[data-fg]').forEach(forgeGame);
   const cols = {
     buffs: [FORGE.grades[2].name, FORGE.grades[1].name, FORGE.grades[0].name],
     cold:  [FORGE.grades[2].name, FORGE.grades[1].name, FORGE.grades[0].name],
@@ -2248,6 +2331,18 @@ function renderChrome(page) {
     </div>`;
 }
 
+// The long pages get a row of chips under their title that jump to each section (rules and PvP build their own).
+const AUTO_JUMP = ['gems', 'rift', 'forge', 'items'];
+function autoJump(page) {
+  if (!AUTO_JUMP.includes(page)) return;
+  const blocks = [...document.querySelectorAll('.page > section.block')].filter(b => b.querySelector(':scope > h2'));
+  if (blocks.length < 3) return;
+  const items = blocks.map((b, i) => {
+    if (!b.id) b.id = `s-${i + 1}`;
+    return [b.id, esc(b.querySelector(':scope > h2').textContent.replace('//', '').trim())];
+  });
+  (document.querySelector('.page > .find') || document.querySelector('.page-head'))?.insertAdjacentHTML('afterend', jumpNav(items, page));
+}
 function route() {
   closeInspect(); closeTear();
   cleanupFns.forEach(f => f()); cleanupFns = [];
@@ -2258,11 +2353,12 @@ function route() {
   const app = document.getElementById('app');
   app.innerHTML = `<div class="page page-${page}">${PAGES[page]()}</div>`;
   document.title = page === 'home' ? `${SITE.name} — ${u('tagline')}` : `${u(page) || '404'} · ${SITE.name}`;
+  autoJump(page);
   MOUNT[page]?.();
   bindCopy();
   document.querySelectorAll('.page-head h1.decode, .block h2.decode').forEach((h, i) => setTimeout(() => decode(h), i * 40));
   mountFx();
-  if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  if (anchor) document.getElementById(decodeURIComponent(anchor))?.scrollIntoView();
   else window.scrollTo(0, 0);
   closeMenu();
 }
