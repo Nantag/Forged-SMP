@@ -3,9 +3,9 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261208d';
-import { initFx, mountFx, sparks } from './fx.js?v=20261208d';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261208d';
+} from './data.js?v=20261210a';
+import { initFx, mountFx, sparks } from './fx.js?v=20261210a';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210a';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -59,14 +59,14 @@ const U = {
   updated: L('Last updated', 'Ultimo aggiornamento', 'Последнее обновление'),
   notMojang: L('Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', 'Non è un prodotto ufficiale Minecraft. Non approvato né associato a Mojang o Microsoft.', 'Не является официальным продуктом Minecraft. Не одобрено компаниями Mojang и Microsoft и не связано с ними.'),
   // gems
-  gemsLead: L('Eleven gems, and only one of each exists, each won in its own vault in the Rift. Carry one and it\'s yours: F for its power, Sneak + F for its second one.',
-              'Undici gemme, e ne esiste una sola per tipo, ognuna vinta nel suo caveau nella Rift. Se ce l\'hai addosso è tua: F per il suo potere, Shift + F per il secondo.',
-              'Одиннадцать самоцветов, и каждый существует в единственном экземпляре; каждый добывается в своём хранилище в Rift. Носишь самоцвет — значит, он твой: F — его сила, Shift + F — вторая.'),
+  gemsLead: L('Twelve gems, and only one of each exists, each won in its own vault in the Rift. Carry one and it\'s yours: F for its power, Sneak + F for its second one.',
+              'Dodici gemme, e ne esiste una sola per tipo, ognuna vinta nel suo caveau nella Rift. Se ce l\'hai addosso è tua: F per il suo potere, Shift + F per il secondo.',
+              'Двенадцать самоцветов, и каждый существует в единственном экземпляре; каждый добывается в своём хранилище в Rift. Носишь самоцвет — значит, он твой: F — его сила, Shift + F — вторая.'),
   gemRules: L('How gems work', 'Come funzionano le gemme', 'Как работают самоцветы'),
   gemTiersT: L('Tiers', 'Rarità', 'Редкость'),
   gemOpens: L('vaults open {d}', 'i caveau si aprono {d}', 'хранилища открываются {d}'),
   gemNoVault: L('no vault — only at events', 'nessun caveau — solo agli eventi', 'без хранилища — только на ивентах'),
-  gemList: L('The eleven', 'Le undici', 'Все одиннадцать'),
+  gemList: L('The twelve', 'Le dodici', 'Все двенадцать'),
   gifts: L('Always on', 'Sempre attivo', 'Всегда действует'),
   power1: L('Power', 'Potere', 'Сила'), power2: L('Second power', 'Secondo potere', 'Вторая сила'),
   vault: L('Vault', 'Caveau', 'Хранилище'),
@@ -133,9 +133,9 @@ const U = {
                 'Ogni boss si affronta nella sua arena, con fasi sempre più difficili. In alcune serve il gioco di squadra: distruggere i cristalli, rompere i punti deboli, colpire il boss quando è scoperto. Ogni scontro ha la barra della vita del boss e una musica che diventa sempre più intensa.',
                 'С каждым боссом сражаются на его собственной арене, и с каждой фазой бой всё сложнее. Некоторые фазы требуют командной игры: разбить кристаллы, сломать уязвимые точки, бить босса, пока он открыт. В каждом бою есть полоса здоровья босса и музыка, которая становится всё напряжённее.'),
   guardians: L('The gem guardians', 'I guardiani delle gemme', 'Стражи самоцветов'),
-  guardiansT: L('Eleven, one at the end of each gem vault. Each one fights with the gem it guards: learn the gem and you know the fight.',
-                'Undici, uno in fondo a ogni caveau. Ognuno combatte con la gemma che custodisce: se conosci la gemma, sai già come combatte.',
-                'Их одиннадцать, по одному в конце каждого хранилища. Каждый сражается тем самым самоцветом, который охраняет: знаешь самоцвет — знаешь и бой.'),
+  guardiansT: L('Twelve, one at the end of each gem vault. Each one fights with the gem it guards: learn the gem and you know the fight.',
+                'Dodici, uno in fondo a ogni caveau. Ognuno combatte con la gemma che custodisce: se conosci la gemma, sai già come combatte.',
+                'Их двенадцать, по одному в конце каждого хранилища. Каждый сражается тем самым самоцветом, который охраняет: знаешь самоцвет — знаешь и бой.'),
   // pvp
   pvpLead: L('PvP is on — with rules. Teams for your crew, bounties with real items, and a daily hour where nobody can hide.',
              'Il PvP è attivo — ma con delle regole. Team per il tuo gruppo, taglie con oggetti veri e un\'ora al giorno in cui nessuno può nascondersi.',
@@ -582,9 +582,9 @@ PAGES.rift = () => `
     </div>`)}
 
   ${section(u('gemVaults'), `
-    <p>${t(L('Eleven sealed, themed dungeons, one for each gem. At the end of each: a guardian that fights with the gem it guards, and a ritual that gives that gem\'s one real copy to whoever performs it. Each vault is conquered once — until its gem is lost.',
-             'Undici dungeon sigillati e a tema, uno per gemma. In fondo a ognuno: un guardiano che combatte con la gemma che custodisce, e un rituale che dà l\'unica copia vera di quella gemma a chi lo compie. Ogni caveau si conquista una volta — finché la sua gemma non va persa.',
-             'Одиннадцать запечатанных тематических данжей, по одному на каждый самоцвет. В конце каждого — страж, который сражается тем самым самоцветом, что охраняет, и ритуал, отдающий единственную настоящую копию этого самоцвета тому, кто его проведёт. Каждое хранилище покоряется один раз — пока его самоцвет не потеряется.'))}</p>
+    <p>${t(L('Twelve sealed, themed dungeons, one for each gem. At the end of each: a guardian that fights with the gem it guards, and a ritual that gives that gem\'s one real copy to whoever performs it. Each vault is conquered once — until its gem is lost.',
+             'Dodici dungeon sigillati e a tema, uno per gemma. In fondo a ognuno: un guardiano che combatte con la gemma che custodisce, e un rituale che dà l\'unica copia vera di quella gemma a chi lo compie. Ogni caveau si conquista una volta — finché la sua gemma non va persa.',
+             'Двенадцать запечатанных тематических данжей, по одному на каждый самоцвет. В конце каждого — страж, который сражается тем самым самоцветом, что охраняет, и ритуал, отдающий единственную настоящую копию этого самоцвета тому, кто его проведёт. Каждое хранилище покоряется один раз — пока его самоцвет не потеряется.'))}</p>
     <p>${t(L('A key is crafted from the gem\'s own item with a frame around it: the rarer the gem, the more the frame costs (Gem Shards and Clusters come from Gem Ore, Rift Cores from red rifts and bosses). Every key is in your recipe book from the start, but the tiers open as the season goes on: Epic after 3 days, Legendary after 5, Mythic after 7. A key to a gem that\'s already in the world can\'t be made or used. Right-click it to go in — up to 4 nearby go with you.',
              'Una chiave si crafta con l\'oggetto della gemma al centro e una cornice intorno: più la gemma è rara, più la cornice costa (Gem Shard e Gem Cluster vengono dal minerale di gemma, i Rift Core dalle rift rosse e dai boss). Ogni chiave è nel ricettario dall\'inizio, ma le rarità si aprono durante la stagione: Epiche dopo 3 giorni, Leggendarie dopo 5, Mitiche dopo 7. La chiave di una gemma già nel mondo non si può fare né usare. Tasto destro per entrare — fino a 4 giocatori vicini vengono con te.',
              'Ключ — это рамка вокруг собственного предмета самоцвета: чем реже самоцвет, тем дороже рамка (Gem Shard и Gem Cluster добываются из руды самоцветов, Rift Core — в красных рифтах и с боссов). Все ключи есть в книге рецептов с самого начала, но уровни открываются по ходу сезона: эпические через 3 дня, легендарные через 5, мифические через 7. Ключ к самоцвету, который уже есть в мире, нельзя ни сделать, ни использовать. Нажми ПКМ, чтобы войти, — до 4 игроков поблизости пойдут с тобой.'))}</p>
@@ -623,7 +623,7 @@ const TEX = {
   'Forge': 'smithing_table', 'Cold Forge': 'smithing_table', 'Nether Star': 'nether_star', 'Gem Cluster': 'gem_cluster', 'Eye of Ender': 'ender_eye', 'Rift Core': 'rift_core',
   'Blaze Rod': 'blaze_rod', 'Pufferfish': 'pufferfish', 'Emerald Block': 'emerald_block', 'Breeze Rod': 'breeze_rod',
   'Totem of Undying': 'totem_of_undying', 'Echo Shard': 'echo_shard', 'Sniffer Egg': 'sniffer_egg', 'Heart of the Sea': 'heart_of_the_sea',
-  'Recovery Compass': 'recovery_compass', 'Amethyst Shard': 'amethyst_shard', 'Rift Key': 'echo_shard',
+  'Recovery Compass': 'recovery_compass', 'Ominous Trial Key': 'ominous_trial_key', 'Amethyst Shard': 'amethyst_shard', 'Rift Key': 'echo_shard',
   'Starsteel': 'starsteel_ingot', 'Riftborn': 'riftborn_chestplate', 'Gem Shard & Gem Cluster': 'gem_cluster',
   'Blast Boots': 'diamond_boots', 'Dragon Egg': 'dragon_egg', 'Vanishing Cap': 'vanishing_cap', 'The Stopped Clock': 'clock',
   'Combat Potion': 'combat_potion', 'Potion of Haste': 'haste_potion', 'Potion of Armor Resistance': 'armor_potion',
