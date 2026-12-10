@@ -90,41 +90,43 @@ export const PILLARS = [
 ];
 
 // ── The season, step by step (Season plugin) ─────────────────────────────────
+// ids: the Season plugin's unlocks behind the step (its config.yml), matched against the live clock the server
+// publishes (items.json's `season`); the ??? one goes out as '???'.
 // at: hours after the start. Each step arrives with a title and a toast, and the in-game Guide fills in.
 export const SEASON = [
-  { at: 0, tex: 'feather', icon: '🕊️', name: L('Grace', 'Tregua', 'Перемирие'),
+  { at: 0, ids: [], tex: 'feather', icon: '🕊️', name: L('Grace', 'Tregua', 'Перемирие'),
     text: L('The first hour: nobody can hurt anybody and nobody gets hungry. The world is 2,000 blocks across. Make your team.',
             'La prima ora: nessuno può ferire nessuno e non viene fame. Il mondo è largo 2.000 blocchi. Crea il tuo team.',
             'Первый час: никто не может никого ранить и никто не голодает. Мир — 2000 блоков в поперечнике. Собери команду.') },
-  { at: 1, tex: 'diamond_sword', icon: '⚔️', name: L('PvP & the Rift', 'PvP e Rift', 'PvP и Rift'),
+  { at: 1, ids: ['grace-end'], tex: 'diamond_sword', icon: '⚔️', name: L('PvP & the Rift', 'PvP e Rift', 'PvP и Rift'),
     text: L('Grace ends: PvP is on, bounties open, and now and then a rift portal tears open.',
             'Finisce la tregua: PvP attivo, si possono mettere le taglie, e ogni tanto si apre un portale della Rift.',
             'Перемирие заканчивается: PvP включено, открываются награды за голову, и время от времени разверзается портал рифта.') },
-  { at: 2, tex: 'netherrack', icon: '🔥', name: L('The Nether · the full world · Relics · Starsteel', 'Il Nether · il mondo intero · Reliquie · Starsteel', 'Незер · весь мир · Реликвии · Starsteel'),
+  { at: 2, ids: ['nether', 'relics', 'starsteel'], tex: 'netherrack', icon: '🔥', name: L('The Nether · the full world · Relics · Starsteel', 'Il Nether · il mondo intero · Reliquie · Starsteel', 'Незер · весь мир · Реликвии · Starsteel'),
     text: L('Nether portals work, and the border moves out to 2,500 blocks each way (5,000 across) for the rest of the season. Traps and wifi tools can be crafted, and Starsteel ingots made from Starsteel Ore.',
             'I portali del Nether funzionano, e il confine si allarga a 2.500 blocchi in ogni direzione (5.000 da un capo all\'altro) per il resto della stagione. Trappole e strumenti wifi si possono craftare, e i lingotti di Starsteel si fanno dal minerale di Starsteel.',
             'Порталы в Незер работают, а граница до конца сезона расходится до 2500 блоков в каждую сторону (5000 в поперечнике). Можно крафтить ловушки и wifi-инструменты, а из руды Starsteel — слитки Starsteel.') },
-  { at: 12, tex: 'smithing_table', icon: '🔨', name: L('The Forge', 'La Forgia', 'Кузница'),
+  { at: 12, ids: ['forge'], tex: 'smithing_table', icon: '🔨', name: L('The Forge', 'La Forgia', 'Кузница'),
     text: L('The Forge can be crafted: hammer your gear for a permanent buff.', 'La Forgia si può craftare: martella il tuo equipaggiamento per un potenziamento permanente.', 'Кузницу можно скрафтить: куй своё снаряжение ради постоянного усиления.') },
-  { at: 24, tex: 'brewing_stand', icon: '⚗️', name: L('Tracking Hour · Alchemy', 'Tracking Hour · Alchimia', 'Tracking Hour · Алхимия'),
+  { at: 24, ids: ['tracking', 'alchemy'], tex: 'brewing_stand', icon: '⚗️', name: L('Tracking Hour · Alchemy', 'Tracking Hour · Alchimia', 'Tracking Hour · Алхимия'),
     text: L('The daily Tracking Hour starts, and the new potions can be brewed.',
             'Parte la Tracking Hour giornaliera, e si possono distillare le nuove pozioni.',
             'Начинается ежедневный Tracking Hour, и можно варить новые зелья.') },
-  { at: 72, tex: 'trial_key', icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
+  { at: 72, ids: ['gem-vaults-rare'], tex: 'trial_key', icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
     text: L('The Epic gem vaults open: Magma, Echo, Fortune.', 'Si aprono i caveau Epici: Magma, Echo, Fortune.', 'Открываются эпические хранилища: Magma, Echo, Fortune.') },
-  { at: 120, tex: 'rift_core', icon: '🩸', name: L('Red rifts', 'Rift rosse', 'Красные рифты'),
+  { at: 120, ids: ['red-rifts'], tex: 'rift_core', icon: '🩸', name: L('Red rifts', 'Rift rosse', 'Красные рифты'),
     text: L('Red rifts start tearing open — and they drag you in.', 'Iniziano ad aprirsi le rift rosse — e ti trascinano dentro.', 'Начинают открываться красные рифты — и они затягивают тебя внутрь.') },
-  { at: 120, tex: 'ominous_trial_key', icon: '💜', name: L('Legendary gem vaults', 'Caveau Leggendari', 'Легендарные хранилища'),
+  { at: 120, ids: ['gem-vaults-legendary'], tex: 'ominous_trial_key', icon: '💜', name: L('Legendary gem vaults', 'Caveau Leggendari', 'Легендарные хранилища'),
     text: L('Rime, Tempest, Umbral, Lumen, Venom.', 'Rime, Tempest, Umbral, Lumen, Venom.', 'Rime, Tempest, Umbral, Lumen, Venom.') },
-  { at: 168, tex: 'blue_ice', icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
+  { at: 168, ids: ['cold-forge'], tex: 'blue_ice', icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
     text: L('The Cold Forge can be crafted: frost techniques and rune slots for Flawless pieces.',
             'Si può craftare la Forgia Fredda: tecniche del gelo e slot per rune per i pezzi Flawless.',
             'Можно скрафтить Холодную кузницу: морозные техники и слоты для рун для вещей Flawless.') },
-  { at: 168, tex: 'nether_star', icon: '🌟', name: L('Mythic gem vaults', 'Caveau Mitici', 'Мифические хранилища'),
+  { at: 168, ids: ['gem-vaults-mythic'], tex: 'nether_star', icon: '🌟', name: L('Mythic gem vaults', 'Caveau Mitici', 'Мифические хранилища'),
     text: L('Briar, Anchor, Chrono, Gambit — the keys must be attuned, and everyone can see you do it.',
             'Briar, Anchor, Chrono, Gambit — le chiavi vanno attivate, e tutti ti vedono mentre lo fai.',
             'Briar, Anchor, Chrono, Gambit — ключи нужно активировать, и все видят, как ты это делаешь.') },
-  { at: 240, icon: '▓', name: L('???', '???', '???'), glitch: true,
+  { at: 240, ids: ['???'], icon: '▓', name: L('???', '???', '???'), glitch: true,
     text: L('Not every portal is what it looks like.', 'Non tutti i portali sono quello che sembrano.', 'Не каждый портал — то, чем кажется.') },
 ];
 
@@ -692,7 +694,7 @@ export const FAQ = [
 
 // ── Special mechanics ───────────────────────────────────────────────────────
 export const DIMENSIONS = [
-  { key: 'nether', tex: 'netherrack', icon: '🔥', name: L('The Nether', 'Il Nether', 'Незер'), opensAfterHours: 2,
+  { key: 'nether', id: 'nether', tex: 'netherrack', icon: '🔥', name: L('The Nether', 'Il Nether', 'Незер'), opensAfterHours: 2,
     text: L('Opens two hours into the season, when the border grows to 2,500 blocks each way.', 'Si apre due ore dopo l\'inizio della stagione, quando il confine si allarga a 2.500 blocchi in ogni direzione.', 'Открывается через два часа после начала сезона, когда граница расширяется до 2500 блоков в каждую сторону.') },
   { key: 'end', tex: 'ender_eye', icon: '🌌', name: L('The End', 'L\'End', 'Энд'), closed: true,
     text: L('Closed for now.', 'Chiuso, per ora.', 'Пока закрыт.') },

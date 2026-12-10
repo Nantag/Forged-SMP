@@ -3,9 +3,9 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261210c';
-import { initFx, mountFx, sparks } from './fx.js?v=20261210c';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210c';
+} from './data.js?v=20261210d';
+import { initFx, mountFx, sparks } from './fx.js?v=20261210d';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261210d';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -276,12 +276,7 @@ function itemStatusHtml(info) {
 
 async function loadItemStatus() {
   if (!SITE.itemStatus) return;
-  let data;
-  try {
-    const res = await fetch(SITE.itemStatus, { cache: 'no-cache' });
-    if (!res.ok) return;
-    data = await res.json();
-  } catch { return; } // no file yet, or offline: the page just shows no status
+  const data = await liveData(); // no file yet, or offline: the page just shows no status
   if (!data || !Array.isArray(data.items)) return;
   const counts = { held: 0, stashed: 0, free: 0 };
   for (const info of data.items) {
@@ -305,6 +300,47 @@ async function loadItemStatus() {
   }
 }
 
+// ── The server, live ─────────────────────────────────────────────────────────
+// items.json (the server's WeaponTracker plugin writes it) carries the gems' state and, once /season prepare has been
+// used, the season's clock: its state, when grace started (or when start-at will ignite it) and which unlocks have
+// happened. The timelines follow it; without it they keep counting from SITE.launch. GitHub caches the file for up to
+// five minutes.
+let liveP = null, LIVE_SEASON = null;
+const LAUNCH0 = SITE.launch;
+const liveData = (fresh = false) => {
+  if (fresh || !liveP) liveP = SITE.itemStatus ? fetch(SITE.itemStatus, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  return liveP;
+};
+function applySeason(s) {
+  const before = SITE.launch + JSON.stringify(LIVE_SEASON);
+  LIVE_SEASON = s && s.state && s.state !== 'none' ? s : null;
+  SITE.launch = !LIVE_SEASON ? LAUNCH0
+    : LIVE_SEASON.state === 'running' && LIVE_SEASON.startedAt ? new Date(LIVE_SEASON.startedAt).toISOString()
+    : LIVE_SEASON.startAt ? new Date(LIVE_SEASON.startAt + 20000).toISOString() // grace begins 20 s after the ignition
+    : LAUNCH0;
+  return before !== SITE.launch + JSON.stringify(LIVE_SEASON);
+}
+// A step as the server has it: done, and when it comes; null when the clock isn't running on the server.
+function liveStep(step) {
+  const ls = LIVE_SEASON;
+  if (!ls || ls.state !== 'running' || !ls.startedAt || !step) return null;
+  const ids = step.ids || [];
+  const us = ids.map(id => (ls.unlocks || []).find(x => x.id === id)).filter(Boolean);
+  if (ids.length && !us.length) return null;
+  return { done: us.every(x => x.done), due: ls.startedAt + (us.length ? Math.max(...us.map(x => +x.at || 0)) : 0) };
+}
+const liveBadge = () => LIVE_SEASON ? `<span class="live-dot"></span>${esc(t(L('Live from the server', 'In diretta dal server', 'В прямом эфире с сервера')))}` : '';
+function repaintSeason() {
+  const ht = document.querySelector('.ht');
+  if (ht) ht.outerHTML = timelineHtml();
+  document.querySelectorAll('.since').forEach(el => { el.innerHTML = seasonLine(); });
+  document.querySelectorAll('[data-live-badge]').forEach(el => { el.innerHTML = liveBadge(); el.hidden = !LIVE_SEASON; });
+}
+async function refreshLive() {
+  const d = await liveData(true);
+  if (d && applySeason(d.season || null)) repaintSeason();
+}
+
 const launchAt = () => SITE.launch ? new Date(SITE.launch).getTime() : null;
 const dayNumber = () => Math.max(1, Math.floor((Date.now() - launchAt()) / 86400000) + 1);
 // "after 2 hours" / "after 3 days" for a point `h` hours into the season
@@ -313,6 +349,8 @@ const afterLabel = h => h < 24
   : t(L(`after ${h / 24} day${h === 24 ? '' : 's'}`, `dopo ${h / 24} giorn${h === 24 ? 'o' : 'i'}`, `через ${h / 24} ${ruPl(h / 24, 'день', 'дня', 'дней')}`));
 function seasonLine() {
   const at = launchAt();
+  if (LIVE_SEASON?.state === 'opening') return `<span class="live-dot"></span><b>${u('seasonName')}</b> · ${esc(t(L('the Forge is igniting — now', 'la Forgia si sta accendendo — ora', 'Кузница разгорается — прямо сейчас')))}`;
+  if (at == null && LIVE_SEASON?.state === 'waiting') return `<span class="live-dot off"></span><b>${u('seasonName')}</b> · ${esc(t(L('the Forge sleeps — starting soon', 'la Forgia dorme — si parte a breve', 'Кузница спит — скоро старт')))}`;
   if (at == null) return `<span class="live-dot off"></span><b>${u('seasonName')}</b> · ${u('seasonSoon')}`;
   if (at > Date.now()) return `<span class="live-dot off"></span><b>${u('seasonName')}</b> ${u('seasonIn')} <b data-launch>${countdown(at - Date.now())}</b>`;
   return `<span class="live-dot"></span><b>${u('seasonName')}</b> · ${u('day')} ${dayNumber()}`;
@@ -363,19 +401,27 @@ const seasonNodes = () => {
 const hoursIn = () => { const at = launchAt(); return at == null || at > Date.now() ? -1 : (Date.now() - at) / HOUR_MS; };
 const HOUR_MS = 3600000;
 function timelineHtml() {
-  const nodes = seasonNodes(), h = hoursIn();
+  const nodes = seasonNodes(), h = hoursIn(), start = launchAt(), now = Date.now();
+  // each node: done, and when it comes - from the server when it is live, else counted from SITE.launch
+  nodes.forEach(n => {
+    const lv = n.steps.map(liveStep);
+    n.live = lv.every(Boolean);
+    n.done = n.live ? lv.every(x => x.done) : h >= n.at;
+    n.when = n.live ? Math.max(...lv.map(x => x.due)) : start == null ? null : start + n.at * HOUR_MS;
+  });
   let fill = 0;
   nodes.forEach((n, i) => {
-    if (h < n.at) return;
+    if (!n.done) return;
     const next = nodes[i + 1];
-    fill = next ? i + Math.min(1, (h - n.at) / (next.at - n.at)) : i;
+    fill = next && next.when != null && n.when != null && next.when > n.when ? i + Math.max(0, Math.min(.95, (now - n.when) / (next.when - n.when))) : i;
   });
   return `
     <div class="ht" style="--n:${nodes.length};--fill:${(fill / (nodes.length - 1) * 100).toFixed(2)}%">
+      ${LIVE_SEASON ? `<p class="ht-live">${liveBadge()}</p>` : ''}
       <div class="ht-rail" aria-hidden="true"><i></i></div>
       <ol class="ht-nodes">
         ${nodes.map((n, i) => {
-          const glitch = n.steps.some(s => s.glitch), state = h >= n.at ? 'done' : (i === 0 || h >= nodes[i - 1].at) ? 'next' : '';
+          const glitch = n.steps.some(s => s.glitch), state = n.done ? 'done' : (i === 0 || nodes[i - 1].done) ? 'next' : '';
           return `<li class="ht-node ${state} ${glitch ? 'is-glitch' : ''}" tabindex="0">
             <span class="ht-dot" aria-hidden="true">${n.steps.map(s => s.tex ? mcImg(s.tex, 26) : s.icon).join('')}</span>
             <span class="ht-when">${n.at === 0 ? esc(t(HOME.start)) : esc(afterLabel(n.at))}</span>
@@ -1013,6 +1059,8 @@ function countdown(ms) {
 }
 const dimState = d => {
   if (d.closed) return `<span class="dim-closed">● ${u('closed')}</span>`;
+  const live = d.id ? liveStep({ ids: [d.id] }) : null;
+  if (live) return live.done ? `<span class="dim-open">● ${u('open')}</span>` : `${u('opensIn')} <b>${countdown(Math.max(0, live.due - Date.now()))}</b>`;
   const at = openAt(d);
   if (at == null) return esc(fillIn(u('afterStart'), { t: t(L(`${d.opensAfterHours} h`, `${d.opensAfterHours} ore`, `${d.opensAfterHours} ч`)) }));
   const left = at - Date.now();
@@ -1020,6 +1068,10 @@ const dimState = d => {
 };
 // A season step: when it comes, and whether it already has.
 const stepState = s => {
+  const live = liveStep(s);
+  if (live) return live.done ? `<span class="dim-open">● ${u('open')}</span>`
+    : live.due <= Date.now() ? `<span class="dim-open">● ${esc(t(L('any moment now', 'a momenti', 'вот-вот')))}</span>`
+    : `${u('opensIn')} <b>${countdown(live.due - Date.now())}</b>`;
   const at = launchAt();
   if (at == null || at > Date.now()) return s.at ? afterLabel(s.at) : u('seasonStart');
   const when = at + s.at * 3600000;
@@ -1045,6 +1097,7 @@ PAGES.rules = () => `
 
   ${section(u('seasonT'), `
     <p>${u('seasonLead')}</p>
+    <p class="ht-live" data-live-badge${LIVE_SEASON ? '' : ' hidden'}>${liveBadge()}</p>
     <ol class="season">
       ${SEASON.map((s, i) => `
         <li class="season-step ${s.glitch ? 'is-glitch' : ''}">
@@ -2353,5 +2406,7 @@ document.addEventListener('pointerout', e => {
 
 addEventListener('hashchange', route);
 route();
+refreshLive();
+setInterval(refreshLive, 120000);
 initFx({ SEASON, SITE, t, esc, launchAt });
 initTears(t);

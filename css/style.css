@@ -1625,3 +1625,5 @@ body.tr-on .footer, body.tr-on .nav-discord { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .dim-portal i, .mslot.cd::before, .radar .sweep, .radar .blip, .seek .ring, .seek .mslot .mc-ico, .wanted-face span, .mslot.glitchy { animation: none; }
 }
+.ht-live { display: inline-flex; align-items: center; gap: .45rem; margin: 0 0 .9rem; font: 600 .74rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ok); }
+.ht > .ht-live { position: absolute; right: 0; top: -1.9rem; margin: 0; }
