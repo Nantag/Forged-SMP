@@ -17,12 +17,20 @@ export const SITE = {
   version:  'Java Edition 26.2',
   season:   3,
   // When Season 3 starts (empty = not announced yet: the site says "starting soon").
-  launch:   '',
-  updated:  '2026-12-07',
+  launch:   '2026-12-12T16:30:00+01:00',
+  updated:  '2026-12-11',
 };
 
 // ── News (newest first) ─────────────────────────────────────────────────────
 export const NEWS = [
+  {
+    date: '2026-12-11',
+    title: L('Season 3 starts Saturday at 16:30', 'La Stagione 3 parte sabato alle 16:30', 'Сезон 3 стартует в субботу в 16:30'),
+    body: L(
+      'Season 3 starts on <b>Saturday 12 December at 16:30</b> (Italian time, CET). Join a little early: everyone waits together at spawn, and it begins for all of us at once. Then the <a href="#/rules">timeline</a> starts with one hour of grace.',
+      'La Stagione 3 parte <b>sabato 12 dicembre alle 16:30</b> (ora italiana). Entrate un po\' prima: si aspetta tutti insieme allo spawn, e si parte tutti nello stesso momento. Poi parte il <a href="#/rules">calendario</a>, con un\'ora di grazia.',
+      'Сезон 3 стартует <b>в субботу, 12 декабря, в 16:30</b> по итальянскому времени (CET, 18:30 по Москве). Заходите чуть заранее: все ждут вместе на спавне, и сезон начнётся для всех одновременно. Затем начнётся <a href="#/rules">график сезона</a> — с часа перемирия.'),
+  },
   {
     date: '2026-12-07',
     title: L('Season 3 opens up sooner', 'La Stagione 3 si sblocca prima', 'Сезон 3 раскроется раньше'),
