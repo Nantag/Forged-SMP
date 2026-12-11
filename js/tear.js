@@ -1,7 +1,7 @@
 // ── The tear ─────────────────────────────────────────────────────────────────
 // Now and then the page rips a little. Through the rip there's a page that isn't in the menu.
 // {n} in the texts is a redaction n letters long. Nothing is under it: what's cut out isn't in these files either.
-import { sparks, ripSound } from './fx.js?v=20261210e';
+import { sparks, ripSound } from './fx.js?v=20261211a';
 
 const L = (en, it, ru) => ({ en, it, ru });
 export const TEAR_PAGE = 'unlisted';

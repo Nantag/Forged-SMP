@@ -35,9 +35,9 @@ export const NEWS = [
     date: '2026-12-07',
     title: L('Season 3 opens up sooner', 'La Stagione 3 si sblocca prima', 'Сезон 3 раскроется раньше'),
     body: L(
-      'The <a href="#/rules">timeline</a> is shorter, so there\'s time to use everything: the first gem vaults open after <b>3 days</b>, red rifts and the Legendary vaults after <b>5</b>, the Cold Forge and the Mythic vaults after <b>7</b>. And the <a href="#/gems">Anchor Gem</a> has a new Shift+F: <b>Drop Anchor</b>. A huge ghost anchor falls where you look and chains down everyone it hits; press again and it drags them to you.',
-      'Il <a href="#/rules">calendario</a> è più corto, così c\'è il tempo di usare tutto: i primi caveau delle gemme si aprono dopo <b>3 giorni</b>, le rift rosse e i caveau Leggendari dopo <b>5</b>, la Forgia Fredda e i caveau Mitici dopo <b>7</b>. E l\'<a href="#/gems">Anchor Gem</a> ha un nuovo Shift+F: <b>Drop Anchor</b>. Un\'enorme àncora fantasma cade dove guardi e incatena chiunque colpisca; premi di nuovo e li trascina da te.',
-      '<a href="#/rules">График сезона</a> стал короче, чтобы хватило времени воспользоваться всем: первые хранилища самоцветов открываются через <b>3 дня</b>, красные рифты и легендарные хранилища — через <b>5</b>, Холодная кузница и мифические хранилища — через <b>7</b>. А у <a href="#/gems">Anchor Gem</a> новый приём на Shift+F: <b>Drop Anchor</b>. Огромный призрачный якорь падает туда, куда ты смотришь, и приковывает всех, кого заденет; нажми ещё раз — и он притащит их к тебе.'),
+      'The <a href="#/rules">timeline</a> is shorter, so there\'s time to use everything: the first gem vaults open after <b>12 hours</b>, the Forge after <b>3 days</b>, red rifts and the Legendary vaults after <b>5</b>, the Cold Forge and the Mythic vaults after <b>7</b>. And the <a href="#/gems">Anchor Gem</a> has a new Shift+F: <b>Drop Anchor</b>. A huge ghost anchor falls where you look and chains down everyone it hits; press again and it drags them to you.',
+      'Il <a href="#/rules">calendario</a> è più corto, così c\'è il tempo di usare tutto: i primi caveau delle gemme si aprono dopo <b>12 ore</b>, la Forgia dopo <b>3 giorni</b>, le rift rosse e i caveau Leggendari dopo <b>5</b>, la Forgia Fredda e i caveau Mitici dopo <b>7</b>. E l\'<a href="#/gems">Anchor Gem</a> ha un nuovo Shift+F: <b>Drop Anchor</b>. Un\'enorme àncora fantasma cade dove guardi e incatena chiunque colpisca; premi di nuovo e li trascina da te.',
+      '<a href="#/rules">График сезона</a> стал короче, чтобы хватило времени воспользоваться всем: первые хранилища самоцветов открываются через <b>12 часов</b>, Кузница — через <b>3 дня</b>, красные рифты и легендарные хранилища — через <b>5</b>, Холодная кузница и мифические хранилища — через <b>7</b>. А у <a href="#/gems">Anchor Gem</a> новый приём на Shift+F: <b>Drop Anchor</b>. Огромный призрачный якорь падает туда, куда ты смотришь, и приковывает всех, кого заденет; нажми ещё раз — и он притащит их к тебе.'),
   },
   {
     date: '2026-12-05',
@@ -114,14 +114,14 @@ export const SEASON = [
     text: L('Nether portals work, and the border moves out to 2,500 blocks each way (5,000 across) for the rest of the season. Traps and wifi tools can be crafted, and Starsteel ingots made from Starsteel Ore.',
             'I portali del Nether funzionano, e il confine si allarga a 2.500 blocchi in ogni direzione (5.000 da un capo all\'altro) per il resto della stagione. Trappole e strumenti wifi si possono craftare, e i lingotti di Starsteel si fanno dal minerale di Starsteel.',
             'Порталы в Незер работают, а граница до конца сезона расходится до 2500 блоков в каждую сторону (5000 в поперечнике). Можно крафтить ловушки и wifi-инструменты, а из руды Starsteel — слитки Starsteel.') },
-  { at: 12, ids: ['forge'], tex: 'smithing_table', icon: '🔨', name: L('The Forge', 'La Forgia', 'Кузница'),
-    text: L('The Forge can be crafted: hammer your gear for a permanent buff.', 'La Forgia si può craftare: martella il tuo equipaggiamento per un potenziamento permanente.', 'Кузницу можно скрафтить: куй своё снаряжение ради постоянного усиления.') },
+  { at: 12, ids: ['gem-vaults-rare'], tex: 'trial_key', icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
+    text: L('The Epic gem vaults open: Magma, Echo, Fortune.', 'Si aprono i caveau Epici: Magma, Echo, Fortune.', 'Открываются эпические хранилища: Magma, Echo, Fortune.') },
   { at: 24, ids: ['tracking', 'alchemy'], tex: 'brewing_stand', icon: '⚗️', name: L('Tracking Hour · Alchemy', 'Tracking Hour · Alchimia', 'Tracking Hour · Алхимия'),
     text: L('The daily Tracking Hour starts, and the new potions can be brewed.',
             'Parte la Tracking Hour giornaliera, e si possono distillare le nuove pozioni.',
             'Начинается ежедневный Tracking Hour, и можно варить новые зелья.') },
-  { at: 72, ids: ['gem-vaults-rare'], tex: 'trial_key', icon: '🔷', name: L('The first gem vaults', 'I primi caveau', 'Первые хранилища'),
-    text: L('The Epic gem vaults open: Magma, Echo, Fortune.', 'Si aprono i caveau Epici: Magma, Echo, Fortune.', 'Открываются эпические хранилища: Magma, Echo, Fortune.') },
+  { at: 72, ids: ['forge'], tex: 'smithing_table', icon: '🔨', name: L('The Forge', 'La Forgia', 'Кузница'),
+    text: L('The Forge can be crafted: hammer your gear for a permanent buff.', 'La Forgia si può craftare: martella il tuo equipaggiamento per un potenziamento permanente.', 'Кузницу можно скрафтить: куй своё снаряжение ради постоянного усиления.') },
   { at: 120, ids: ['red-rifts'], tex: 'rift_core', icon: '🩸', name: L('Red rifts', 'Rift rosse', 'Красные рифты'),
     text: L('Red rifts start tearing open — and they drag you in.', 'Iniziano ad aprirsi le rift rosse — e ti trascinano dentro.', 'Начинают открываться красные рифты — и они затягивают тебя внутрь.') },
   { at: 120, ids: ['gem-vaults-legendary'], tex: 'ominous_trial_key', icon: '💜', name: L('Legendary gem vaults', 'Caveau Leggendari', 'Легендарные хранилища'),
@@ -142,7 +142,7 @@ export const SEASON = [
 // id: the gem's id on the server, used to match the live status (SITE.itemStatus).
 // opensDay: the season day its tier's vaults open (null: no vault).
 export const GEM_TIERS = [
-  { key: 'epic',      name: L('Epic', 'Epica', 'Эпический'),            color: '#50a0ff', opensDay: 3 },
+  { key: 'epic',      name: L('Epic', 'Epica', 'Эпический'),            color: '#50a0ff', opensDay: 0.5 },
   { key: 'legendary', name: L('Legendary', 'Leggendaria', 'Легендарный'), color: '#be5aff', opensDay: 5 },
   { key: 'mythic',    name: L('Mythic', 'Mitica', 'Мифический'),         color: '#ffa028', opensDay: 7 },
 ];
@@ -461,7 +461,7 @@ export const GEM_VAULTS = [
 
 // ── The Forge ───────────────────────────────────────────────────────────────
 export const FORGE = {
-  // The Forge block's recipe, row by row (Forge plugin). Opens 12 hours in.
+  // The Forge block's recipe, row by row (Forge plugin). Opens 3 days in.
   recipe: [['🟫', '⚒️', '🟫'], ['⬛', '🛠️', '⬛'], ['💎', '🔥', '💎']],
   recipeKey: [['🟫', L('Netherite Scrap', 'Frammento di netherite', 'Незеритовый лом')], ['⚒️', L('Anvil', 'Incudine', 'Наковальня')], ['⬛', L('Obsidian', 'Ossidiana', 'Обсидиан')],
               ['🛠️', L('Smithing Table', 'Banco da forgiatura', 'Стол кузнеца')], ['💎', L('Diamond Block', 'Blocco di diamante', 'Алмазный блок')], ['🔥', L('Blast Furnace', 'Forno fusorio', 'Плавильная печь')]],
