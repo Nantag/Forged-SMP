@@ -3,9 +3,9 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261211b';
-import { initFx, mountFx, sparks } from './fx.js?v=20261211b';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261211b';
+} from './data.js?v=20261211c';
+import { initFx, mountFx, sparks } from './fx.js?v=20261211c';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261211c';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -755,9 +755,9 @@ PAGES.rift = () => `
     <p>${t(L('A key is crafted from the gem\'s own item with a frame around it: the rarer the gem, the more the frame costs (Gem Shards and Clusters come from Gem Ore, Rift Cores from red rifts and bosses). Every key is in your recipe book from the start, but the tiers open as the season goes on: Epic after 12 hours, Legendary after 5 days, Mythic after 7. A key to a gem that\'s already in the world can\'t be made or used. Right-click it to go in — up to 4 nearby go with you.',
              'Una chiave si crafta con l\'oggetto della gemma al centro e una cornice intorno: più la gemma è rara, più la cornice costa (Gem Shard e Gem Cluster vengono dal minerale di gemma, i Rift Core dalle rift rosse e dai boss). Ogni chiave è nel ricettario dall\'inizio, ma le rarità si aprono durante la stagione: Epiche dopo 12 ore, Leggendarie dopo 5 giorni, Mitiche dopo 7. La chiave di una gemma già nel mondo non si può fare né usare. Tasto destro per entrare — fino a 4 giocatori vicini vengono con te.',
              'Ключ — это рамка вокруг собственного предмета самоцвета: чем реже самоцвет, тем дороже рамка (Gem Shard и Gem Cluster добываются из руды самоцветов, Rift Core — в красных рифтах и с боссов). Все ключи есть в книге рецептов с самого начала, но уровни открываются по ходу сезона: эпические через 12 часов, легендарные через 5 дней, мифические через 7. Ключ к самоцвету, который уже есть в мире, нельзя ни сделать, ни использовать. Нажми ПКМ, чтобы войти, — до 4 игроков поблизости пойдут с тобой.'))}</p>
-    <p>${t(L('A Mythic key comes out dormant: carry it in the overworld for 20 minutes to attune it, under a beam of light that everyone can see — and come for. Log out and it starts over; die and the key drops. When a Mythic vault opens, its breach stays open behind you: up to 4 others can follow you in, and inside, PvP is on. Whoever finishes the ritual gets the gem.',
-             'Una chiave Mitica all\'inizio è dormiente: per attivarla devi tenerla addosso nell\'overworld per 20 minuti, sotto un fascio di luce che tutti vedono, e chiunque può venire a prendertela. Se esci dal gioco, si ricomincia da capo; se muori, la chiave cade. Quando un caveau Mitico si apre, la sua breccia resta aperta dietro di te: fino a 4 altri possono seguirti, e dentro il PvP è attivo. Chi completa il rituale prende la gemma.',
-             'Мифический ключ появляется спящим: носи его в обычном мире 20 минут, чтобы активировать, — под лучом света, который видят все и по которому за тобой могут прийти. Выйдешь из игры — придётся начинать заново; умрёшь — ключ выпадет. Когда мифическое хранилище открывается, разлом за тобой остаётся открытым: ещё до 4 игроков могут последовать за тобой, и внутри включено PvP. Самоцвет получает тот, кто завершит ритуал.'))}</p>
+    <p>${t(L('A Mythic key comes out dormant: carry it in the overworld for 20 minutes to attune it, under a beam of light that everyone can see — and come for. Log out and it starts over; die and the key drops. When any gem vault opens — every tier, not only Mythic — its breach stays open behind you: up to 4 others can follow you in, and inside, PvP is on. Whoever finishes the ritual gets the gem.',
+             'Una chiave Mitica all\'inizio è dormiente: per attivarla devi tenerla addosso nell\'overworld per 20 minuti, sotto un fascio di luce che tutti vedono, e chiunque può venire a prendertela. Se esci dal gioco, si ricomincia da capo; se muori, la chiave cade. Quando si apre un caveau di qualsiasi rarità — non solo Mitico — la sua breccia resta aperta dietro di te: fino a 4 altri possono seguirti, e dentro il PvP è attivo. Chi completa il rituale prende la gemma.',
+             'Мифический ключ появляется спящим: носи его в обычном мире 20 минут, чтобы активировать, — под лучом света, который видят все и по которому за тобой могут прийти. Выйдешь из игры — придётся начинать заново; умрёшь — ключ выпадет. Когда открывается любое хранилище самоцвета — не только мифическое, — разлом за тобой остаётся открытым: ещё до 4 игроков могут последовать за тобой, и внутри включено PvP. Самоцвет получает тот, кто завершит ритуал.'))}</p>
 
     <div class="card keyvis">
       <div class="keyvis-grid-wrap">
