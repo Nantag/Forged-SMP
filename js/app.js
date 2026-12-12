@@ -3,9 +3,10 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-} from './data.js?v=20261211c';
-import { initFx, mountFx, sparks } from './fx.js?v=20261211c';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261211c';
+  BREWS, REAGENTS, BREW_STEPS,
+} from './data.js?v=20261212a';
+import { initFx, mountFx, sparks } from './fx.js?v=20261212a';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261212a';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -795,6 +796,10 @@ const TEX = {
   'Blast Boots': 'diamond_boots', 'Dragon Egg': 'dragon_egg', 'Vanishing Cap': 'vanishing_cap', 'The Stopped Clock': 'clock',
   'Combat Potion': 'combat_potion', 'Potion of Haste': 'haste_potion', 'Potion of Armor Resistance': 'armor_potion',
   'Potion of Fragility': 'fragility_splash', 'Elixir of Flight': 'flight_potion', 'Potion of Concealment': 'concealment_potion',
+  'Potion of Mining Fatigue': 'fatigue_potion', 'Potion of Levitation': 'levitation_potion', 'Battle Catalyst': 'battle_catalyst',
+  'Brittle Eye': 'fermented_spider_eye', 'Fermented Spider Eye': 'fermented_spider_eye', 'Awkward Potion': 'awkward_potion',
+  'Potion of Strength II': 'strength_potion', 'Potion of Slow Falling': 'slow_falling_potion', 'Armadillo Scute': 'armadillo_scute',
+  'Golden Apple': 'golden_apple', 'Ink Sac': 'ink_sac', 'Magma Cream': 'magma_cream', 'Sugar': 'sugar', 'Diamond': 'diamond',
   'Phoenix Feather': 'feather', 'Wifi Crafting Table / Ender Chest': 'crafting_table',
   'Wifi Portal': 'flint_and_steel', 'Tracker': 'compass', 'Sight Vial': 'spyglass', 'Super Bundle': 'bundle', 'Bedrock Drill': 'observer',
   'Landmine': 'tnt', 'Fake Trapper': 'iron_shovel',
@@ -1032,6 +1037,40 @@ PAGES.pvp = () => `
     </div>`, 'tracking')}
 `;
 
+// The potion recipes: what goes in the stand, how long it lasts, and what it comes as.
+const FORM_NAMES = {
+  drink: L('Drink', 'Da bere', 'Питьё'), splash: L('Splash', 'Da lancio', 'Взрывное'),
+  lingering: L('Lingering', 'Persistente', 'Туманное'), arrow: L('Arrows', 'Frecce', 'Стрелы'),
+};
+const brewItem = ([en, name], glint) => `<div class="brew-it"><div class="slot${glint ? ' glint' : ''}">${ico('', en, 40)}</div><span>${esc(t(name))}</span></div>`;
+const recipesSection = () => section(t(L('Potion recipes', 'Ricette delle pozioni', 'Рецепты зелий')), `
+    <p class="brew-lead">${t(L('Brewed in a normal brewing stand, with blaze powder as fuel. An Awkward Potion is a water bottle with nether wart.', 'Si distillano in un normale alambicco, con la polvere di blaze come combustibile. La Pozione strana è una bottiglia d\'acqua con una verruca del Nether.', 'Варятся в обычной варочной стойке, топливо — огненный порошок. Мутное зелье — это бутылочка воды с незерским наростом.'))}</p>
+    <div class="grid g2">
+      ${BREWS.map(b => `
+        <div class="card item brew">
+          <h3>${esc(b.name)}</h3>
+          <div class="brew-row">${brewItem(b.from)}<b>+</b>${brewItem(b.with, b.with[0] === 'Brittle Eye')}<b>→</b>${brewItem([b.name, b.name])}</div>
+          <p>${esc(t(b.does))}</p>
+          <div class="brew-time">
+            <span>${esc(t(L('Normal', 'Normale', 'Обычное')))} <b>${b.time[0]}</b></span>
+            ${[['redstone', b.time[1]], ['glowstone_dust', b.time[2]]].map(([tex, v]) => v ? `<span>${mcImg(tex, 20, t(BREW_STEPS.find(x => x[0] === tex)[1]))} <b>${v}</b></span>` : '').join('')}
+          </div>
+          <p class="muted small">${b.forms.map(f => esc(t(FORM_NAMES[f]))).join(' · ')}</p>
+        </div>`).join('')}
+    </div>
+    <h3 class="brew-h">${esc(t(L('Crafted ingredients', 'Ingredienti da craftare', 'Ингредиенты с верстака')))}</h3>
+    <div class="grid g2">
+      ${REAGENTS.map(r => `
+        <div class="card item">
+          <h3>${esc(r.name)}</h3>
+          <p>${esc(t(r.does))}</p>
+          ${craftGrid(r.rows, r.keys, '', r.name)}
+        </div>`).join('')}
+    </div>
+    <h3 class="brew-h">${esc(t(L('Then, if you want', 'Poi, se vuoi', 'Затем, по желанию')))}</h3>
+    <div class="card brew-steps">
+      ${BREW_STEPS.map(([tex, name, does]) => `<div>${mcSlot(tex, 32)}<p><b>${esc(t(name))}</b><br>${esc(t(does))}</p></div>`).join('')}
+    </div>`, 'recipes');
 PAGES.items = () => `
   ${head(u('items'), u('itemsLead'))}
   <div class="find"><input type="search" class="find-in" data-find placeholder="${esc(t(L('Find an item…', 'Cerca un oggetto…', 'Найти предмет…')))}" aria-label="${esc(t(L('Find an item', 'Cerca un oggetto', 'Найти предмет')))}"><span class="find-n muted small" data-find-n></span></div>
@@ -1043,7 +1082,7 @@ PAGES.items = () => `
           <h3>${esc(name)}</h3>
           <p>${redacted ? `<span class="redact-text">${esc(t(desc))}</span>` : esc(t(desc))}</p>
         </div>`).join('')}
-    </div>${g.name.en.startsWith('Starsteel') ? weaponTable() : ''}`)).join('')}
+    </div>${g.name.en.startsWith('Starsteel') ? weaponTable() : ''}`) + (g.name.en === 'Potions' ? recipesSection() : '')).join('')}
 `;
 
 PAGES.join = () => `

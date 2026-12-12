@@ -1661,3 +1661,20 @@ body.tr-on .footer, body.tr-on .nav-discord { display: none; }
 .boss-card { padding-top: 1.3rem; }
 .boss-card .boss-star { position: absolute; top: 1rem; right: 1rem; }
 .boss-card .boss-star .mc-ico { animation: bx-float 4s ease-in-out infinite; }
+
+/* Potion recipes (Items page) */
+.brew-lead { color: var(--text2); max-width: 70ch; }
+.brew-h { margin: 1.6rem 0 .8rem; }
+.brew-row { display: flex; align-items: flex-start; gap: .6rem; margin: .7rem 0; }
+.brew-row > b { color: var(--muted); font-size: 1.3rem; line-height: 58px; }
+.brew-it { width: 96px; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.brew-it span { font-size: .78rem; line-height: 1.25; color: var(--text2); }
+.slot.glint .mc-ico { filter: drop-shadow(0 0 5px #b06bff); }
+.brew-time { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0 .4rem; }
+.brew-time span { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem; font-size: .85rem; color: var(--text2); background: var(--bg2); border: 1px solid var(--line2); border-radius: 8px; }
+.brew-time b { color: var(--text); font-variant-numeric: tabular-nums; }
+.brew-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem 1.4rem; }
+.brew-steps > div { display: flex; align-items: center; gap: .8rem; }
+.brew-steps p { margin: 0; font-size: .9rem; color: var(--text2); }
+.brew-steps p b { color: var(--text); }
+@media (max-width: 480px) { .brew-row { gap: .3rem; } .brew-it { width: auto; flex: 1; min-width: 0; } .brew-it span { overflow-wrap: anywhere; } }

@@ -668,6 +668,53 @@ export const ITEM_GROUPS = [
   ]},
 ];
 
+// ── Potion recipes (the Alchemy plugin's config.yml and Potion.java) ─────────
+// from + with -> name. time: plain, with Redstone, with Glowstone (null: it can't be done). forms: which of
+// drink / splash / lingering / arrow it comes in.
+const N = {
+  awkward: ['Awkward Potion', L('Awkward Potion', 'Pozione strana', 'Мутное зелье')],
+  strength: ['Potion of Strength II', L('Potion of Strength II', 'Pozione di forza II', 'Зелье силы II')],
+  slowfall: ['Potion of Slow Falling', L('Potion of Slow Falling', 'Pozione di caduta lenta', 'Зелье плавного падения')],
+  ferm: ['Fermented Spider Eye', L('Fermented Spider Eye', 'Occhio di ragno fermentato', 'Маринованный паучий глаз')],
+  catalyst: ['Battle Catalyst', 'Battle Catalyst'], brittle: ['Brittle Eye', 'Brittle Eye'],
+};
+const ALL_FORMS = ['drink', 'splash', 'lingering', 'arrow'];
+export const BREWS = [
+  { name: 'Combat Potion', from: N.strength, with: N.catalyst, time: ['1:30', '3:00', '0:45'], forms: ALL_FORMS,
+    does: L('Fire Resistance, Speed I and Strength II. Glowstone makes it Speed II.', 'Resistenza al fuoco, Velocità I e Forza II. Con la polvere di luminite, Velocità II.', 'Огнестойкость, Скорость I и Сила II. Со светокаменной пылью — Скорость II.') },
+  { name: 'Potion of Haste', from: N.awkward, with: ['Amethyst Shard', L('Amethyst Shard', 'Scheggia di ametista', 'Осколок аметиста')], time: ['3:00', '8:00', '1:30'], forms: ALL_FORMS,
+    does: L('Haste I. Glowstone makes it Haste II.', 'Sollecitudine I. Con la polvere di luminite, Sollecitudine II.', 'Спешка I. Со светокаменной пылью — Спешка II.') },
+  { name: 'Potion of Armor Resistance', from: N.awkward, with: ['Armadillo Scute', L('Armadillo Scute', 'Squama di armadillo', 'Щиток броненосца')], time: ['3:00', '8:00', '1:30'], forms: ALL_FORMS,
+    does: L('Armour, shields and elytra wear out half as fast. With Glowstone, a quarter as fast.', 'Armatura, scudi ed elitre si consumano la metà. Con la polvere di luminite, un quarto.', 'Броня, щиты и элитры изнашиваются вдвое медленнее. Со светокаменной пылью — вчетверо.') },
+  { name: 'Potion of Fragility', from: ['Potion of Armor Resistance', 'Potion of Armor Resistance'], with: N.brittle, time: ['0:40', '1:20', '0:20'], forms: ALL_FORMS,
+    does: L('Armour, shields and elytra wear out up to 4 times as fast, and every hit does 10% more. With Glowstone, 20% more. Made to be thrown.', 'Armatura, scudi ed elitre si consumano fino a 4 volte più in fretta e ogni colpo fa il 10% di danno in più. Con la polvere di luminite, il 20%. Fatta per essere lanciata.', 'Броня, щиты и элитры изнашиваются до 4 раз быстрее, а каждый удар наносит на 10% больше урона. Со светокаменной пылью — на 20%. Создано, чтобы бросать.') },
+  { name: 'Elixir of Flight', from: N.slowfall, with: ['Golden Apple', L('Golden Apple', 'Mela d\'oro', 'Золотое яблоко')], time: ['2:00', '4:00', '1:00'], forms: ['drink', 'splash'],
+    does: L('You fly until it runs out. Glowstone makes you faster. It doesn\'t work within 15 seconds of fighting a player.', 'Voli finché dura. Con la polvere di luminite vai più veloce. Non funziona nei 15 secondi dopo uno scontro con un giocatore.', 'Ты летаешь, пока оно действует. Со светокаменной пылью — быстрее. Не работает в течение 15 секунд после боя с игроком.') },
+  { name: 'Potion of Concealment', from: N.awkward, with: ['Ink Sac', L('Ink Sac', 'Sacca d\'inchiostro', 'Чернильный мешок')], time: ['2:00', '5:00', null], forms: ['drink', 'splash', 'lingering'],
+    does: L('Hides you from the Locator Bar, Trackers and the Echo Gem. Milk or dying ends it.', 'Ti nasconde dalla Locator Bar, dai Tracker e dalla gemma Echo. Il latte o la morte ne annullano l\'effetto.', 'Скрывает тебя от Locator Bar, компасов Tracker и самоцвета Echo. Действие прекращают молоко или смерть.') },
+  { name: 'Potion of Mining Fatigue', from: ['Potion of Haste', 'Potion of Haste'], with: N.ferm, time: ['1:30', '4:00', '0:45'], forms: ALL_FORMS,
+    does: L('Mining Fatigue I. Glowstone makes it II.', 'Affaticamento I. Con la polvere di luminite, II.', 'Утомление I. Со светокаменной пылью — II.') },
+  { name: 'Potion of Levitation', from: ['Elixir of Flight', 'Elixir of Flight'], with: N.ferm, time: ['0:10', '0:20', '0:05'], forms: ALL_FORMS,
+    does: L('Levitation I. Glowstone makes it II.', 'Levitazione I. Con la polvere di luminite, II.', 'Левитация I. Со светокаменной пылью — II.') },
+];
+// The two ingredients made in a crafting table.
+export const REAGENTS = [
+  { name: 'Battle Catalyst', rows: [['B', 'M', 'B'], ['S', 'D', 'S'], ['B', 'M', 'B']],
+    keys: [['B', L('Blaze Rod', 'Verga di blaze', 'Огненный стержень')], ['M', L('Magma Cream', 'Crema di magma', 'Сгусток магмы')], ['S', L('Sugar', 'Zucchero', 'Сахар')], ['D', L('Diamond', 'Diamante', 'Алмаз')]],
+    does: L('Goes into the Combat Potion.', 'Serve per la Combat Potion.', 'Нужен для Combat Potion.') },
+  { name: 'Brittle Eye', rows: [['', 'E', ''], ['E', 'F', 'E'], ['', 'E', '']],
+    keys: [['E', L('Echo Shard', 'Scheggia di risonanza', 'Осколок эха')], ['F', N.ferm[1]]],
+    does: L('Turns Armor Resistance into Fragility.', 'Trasforma la Armor Resistance in Fragility.', 'Превращает Armor Resistance в Fragility.') },
+];
+// What you add afterwards, as with vanilla's potions.
+export const BREW_STEPS = [
+  ['redstone', L('Redstone Dust', 'Polvere di redstone', 'Редстоуновая пыль'), L('Lasts longer.', 'Dura di più.', 'Действует дольше.')],
+  ['glowstone_dust', L('Glowstone Dust', 'Polvere di luminite', 'Светокаменная пыль'), L('Stronger but shorter. Not together with Redstone.', 'Più forte ma più breve. Non insieme alla redstone.', 'Сильнее, но короче. Не сочетается с редстоуном.')],
+  ['gunpowder', L('Gunpowder', 'Polvere da sparo', 'Порох'), L('Makes it a splash potion.', 'La rende una pozione da lancio.', 'Делает зелье взрывным.')],
+  ['dragon_breath', L('Dragon\'s Breath', 'Soffio di drago', 'Дыхание дракона'), L('Turns a splash potion into a lingering one. It comes from the End, which is closed for now.', 'Trasforma una pozione da lancio in una persistente. Si trova nell\'End, che per ora è chiuso.', 'Превращает взрывное зелье в туманное. Его добывают в Энде, а он пока закрыт.')],
+  ['arrow', L('8 Arrows', '8 Frecce', '8 стрел'), L('Placed round a lingering potion in a crafting table: 8 tipped arrows.', 'Intorno a una pozione persistente nel banco da lavoro: 8 frecce con l\'effetto.', 'Вокруг туманного зелья на верстаке: 8 стрел с эффектом.')],
+];
+
 // ── Commands players actually use ───────────────────────────────────────────
 export const COMMANDS = [
   ['/guide', L('The in-game guide book — it fills in as the season opens up.', 'La guida in gioco — si riempie man mano che la stagione si apre.', 'Внутриигровая книга-гид — она пополняется по мере того, как раскрывается сезон.')],
@@ -677,6 +724,7 @@ export const COMMANDS = [
   ['/rift leave · status', L('Leave a rift / see its state.', 'Esci da una rift / vedine lo stato.', 'Выйти из рифта / узнать его состояние.')],
   ['/rift journal [player]', L('Your rift record book.', 'Il tuo diario delle rift.', 'Твой журнал рифтов.')],
   ['/rift top [cleared|bosses|rooms|deaths]', L('Server rankings.', 'Classifiche del server.', 'Рейтинги сервера.')],
+  ['/alchemy recipes', L('Every potion recipe, in a menu (once Alchemy opens).', 'Tutte le ricette delle pozioni, in un menu (quando si apre l\'Alchimia).', 'Все рецепты зелий в меню (когда откроется Алхимия).')],
   ['/forge list', L('Every forge buff and frost technique, with its numbers.', 'Ogni potenziamento della forgia e tecnica del gelo, con i numeri.', 'Все усиления кузницы и морозные техники, с цифрами.')],
 ];
 

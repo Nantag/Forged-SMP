@@ -175,6 +175,15 @@ for n in ['combat_potion', 'haste_potion', 'armor_potion', 'fragility_splash', '
 for n in ['ender_pearl', 'end_crystal', 'emerald', 'writable_book', 'brewing_stand', 'glow_ink_sac', 'gold_ingot', 'golden_apple',
           'name_tag', 'netherrack', 'netherite_chestplate', 'paper', 'diamond', 'ender_eye', 'iron_sword', 'rotten_flesh']:
     JOBS.setdefault(n, (lambda n=n: vanilla(n)))
+# the potion recipes: what brews them, and the potions they start from (tinted like the game does)
+for n in ['armadillo_scute', 'ink_sac', 'dragon_breath', 'fermented_spider_eye', 'glowstone_dust', 'redstone', 'gunpowder',
+          'sugar', 'magma_cream', 'arrow']:
+    JOBS.setdefault(n, (lambda n=n: vanilla(n)))
+JOBS['awkward_potion'] = lambda: vanilla('potion', 'item/potion', color=(56, 93, 198))
+JOBS['strength_potion'] = lambda: vanilla('potion', 'item/potion', color=(255, 199, 0))
+JOBS['slow_falling_potion'] = lambda: vanilla('potion', 'item/potion', color=(243, 207, 185))
+for n in ['fatigue_potion', 'levitation_potion']:
+    JOBS[n] = (lambda n=n: custom(f'assets/alchemy/textures/item/{n}.png'))
 JOBS['invisibility_potion'] = lambda: vanilla('potion', 'item/potion', color=(246, 246, 246))
 def sharp(im, room=112):
     """A small sprite scaled by a whole number, centred: every pixel the same size."""
