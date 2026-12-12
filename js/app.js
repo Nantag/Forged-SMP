@@ -4,9 +4,9 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
   BREWS, REAGENTS, BREW_STEPS,
-} from './data.js?v=20261212a';
-import { initFx, mountFx, sparks } from './fx.js?v=20261212a';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261212a';
+} from './data.js?v=20261212b';
+import { initFx, mountFx, sparks } from './fx.js?v=20261212b';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261212b';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -348,6 +348,13 @@ const dayNumber = () => Math.max(1, Math.floor((Date.now() - launchAt()) / 86400
 const afterLabel = h => h < 24
   ? t(L(`after ${h} hour${h === 1 ? '' : 's'}`, `dopo ${h} or${h === 1 ? 'a' : 'e'}`, `через ${h} ${ruPl(h, 'час', 'часа', 'часов')}`))
   : t(L(`after ${h / 24} day${h === 24 ? '' : 's'}`, `dopo ${h / 24} giorn${h === 24 ? 'o' : 'i'}`, `через ${h / 24} ${ruPl(h / 24, 'день', 'дня', 'дней')}`));
+// When a step comes, in hours from launchAt(): the steps after the first two hours carry the server's delay.
+const stepHours = h => h > 2 && !LIVE_SEASON ? h + (SITE.delay || 0) : h;
+// A step still to come once the season has started: its date and time, in the visitor's own time zone. Otherwise "after 3 days".
+const whenLabel = (h, when = launchAt() == null ? null : launchAt() + stepHours(h) * 3600000) =>
+  when != null && launchAt() <= Date.now() && when > Date.now()
+    ? new Date(when).toLocaleString({ it: 'it-IT', ru: 'ru-RU' }[lang] || 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+    : afterLabel(h);
 function seasonLine() {
   const at = launchAt();
   if (LIVE_SEASON?.state === 'opening') return `<span class="live-dot"></span><b>${u('seasonName')}</b> · ${esc(t(L('the Forge is igniting — now', 'la Forgia si sta accendendo — ora', 'Кузница разгорается — прямо сейчас')))}`;
@@ -407,8 +414,8 @@ function timelineHtml() {
   nodes.forEach(n => {
     const lv = n.steps.map(liveStep);
     n.live = lv.every(Boolean);
-    n.done = n.live ? lv.every(x => x.done) : h >= n.at;
-    n.when = n.live ? Math.max(...lv.map(x => x.due)) : start == null ? null : start + n.at * HOUR_MS;
+    n.done = n.live ? lv.every(x => x.done) : h >= stepHours(n.at);
+    n.when = n.live ? Math.max(...lv.map(x => x.due)) : start == null ? null : start + stepHours(n.at) * HOUR_MS;
   });
   let fill = 0;
   nodes.forEach((n, i) => {
@@ -425,7 +432,7 @@ function timelineHtml() {
           const glitch = n.steps.some(s => s.glitch), state = n.done ? 'done' : (i === 0 || nodes[i - 1].done) ? 'next' : '';
           return `<li class="ht-node ${state} ${glitch ? 'is-glitch' : ''}" tabindex="0">
             <span class="ht-dot" aria-hidden="true">${n.steps.map(s => s.tex ? mcImg(s.tex, 26) : s.icon).join('')}</span>
-            <span class="ht-when">${n.at === 0 ? esc(t(HOME.start)) : esc(afterLabel(n.at))}</span>
+            <span class="ht-when">${n.at === 0 ? esc(t(HOME.start)) : esc(whenLabel(n.at, n.when))}</span>
             <span class="ht-name">${n.steps.map(s => s.glitch ? glitchSpan(t(s.name), 'Redacted') : esc(t(s.name))).join('<br>')}</span>
             <span class="ht-pop" role="tooltip">${n.steps.map(s => `<b>${s.glitch ? '???' : esc(t(s.name))}</b>${esc(t(s.text))}`).join('<br><br>')}</span>
           </li>`;
@@ -559,7 +566,7 @@ const weaponTable = () => `
       </tbody></table></div>
     <p class="muted small">${esc(t(L('❤ = hearts, before armour, enchantments and the Forge. Diamond for comparison — netherite is disabled.', '❤ = cuori, prima di armatura, incantesimi e Forgia. Il diamante per confronto — la netherite è disattivata.', '❤ = сердца, до учёта брони, зачарований и Кузницы. Алмаз — для сравнения: незерит отключён.')))}</p>
   </div>`;
-const gemOpensText = tier => tier.opensDay ? fillIn(u('gemOpens'), { d: afterLabel(tier.opensDay * 24) }) : u('gemNoVault');
+const gemOpensText = tier => tier.opensDay ? fillIn(u('gemOpens'), { d: whenLabel(tier.opensDay * 24) }) : u('gemNoVault');
 
 PAGES.gems = () => {
   const order = GEM_TIERS.map(g => g.key);
@@ -753,9 +760,9 @@ PAGES.rift = () => `
     <p>${t(L('Twelve sealed, themed dungeons, one for each gem. At the end of each: a guardian that fights with the gem it guards, and a ritual that gives that gem\'s one real copy to whoever performs it. Each vault is conquered once — until its gem is lost.',
              'Dodici dungeon sigillati e a tema, uno per gemma. In fondo a ognuno: un guardiano che combatte con la gemma che custodisce, e un rituale che dà l\'unica copia vera di quella gemma a chi lo compie. Ogni caveau si conquista una volta — finché la sua gemma non va persa.',
              'Двенадцать запечатанных тематических данжей, по одному на каждый самоцвет. В конце каждого — страж, который сражается тем самым самоцветом, что охраняет, и ритуал, отдающий единственную настоящую копию этого самоцвета тому, кто его проведёт. Каждое хранилище покоряется один раз — пока его самоцвет не потеряется.'))}</p>
-    <p>${t(L('A key is crafted from the gem\'s own item with a frame around it: the rarer the gem, the more the frame costs (Gem Shards and Clusters come from Gem Ore, Rift Cores from red rifts and bosses). Every key is in your recipe book from the start, but the tiers open as the season goes on: Epic after 12 hours, Legendary after 5 days, Mythic after 7. A key to a gem that\'s already in the world can\'t be made or used. Right-click it to go in — up to 4 nearby go with you.',
-             'Una chiave si crafta con l\'oggetto della gemma al centro e una cornice intorno: più la gemma è rara, più la cornice costa (Gem Shard e Gem Cluster vengono dal minerale di gemma, i Rift Core dalle rift rosse e dai boss). Ogni chiave è nel ricettario dall\'inizio, ma le rarità si aprono durante la stagione: Epiche dopo 12 ore, Leggendarie dopo 5 giorni, Mitiche dopo 7. La chiave di una gemma già nel mondo non si può fare né usare. Tasto destro per entrare — fino a 4 giocatori vicini vengono con te.',
-             'Ключ — это рамка вокруг собственного предмета самоцвета: чем реже самоцвет, тем дороже рамка (Gem Shard и Gem Cluster добываются из руды самоцветов, Rift Core — в красных рифтах и с боссов). Все ключи есть в книге рецептов с самого начала, но уровни открываются по ходу сезона: эпические через 12 часов, легендарные через 5 дней, мифические через 7. Ключ к самоцвету, который уже есть в мире, нельзя ни сделать, ни использовать. Нажми ПКМ, чтобы войти, — до 4 игроков поблизости пойдут с тобой.'))}</p>
+    <p>${t(L('A key is crafted from the gem\'s own item with a frame around it: the rarer the gem, the more the frame costs (Gem Shards and Clusters come from Gem Ore, Rift Cores from red rifts and bosses). Every key is in your recipe book from the start, but the tiers open as the season goes on: first Epic, then Legendary, then Mythic (the <a href="#/rules">timeline</a> says when). A key to a gem that\'s already in the world can\'t be made or used. Right-click it to go in — up to 4 nearby go with you.',
+             'Una chiave si crafta con l\'oggetto della gemma al centro e una cornice intorno: più la gemma è rara, più la cornice costa (Gem Shard e Gem Cluster vengono dal minerale di gemma, i Rift Core dalle rift rosse e dai boss). Ogni chiave è nel ricettario dall\'inizio, ma le rarità si aprono durante la stagione: prima le Epiche, poi le Leggendarie, poi le Mitiche (il <a href="#/rules">calendario</a> dice quando). La chiave di una gemma già nel mondo non si può fare né usare. Tasto destro per entrare — fino a 4 giocatori vicini vengono con te.',
+             'Ключ — это рамка вокруг собственного предмета самоцвета: чем реже самоцвет, тем дороже рамка (Gem Shard и Gem Cluster добываются из руды самоцветов, Rift Core — в красных рифтах и с боссов). Все ключи есть в книге рецептов с самого начала, но уровни открываются по ходу сезона: сначала эпические, потом легендарные, потом мифические (когда — смотри в <a href="#/rules">графике</a>). Ключ к самоцвету, который уже есть в мире, нельзя ни сделать, ни использовать. Нажми ПКМ, чтобы войти, — до 4 игроков поблизости пойдут с тобой.'))}</p>
     <p>${t(L('A Mythic key comes out dormant: carry it in the overworld for 20 minutes to attune it, under a beam of light that everyone can see — and come for. Log out and it starts over; die and the key drops. When any gem vault opens — every tier, not only Mythic — its breach stays open behind you: up to 4 others can follow you in, and inside, PvP is on. Whoever finishes the ritual gets the gem.',
              'Una chiave Mitica all\'inizio è dormiente: per attivarla devi tenerla addosso nell\'overworld per 20 minuti, sotto un fascio di luce che tutti vedono, e chiunque può venire a prendertela. Se esci dal gioco, si ricomincia da capo; se muori, la chiave cade. Quando si apre un caveau di qualsiasi rarità — non solo Mitico — la sua breccia resta aperta dietro di te: fino a 4 altri possono seguirti, e dentro il PvP è attivo. Chi completa il rituale prende la gemma.',
              'Мифический ключ появляется спящим: носи его в обычном мире 20 минут, чтобы активировать, — под лучом света, который видят все и по которому за тобой могут прийти. Выйдешь из игры — придётся начинать заново; умрёшь — ключ выпадет. Когда открывается любое хранилище самоцвета — не только мифическое, — разлом за тобой остаётся открытым: ещё до 4 игроков могут последовать за тобой, и внутри включено PvP. Самоцвет получает тот, кто завершит ритуал.'))}</p>
@@ -847,15 +854,15 @@ PAGES.forge = () => `
       <div class="card">${craftGrid(FORGE.recipe, FORGE.recipeKey, '🔨')}</div>
       <div class="card">
         ${list(L([
-          'The recipe unlocks <b>twelve hours into the season</b> — it\'s in your recipe book from then on.',
+          'The recipe unlocks <b>three days into the season</b> — it\'s in your recipe book from then on.',
           'Anyone can craft one and place it anywhere. Breaking it gives it back.',
           'It always works at full strength, and that\'s why it\'s expensive to craft.',
         ], [
-          'La ricetta si sblocca <b>dodici ore dopo l\'inizio della stagione</b> — da quel momento è nel tuo ricettario.',
+          'La ricetta si sblocca <b>tre giorni dopo l\'inizio della stagione</b> — da quel momento è nel tuo ricettario.',
           'Chiunque può craftarne una e piazzarla ovunque. Rompendola la riprendi.',
           'Funziona sempre al massimo, ed è per questo che costa tanto.',
         ], [
-          'Рецепт открывается <b>через двенадцать часов после начала сезона</b> — с этого момента он есть в книге рецептов.',
+          'Рецепт открывается <b>через три дня после начала сезона</b> — с этого момента он есть в книге рецептов.',
           'Скрафтить её может кто угодно и поставить где угодно. Если её сломать, блок выпадет обратно.',
           'Она всегда работает на полную силу — потому и стоит дорого.',
         ]))}
@@ -1130,7 +1137,7 @@ const stepState = s => {
     : `${u('opensIn')} <b>${countdown(live.due - Date.now())}</b>`;
   const at = launchAt();
   if (at == null || at > Date.now()) return s.at ? afterLabel(s.at) : u('seasonStart');
-  const when = at + s.at * 3600000;
+  const when = at + stepHours(s.at) * 3600000;
   return when <= Date.now() ? `<span class="dim-open">● ${u('open')}</span>` : `${u('opensIn')} <b>${countdown(when - Date.now())}</b>`;
 };
 function tickCountdowns() {
@@ -2543,5 +2550,5 @@ addEventListener('hashchange', route);
 route();
 refreshLive();
 setInterval(refreshLive, 120000);
-initFx({ SEASON, SITE, t, esc, launchAt });
+initFx({ SEASON, SITE, t, esc, launchAt, stepHours });
 initTears(t);

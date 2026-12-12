@@ -544,7 +544,7 @@ function check() {
   const fresh = [];
   C.SEASON.forEach((s, i) => {
     if (!s.at || st.steps.includes(i)) return;
-    const when = at + s.at * HOUR;
+    const when = at + C.stepHours(s.at) * HOUR;
     if (when > now) return;
     st.steps.push(i); changed = true;
     if (now - when < FRESH_UNLOCK) fresh.push(s);

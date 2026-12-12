@@ -18,6 +18,9 @@ export const SITE = {
   season:   3,
   // When Season 3 starts (empty = not announced yet: the site says "starting soon").
   launch:   '2026-12-12T16:30:00+01:00',
+  // Hours every step still to come was put back with /season shift (12 Dec: the first gem vaults at 10:00 on Sunday).
+  // Only used while the server doesn't publish its own clock (items.json), which already has it.
+  delay:    5.5,
   updated:  '2026-12-11',
 };
 
