@@ -38,9 +38,9 @@ export const NEWS = [
     date: '2026-12-07',
     title: L('Season 3 opens up sooner', 'La Stagione 3 si sblocca prima', 'Сезон 3 раскроется раньше'),
     body: L(
-      'The <a href="#/rules">timeline</a> is shorter, so there\'s time to use everything: the first gem vaults open after <b>12 hours</b>, the Forge after <b>3 days</b>, red rifts and the Legendary vaults after <b>5</b>, the Cold Forge and the Mythic vaults after <b>7</b>. And the <a href="#/gems">Anchor Gem</a> has a new Shift+F: <b>Drop Anchor</b>. A huge ghost anchor falls where you look and chains down everyone it hits; press again and it drags them to you.',
-      'Il <a href="#/rules">calendario</a> è più corto, così c\'è il tempo di usare tutto: i primi caveau delle gemme si aprono dopo <b>12 ore</b>, la Forgia dopo <b>3 giorni</b>, le rift rosse e i caveau Leggendari dopo <b>5</b>, la Forgia Fredda e i caveau Mitici dopo <b>7</b>. E l\'<a href="#/gems">Anchor Gem</a> ha un nuovo Shift+F: <b>Drop Anchor</b>. Un\'enorme àncora fantasma cade dove guardi e incatena chiunque colpisca; premi di nuovo e li trascina da te.',
-      '<a href="#/rules">График сезона</a> стал короче, чтобы хватило времени воспользоваться всем: первые хранилища самоцветов открываются через <b>12 часов</b>, Кузница — через <b>3 дня</b>, красные рифты и легендарные хранилища — через <b>5</b>, Холодная кузница и мифические хранилища — через <b>7</b>. А у <a href="#/gems">Anchor Gem</a> новый приём на Shift+F: <b>Drop Anchor</b>. Огромный призрачный якорь падает туда, куда ты смотришь, и приковывает всех, кого заденет; нажми ещё раз — и он притащит их к тебе.'),
+      'The <a href="#/rules">timeline</a> is shorter, so there\'s time to use everything: the first gem vaults open after <b>12 hours</b>, the Forge after <b>3 days</b>, red rifts and the Legendary vaults after <b>4</b>, the Cold Forge after <b>6</b>, the Mythic vaults after <b>7</b>. And the <a href="#/gems">Anchor Gem</a> has a new Shift+F: <b>Drop Anchor</b>. A huge ghost anchor falls where you look and chains down everyone it hits; press again and it drags them to you.',
+      'Il <a href="#/rules">calendario</a> è più corto, così c\'è il tempo di usare tutto: i primi caveau delle gemme si aprono dopo <b>12 ore</b>, la Forgia dopo <b>3 giorni</b>, le rift rosse e i caveau Leggendari dopo <b>4</b>, la Forgia Fredda dopo <b>6</b>, i caveau Mitici dopo <b>7</b>. E l\'<a href="#/gems">Anchor Gem</a> ha un nuovo Shift+F: <b>Drop Anchor</b>. Un\'enorme àncora fantasma cade dove guardi e incatena chiunque colpisca; premi di nuovo e li trascina da te.',
+      '<a href="#/rules">График сезона</a> стал короче, чтобы хватило времени воспользоваться всем: первые хранилища самоцветов открываются через <b>12 часов</b>, Кузница — через <b>3 дня</b>, красные рифты и легендарные хранилища — через <b>4</b>, Холодная кузница — через <b>6</b>, мифические хранилища — через <b>7</b>. А у <a href="#/gems">Anchor Gem</a> новый приём на Shift+F: <b>Drop Anchor</b>. Огромный призрачный якорь падает туда, куда ты смотришь, и приковывает всех, кого заденет; нажми ещё раз — и он притащит их к тебе.'),
   },
   {
     date: '2026-12-05',
@@ -134,11 +134,11 @@ export const SEASON = [
             'Случайные рифты пытаются открыться каждые 2 часа вместо 3, и открытыми могут быть сразу два.') },
   { at: 72, ids: ['forge'], tex: 'smithing_table', icon: '🔨', name: L('The Forge', 'La Forgia', 'Кузница'),
     text: L('The Forge can be crafted: hammer your gear for a permanent buff.', 'La Forgia si può craftare: martella il tuo equipaggiamento per un potenziamento permanente.', 'Кузницу можно скрафтить: куй своё снаряжение ради постоянного усиления.') },
-  { at: 120, ids: ['red-rifts', 'gem-vaults-legendary'], tex: 'rift_core', icon: '🩸', name: L('Red rifts · Legendary gem vaults', 'Rift rosse · Caveau Leggendari', 'Красные рифты · Легендарные хранилища'),
+  { at: 96, ids: ['red-rifts', 'gem-vaults-legendary'], tex: 'rift_core', icon: '🩸', name: L('Red rifts · Legendary gem vaults', 'Rift rosse · Caveau Leggendari', 'Красные рифты · Легендарные хранилища'),
     text: L('Red rifts start tearing open — and they drag you in. The Legendary gem vaults open too: Rime, Tempest, Umbral, Lumen, Venom.',
             'Iniziano ad aprirsi le rift rosse — e ti trascinano dentro. Si aprono anche i caveau Leggendari: Rime, Tempest, Umbral, Lumen, Venom.',
             'Начинают открываться красные рифты — и они затягивают тебя внутрь. Открываются и легендарные хранилища: Rime, Tempest, Umbral, Lumen, Venom.') },
-  { at: 168, ids: ['cold-forge'], tex: 'blue_ice', icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
+  { at: 144, ids: ['cold-forge'], tex: 'blue_ice', icon: '❄️', name: L('The Cold Forge', 'La Forgia Fredda', 'Холодная кузница'),
     text: L('The Cold Forge can be crafted: frost techniques and rune slots for Flawless pieces.',
             'Si può craftare la Forgia Fredda: tecniche del gelo e slot per rune per i pezzi Flawless.',
             'Можно скрафтить Холодную кузницу: морозные техники и слоты для рун для вещей Flawless.') },
@@ -146,7 +146,7 @@ export const SEASON = [
     text: L('Briar, Anchor, Chrono, Gambit — the keys must be attuned, and everyone can see you do it.',
             'Briar, Anchor, Chrono, Gambit — le chiavi vanno attivate, e tutti ti vedono mentre lo fai.',
             'Briar, Anchor, Chrono, Gambit — ключи нужно активировать, и все видят, как ты это делаешь.') },
-  { at: 240, ids: ['???'], icon: '▓', name: L('???', '???', '???'), glitch: true,
+  { at: 216, ids: ['???'], icon: '▓', name: L('???', '???', '???'), glitch: true,
     text: L('Not every portal is what it looks like.', 'Non tutti i portali sono quello che sembrano.', 'Не каждый портал — то, чем кажется.') },
 ];
 
@@ -413,9 +413,9 @@ export const RIFT_KINDS = [
   { key: 'ordinary', color: '#b56cff', name: L('Ordinary', 'Ordinaria', 'Обычный'), rooms: '7', time: '25 min', lives: '3',
     notes: L('The normal kind. You can leave through the lodestone and keep everything.', 'Quella normale. Puoi uscire dalla magnetite e tenerti tutto.', 'Базовый вариант. Можно выйти через магнетит и сохранить всё.') },
   { key: 'red', color: '#ff3b3b', name: L('Red Rift', 'Rift Rossa', 'Красный рифт'), rooms: '9', time: '55 min', lives: '2',
-    notes: L('After 5 days, red rifts start: about 1 in 5 portals. A red portal doesn\'t wait to be clicked: it drags in anyone within 14 blocks, and there\'s no way back until it\'s cleared or you\'re out of lives. Boss: the Crimson Sovereign. Harder, but with far better loot: extra Rift Cores, epic runes, netherite, totems and books.',
-             'Dopo 5 giorni arrivano le rift rosse: circa 1 portale su 5. Un portale rosso non aspetta il clic: trascina dentro chiunque sia entro 14 blocchi, e non si torna indietro finché non viene completata o non finiscono le vite. Boss: il Crimson Sovereign. Più difficile, ma con un bottino molto migliore: in più ci sono Rift Core, rune epiche, netherite, totem e libri.',
-             'Через 5 дней появляются красные рифты: примерно 1 портал из 5. Красный портал не ждёт клика: он затягивает всех в радиусе 14 блоков, и пути назад нет, пока рифт не пройден или пока не кончатся жизни. Босс: Crimson Sovereign. Сложнее, но и добыча куда лучше: дополнительно Rift Core, эпические руны, незерит, тотемы и книги.') },
+    notes: L('After 4 days, red rifts start: about 1 in 5 portals. A red portal doesn\'t wait to be clicked: it drags in anyone within 14 blocks, and there\'s no way back until it\'s cleared or you\'re out of lives. Boss: the Crimson Sovereign. Harder, but with far better loot: extra Rift Cores, epic runes, netherite, totems and books.',
+             'Dopo 4 giorni arrivano le rift rosse: circa 1 portale su 5. Un portale rosso non aspetta il clic: trascina dentro chiunque sia entro 14 blocchi, e non si torna indietro finché non viene completata o non finiscono le vite. Boss: il Crimson Sovereign. Più difficile, ma con un bottino molto migliore: in più ci sono Rift Core, rune epiche, netherite, totem e libri.',
+             'Через 4 дня появляются красные рифты: примерно 1 портал из 5. Красный портал не ждёт клика: он затягивает всех в радиусе 14 блоков, и пути назад нет, пока рифт не пройден или пока не кончатся жизни. Босс: Crimson Sovereign. Сложнее, но и добыча куда лучше: дополнительно Rift Core, эпические руны, незерит, тотемы и книги.') },
   { key: 'anomaly', color: '#35f2e0', name: L('▓▓▓▓▓▓▓', '▓▓▓▓▓▓▓', '▓▓▓▓▓▓▓'), rooms: '▓', time: '▓▓', lives: '▓', glitch: true,
     notes: L('[ENTRY REDACTED] — some portals look ordinary. Some aren\'t.', '[VOCE OSCURATA] — alcuni portali sembrano ordinari. Alcuni no.', '[ДАННЫЕ ЗАСЕКРЕЧЕНЫ] — некоторые порталы выглядят обычными. Некоторые — нет.') },
   { key: 'weapon', color: '#ffd84a', name: L('Gem Vaults', 'Caveau delle gemme', 'Хранилища самоцветов'), rooms: L('themed', 'a tema', 'тематические'), time: '45 min', lives: '3',
@@ -477,7 +477,7 @@ export const FORGE = {
   recipe: [['🟫', '⚒️', '🟫'], ['⬛', '🛠️', '⬛'], ['💎', '🔥', '💎']],
   recipeKey: [['🟫', L('Netherite Scrap', 'Frammento di netherite', 'Незеритовый лом')], ['⚒️', L('Anvil', 'Incudine', 'Наковальня')], ['⬛', L('Obsidian', 'Ossidiana', 'Обсидиан')],
               ['🛠️', L('Smithing Table', 'Banco da forgiatura', 'Стол кузнеца')], ['💎', L('Diamond Block', 'Blocco di diamante', 'Алмазный блок')], ['🔥', L('Blast Furnace', 'Forno fusorio', 'Плавильная печь')]],
-  // The Cold Forge: a Forge in the middle. Opens 7 days in.
+  // The Cold Forge: a Forge in the middle. Opens 6 days in.
   coldRecipe: [['🧊', '🟪', '🧊'], ['🟪', '🔨', '🟪'], ['🧊', '⭐', '🧊']],
   coldKey: [['🧊', L('Blue Ice', 'Ghiaccio azzurro', 'Синий лёд')], ['🟪', L('Netherite Ingot', 'Lingotto di netherite', 'Незеритовый слиток')], ['🔨', L('Forge', 'Forgia', 'Кузница')], ['⭐', L('Nether Star', 'Stella del Nether', 'Звезда Незера')]],
   cost:     L('2 Netherite Scrap a try', '2 Frammenti di netherite per tentativo', '2 незеритовых лома за попытку'),
@@ -741,7 +741,7 @@ export const CONTROLS = [
 // ── FAQ ─────────────────────────────────────────────────────────────────────
 export const FAQ = [
   [L('When does everything open?', 'Quando si apre tutto?', 'Когда откроется всё?'),
-   L('A piece at a time over the first ten days — see "The season" on the Rules page. The in-game guide (/guide) gets a new page each time something opens.', 'Un pezzo alla volta nei primi dieci giorni — vedi "La stagione" nella pagina Regole. Nella guida in gioco (/guide) compare una pagina nuova ogni volta che si sblocca qualcosa.', 'По частям в течение первых десяти дней — см. «Сезон» на странице «Правила». Во внутриигровом гиде (/guide) появляется новая страница каждый раз, когда что-то открывается.')],
+   L('A piece at a time over the first nine days — see "The season" on the Rules page. The in-game guide (/guide) gets a new page each time something opens.', 'Un pezzo alla volta nei primi nove giorni — vedi "La stagione" nella pagina Regole. Nella guida in gioco (/guide) compare una pagina nuova ogni volta che si sblocca qualcosa.', 'По частям в течение первых девяти дней — см. «Сезон» на странице «Правила». Во внутриигровом гиде (/guide) появляется новая страница каждый раз, когда что-то открывается.')],
   [L('What happened to races and the race weapons?', 'Che fine hanno fatto le razze e le armi di razza?', 'Что стало с расами и расовым оружием?'),
    L('They\'re gone — no rolls, no race items. The twelve gems took their place: one of each, won in the Rift\'s gem vaults.', 'Non ci sono più — niente tiri, niente oggetti di razza. Al loro posto ci sono le dodici gemme: una per tipo, da conquistare nei caveau delle gemme della Rift.', 'Их больше нет — никаких роллов, никаких расовых предметов. Их место заняли двенадцать самоцветов: каждый в единственном экземпляре, их добывают в хранилищах самоцветов в Rift.')],
   [L('Do I lose my items if I die in the Rift?', 'Perdo gli oggetti se muoio nella Rift?', 'Теряю ли я вещи, если умираю в Rift?'),
