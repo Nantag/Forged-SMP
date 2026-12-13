@@ -26,6 +26,7 @@ const INTRO_KEY = 'forged-intro';
 const HOUR = 3600000, DAY = 86400000;
 // Older than this and an unseen step is just marked seen (no pile of screens for someone back after a week).
 const FRESH_UNLOCK = 3 * DAY;
+const OLD_STEPS = ['', 'grace-end', 'nether', 'gem-vaults-rare', 'rift-gear'];
 const FRESH_START = 4 * DAY;
 
 const TXT = {
@@ -534,6 +535,8 @@ function check() {
     return;
   }
   let st = load();
+  // steps used to be remembered by their place in the list, which has changed since: by name now
+  if (st && st.steps) st.steps = st.steps.map(x => typeof x === 'number' ? OLD_STEPS[x] : x);
   const first = !st;
   st = st || { launch: false, steps: [] };
   let changed = first;
@@ -542,11 +545,12 @@ function check() {
     if (now - at < FRESH_START) { launchScreen(); }
   }
   const fresh = [];
-  C.SEASON.forEach((s, i) => {
-    if (!s.at || st.steps.includes(i)) return;
+  C.SEASON.forEach(s => {
+    const id = s.ids[0];
+    if (!s.at || st.steps.includes(id)) return;
     const when = at + C.stepHours(s.at) * HOUR;
     if (when > now) return;
-    st.steps.push(i); changed = true;
+    st.steps.push(id); changed = true;
     if (now - when < FRESH_UNLOCK) fresh.push(s);
   });
   if (changed) save(st);

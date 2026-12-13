@@ -4,10 +4,10 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
   BREWS, REAGENTS, BREW_STEPS,
-} from './data.js?v=20261213d';
-import { initFx, mountFx, sparks } from './fx.js?v=20261213d';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261213d';
-import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261213d';
+} from './data.js?v=20261213e';
+import { initFx, mountFx, sparks } from './fx.js?v=20261213e';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261213e';
+import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261213e';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -145,9 +145,9 @@ const U = {
   teams: L('Teams', 'Team', 'Команды'), teamsT: L('Up to 5 players. No stat boosts — only teamplay tools.', 'Fino a 5 giocatori. Nessun bonus alle statistiche — solo strumenti di squadra.', 'До 5 игроков. Никаких бонусов к характеристикам — только инструменты для командной игры.'),
   bounties: L('Bounties', 'Taglie', 'Награды за голову'), bountiesT: L('Put real items on someone\'s head. Whoever kills them next gets every item, instantly.', 'Metti oggetti veri sulla testa di qualcuno. Chi lo uccide per primo prende tutto, all\'istante.', 'Назначь настоящие предметы в награду за чью-то голову. Тот, кто убьёт цель следующим, мгновенно получит все предметы.'),
   tracking: L('Tracking Hour', 'Tracking Hour', 'Tracking Hour'),
-  trackingT: L('From one day into the season, every day at 21:00 (Italian time) the Locator Bar — the HUD strip showing the direction of every other online player — switches on for everyone, for 15 minutes. Five minutes before, everyone gets a warning in chat: hide better, get safe, or get ready to hunt.',
-               'A partire da un giorno dopo l\'inizio della stagione, ogni giorno alle 21:00 (ora italiana) la Locator Bar — la barra dell\'HUD che mostra la direzione di ogni altro giocatore online — si accende per tutti, per 15 minuti. Cinque minuti prima arriva un avviso in chat: nasconditi meglio, mettiti al sicuro o preparati a cacciare.',
-               'Начиная со второго дня сезона, каждый день в 21:00 (по итальянскому времени) Locator Bar — полоса на HUD, показывающая направление на каждого другого игрока онлайн, — включается у всех на 15 минут. За пять минут до этого все получают предупреждение в чат: спрячься получше, уйди в безопасное место или готовься к охоте.'),
+  trackingT: L('Every day at 17:30 (Italian time) the Locator Bar — the HUD strip showing the direction of every other online player — switches on for everyone, for 15 minutes. Five minutes before, everyone gets a warning in chat: hide better, get safe, or get ready to hunt.',
+               'Ogni giorno alle 17:30 (ora italiana) la Locator Bar — la barra dell\'HUD che mostra la direzione di ogni altro giocatore online — si accende per tutti, per 15 minuti. Cinque minuti prima arriva un avviso in chat: nasconditi meglio, mettiti al sicuro o preparati a cacciare.',
+               'Каждый день в 17:30 (по итальянскому времени) Locator Bar — полоса на HUD, показывающая направление на каждого другого игрока онлайн, — включается у всех на 15 минут. За пять минут до этого все получают предупреждение в чат: спрячься получше, уйди в безопасное место или готовься к охоте.'),
   tracker: L('The Tracker', 'Il Tracker', 'Tracker'),
   trackerT: L('A staff-given compass that ignores Tracking Hour and works any time. Pick an online player: they\'re warned immediately, a countdown sits on your action bar, and one minute later your compass locks onto their live position for 5 minutes. It can\'t be dropped or stored while running, and it\'s consumed at the end.',
               'Una bussola data dallo staff che ignora la Tracking Hour e funziona sempre. Scegli un giocatore online: viene avvisato subito, un conto alla rovescia appare sulla tua action bar e un minuto dopo la bussola punta la sua posizione in tempo reale per 5 minuti. Non si può buttare né riporre mentre è attiva, e alla fine si consuma.',
