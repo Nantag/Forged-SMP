@@ -191,13 +191,13 @@ const DAY2 = {
                 'Но гем забирает не ItsSt4rdust, а shigan00. Это Magma Gem, через пятьдесят минут после вопроса.') },
     ] },
     { id: 'fight', time: '19:50', title: L('Four totems', 'Quattro totem', 'Четыре тотема'), beats: [
-      { text: L('An hour earlier, ItsSt4rdust offers keibongo a duel.',
-                'Un\'ora prima, ItsSt4rdust propone un duello a keibongo.',
-                'Часом раньше ItsSt4rdust предлагает keibongo дуэль.'),
+      { text: L('An hour earlier, ItsSt4rdust offers keibongo a duel. The prize is the Fortune Gem.',
+                'Un\'ora prima, ItsSt4rdust propone un duello a keibongo. In palio c\'è la Fortune Gem.',
+                'Часом раньше ItsSt4rdust предлагает keibongo дуэль. На кону Fortune Gem.'),
         say: [['keibongo', 'hmmm whats the catch?'], ['ItsSt4rdust', 'no catch'], ['keibongo', 'hmmmm'], ['ItsSt4rdust', 'I want the lucky gem'], ['keibongo', 'idk']] },
-      { text: L('That duel never appears in the record. What comes is Shido93. At 19:50:49 a blow that should kill keibongo breaks a totem of undying instead.',
-                'Di quel duello non c\'è traccia. Chi arriva è Shido93. Alle 19:50:49 un colpo che dovrebbe uccidere keibongo spezza invece un totem dell\'immortalità.',
-                'Следов той дуэли в записях нет. Зато появляется Shido93. В 19:50:49 удар, который должен убить keibongo, разбивает тотем бессмертия.') },
+      { text: L('That duel never appears in the record. What comes is Shido93, for the same gem. At 19:50:49 a blow that should kill keibongo breaks a totem of undying instead.',
+                'Di quel duello non c\'è traccia. Chi arriva è Shido93, per la stessa gemma. Alle 19:50:49 un colpo che dovrebbe uccidere keibongo spezza invece un totem dell\'immortalità.',
+                'Следов той дуэли в записях нет. Зато появляется Shido93, и за тем же гемом. В 19:50:49 удар, который должен убить keibongo, разбивает тотем бессмертия.') },
       { text: L('Four minutes later they are fighting somewhere else, underground. Two more totems go, two seconds apart.',
                 'Quattro minuti dopo si combatte altrove, sottoterra. Se ne vanno altri due totem, a due secondi l\'uno dall\'altro.',
                 'Через четыре минуты бой идёт уже в другом месте, под землёй. Ещё два тотема, один за другим, за две секунды.') },
@@ -741,6 +741,8 @@ const SCENES = {
       g.globalAlpha = 1; glow(g, fx - 72, gy - 40, 76, '#ff9a3a', .5 * under); box(g, fx - 73, gy - 40, 2, 8, '#8a5a2b'); box(g, fx - 73, gy - 43, 2, 3, '#ffe9a8');
     }
     const rim = under > .5 ? '#ffb35a' : '#ff9a7a', dead = clamp((b - 3.6) * 4), pop = b > .6 && b < 3.45, kx = fx + 22;
+    const prize = 1 - clamp((b - .4) * 5); // what it's about
+    if (prize > 0) { glow(g, fx, gy - 48, 46, '#ffc83a', .6 * prize); gem(g, 'fortune', fx, gy - 48 + Math.sin(t * 2) * 2, 22, t, prize); }
     if (b < .62) put(g, 'ItsSt4rdust', fx - 24, gy + 1, { a1: -50, a2: 8, dark: .48, rim, alpha: 1 - clamp((b - .45) * 6) });
     if (b > .45 && b < 5.5) put(g, 'Shido93', fx - 24 + (hit < .25 && !dead ? 8 : 0), gy + 1, { a1: dead ? -12 : hit < .25 ? -125 : -50, a2: 14, l1: dead ? -4 : -18, l2: dead ? 4 : 18, item: 'starsteel_sword', dark: .42, rim, alpha: clamp((b - .45) * 6) * (1 - clamp((b - 5.25) * 4)) });
     if (dead < 1) put(g, 'keibongo', kx + (pop && hit < .25 ? 5 : 0), gy + 1, { flip: 1, a1: b < .5 ? -8 : hit > .5 && hit < .75 ? -115 : -60, a2: 12, l1: b < .5 ? -4 : -14, l2: b < .5 ? 4 : 14, item: b < .5 ? null : 'diamond_sword', rot: dead * 1.5, dark: .42, rim: pop && hit < .25 ? '#ff3a3a' : rim, lx: 1, alpha: 1 - dead });
