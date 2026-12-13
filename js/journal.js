@@ -202,9 +202,9 @@ const DAY2 = {
                 'Quattro minuti dopo si combatte altrove, sottoterra. Se ne vanno altri due totem, a due secondi l\'uno dall\'altro.',
                 'Через четыре минуты бой идёт уже в другом месте, под землёй. Ещё два тотема, один за другим, за две секунды.') },
       { text: L('19:56:42. The fourth.', '19:56:42. Il quarto.', '19:56:42. Четвёртый.') },
-      { text: L('19:57:18. There is no fifth. Shido93 has six hearts left. The server announces the death without naming the killer: keibongo was slain by ???',
-                '19:57:18. Un quinto non c\'è. A Shido93 restano sei cuori. Il server annuncia la morte senza dire chi è stato: keibongo was slain by ???',
-                '19:57:18. Пятого нет. У Shido93 остаётся шесть сердец. Сервер сообщает о смерти, не называя убийцу: keibongo was slain by ???'),
+      { text: L('19:57:18. There is no fifth. Shido93 has six hearts left, and the Fortune Gem. The server announces the death without naming the killer: keibongo was slain by ???',
+                '19:57:18. Un quinto non c\'è. A Shido93 restano sei cuori, e la Fortune Gem. Il server annuncia la morte senza dire chi è stato: keibongo was slain by ???',
+                '19:57:18. Пятого нет. У Shido93 остаётся шесть сердец и Fortune Gem. Сервер сообщает о смерти, не называя убийцу: keibongo was slain by ???'),
         say: [['keibongo', 'gg'], ['Shido93', 'gg']] },
       { text: L('In the quiet that follows, somebody remembers the afternoon.',
                 'Nel silenzio che segue, qualcuno si ricorda del pomeriggio.',
@@ -748,6 +748,8 @@ const SCENES = {
     if (dead < 1) put(g, 'keibongo', kx + (pop && hit < .25 ? 5 : 0), gy + 1, { flip: 1, a1: b < .5 ? -8 : hit > .5 && hit < .75 ? -115 : -60, a2: 12, l1: b < .5 ? -4 : -14, l2: b < .5 ? 4 : 14, item: b < .5 ? null : 'diamond_sword', rot: dead * 1.5, dark: .42, rim: pop && hit < .25 ? '#ff3a3a' : rim, lx: 1, alpha: 1 - dead });
     if (dead > 0 && dead < 1) for (let i = 0; i < 16; i++) box(g, kx + (rnd(i) - .5) * 40 * dead, gy - 16 - rnd(i, 2) * 30 * dead, 4, 4, `rgba(230,230,235,${(1 - dead).toFixed(2)})`);
     if (b > 3.75 && b < 4.7) { g.save(); g.font = '700 13px monospace'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.globalAlpha = clamp((b - 3.75) * 6) * (1 - clamp((b - 4.5) * 6)); g.fillText('???', fx - 24, gy - 40); g.restore(); }
+    const took = clamp((b - 3.65) * 6) * (1 - clamp((b - 5.2) * 5)); // the gem changes hands
+    if (took > 0) { const q = clamp((b - 3.72) * 4), x = kx + (fx - 24 - kx) * q, y = gy - 28 - 38 * q - Math.sin(q * Math.PI) * 12 + Math.sin(t * 2) * 2; glow(g, x, y, 46, '#ffc83a', .65 * took); gem(g, 'fortune', x, y, 22, t, took); }
     if (b > 4.5 && b < 5.6) put(g, 'TofuuqMC', fx + 40, gy + 1, { flip: 1, a1: -80, a2: 10, dark: .46, rim, lx: 1, alpha: clamp((b - 4.5) * 5) * (1 - clamp((b - 5.35) * 5)) });
     if (pop) burst(g, kx, gy - 18, (t * .9) % 1);
     if (b > 5.5) { // the mace, and the totem that answers it
