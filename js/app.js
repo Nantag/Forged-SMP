@@ -4,9 +4,10 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
   BREWS, REAGENTS, BREW_STEPS,
-} from './data.js?v=20261212b';
-import { initFx, mountFx, sparks } from './fx.js?v=20261212b';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261212b';
+} from './data.js?v=20261213d';
+import { initFx, mountFx, sparks } from './fx.js?v=20261213d';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261213d';
+import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261213d';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -35,7 +36,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // UI copy (game facts live in data.js)
 const U = {
   home: L('Home', 'Home', 'Главная'), gems: L('Gems', 'Gemme', 'Самоцветы'), rift: L('The Rift', 'La Rift', 'Rift'),
-  forge: L('Forge', 'Forgia', 'Кузница'), bosses: L('Bosses', 'Boss', 'Боссы'), pvp: L('PvP', 'PvP', 'PvP'), items: L('Items', 'Oggetti', 'Предметы'), rules: L('Rules', 'Regole', 'Правила'), join: L('Join', 'Entra', 'Играть'), credits: L('Credits', 'Crediti', 'Авторы'),
+  forge: L('Forge', 'Forgia', 'Кузница'), bosses: L('Bosses', 'Boss', 'Боссы'), pvp: L('PvP', 'PvP', 'PvP'), items: L('Items', 'Oggetti', 'Предметы'), rules: L('Rules', 'Regole', 'Правила'), join: L('Join', 'Entra', 'Играть'), credits: L('Credits', 'Crediti', 'Авторы'), journal: L('Journal', 'Diario', 'Хроника'),
   tagline: L('Something in this world is wrong. Forge anyway.', 'Qualcosa in questo mondo non va. Forgia comunque.', 'В этом мире что-то не так. Куй несмотря ни на что.'),
   eyebrow: L('Minecraft Java · An SMP with a story · Season 3', 'Minecraft Java · Un SMP con una storia · Stagione 3', 'Minecraft Java · SMP с сюжетом · Сезон 3'),
   intro: L('A survival server with around forty plugins we made ourselves. Come and play it, record it, or just watch.',
@@ -1197,6 +1198,7 @@ PAGES.rules = () => `
   ${section(u('discordRules'), `<ol class="rules-list rl-discord">${t(RULES_DISCORD).map(r => `<li>${esc(r)}</li>`).join('')}</ol>`, 'discord')}
 `;
 
+PAGES.journal = () => journalPage(t, esc, lang);
 PAGES.notfound = () => `
   <section class="notfound">
     <h1 class="glitch" data-text="404">404</h1>
@@ -1387,6 +1389,7 @@ MOUNT.home = () => {
   }));
 };
 MOUNT.rules = () => tickCountdowns();
+MOUNT.journal = () => { cleanupFns.push(mountJournal(document.querySelector('.jr'), { loadSkin, reduceMotion })); };
 MOUNT.join = () => loadStatus();
 MOUNT.gems = () => loadItemStatus();
 MOUNT.items = () => {
@@ -2354,7 +2357,7 @@ function decode(el) {
 }
 
 // ── Chrome: nav, footer, language ────────────────────────────────────────────
-const NAV = ['home', 'gems', 'rift', 'forge', 'bosses', 'pvp', 'items', 'rules', 'join', 'credits'];
+const NAV = ['home', 'journal', 'gems', 'rift', 'forge', 'bosses', 'pvp', 'items', 'rules', 'join', 'credits'];
 let cleanupFns = [];
 
 function renderChrome(page) {
@@ -2390,7 +2393,7 @@ function autoJump(page) {
   (document.querySelector('.page > .find') || document.querySelector('.page-head'))?.insertAdjacentHTML('afterend', jumpNav(items, page));
 }
 function route() {
-  closeInspect(); closeTear();
+  closeInspect(); closeTear(); closeAsk();
   cleanupFns.forEach(f => f()); cleanupFns = [];
   const [, raw = '', anchor] = (location.hash || '#/').match(/^#\/?([^#/]*)(?:\/(.*))?/) || [];
   const name = raw === 'weapons' ? 'gems' : raw; // the old weapons page is the gems page now
@@ -2552,3 +2555,5 @@ refreshLive();
 setInterval(refreshLive, 120000);
 initFx({ SEASON, SITE, t, esc, launchAt, stepHours });
 initTears(t);
+// the journal, offered once to whoever hasn't seen it
+setTimeout(() => { if (!/^#\/journal/.test(location.hash)) askJournal(t, esc); }, 1800);
