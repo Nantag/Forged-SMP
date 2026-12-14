@@ -171,9 +171,9 @@ export const GEMS = [
           'Eruption: il terreno esplode intorno a te e scaglia tutti in aria tra le fiamme — chi sta già bruciando subisce prima Melted, e la sua armatura conta per metà.',
           'Eruption: земля вокруг тебя взрывается и подбрасывает всех в воздух в языках пламени — на тех, кто уже горит, сначала действует Melted, и их броня считается лишь наполовину.') },
   { id: 'gem:echo', key: 'echo', tier: 'epic', icon: '🔊', name: 'Echo Gem', theme: L('sculk — the tracker', 'sculk — il segugio', 'скалк — следопыт'),
-    gifts: L(['Resonance: three hits set them ringing, and your next blow is a Shatterwave.', 'Vibrations: anyone moving near you is marked for you alone, through walls.', 'Heard: a player you strike is tracked for 3 minutes.', 'Gem Sense: you feel the nearest other gem carrier — and they feel you.'],
-             ['Resonance: tre colpi fanno risuonare il bersaglio, e il colpo successivo è uno Shatterwave.', 'Vibrations: chi si muove vicino a te viene segnato, solo per te, attraverso i muri.', 'Heard: un giocatore che colpisci viene tracciato per 3 minuti.', 'Gem Sense: senti il portatore di gemma più vicino — e lui sente te.'],
-             ['Resonance: после трёх ударов цель начинает резонировать, и следующий удар — Shatterwave.', 'Vibrations: любой, кто движется рядом, подсвечивается — только для тебя и сквозь стены.', 'Heard: игрок, которого ты ударишь, отслеживается 3 минуты.', 'Gem Sense: ты чувствуешь ближайшего носителя другого самоцвета — а он чувствует тебя.']),
+    gifts: L(['Resonance: three hits set them ringing, and your next blow is a Shatterwave.', 'Vibrations: anyone moving near you is marked for you alone, through walls.', 'Heard: a player you strike is tracked for 30 seconds, unless they get 100 blocks away.', 'Gem Sense: you feel the nearest other gem carrier — and they feel you.'],
+             ['Resonance: tre colpi fanno risuonare il bersaglio, e il colpo successivo è uno Shatterwave.', 'Vibrations: chi si muove vicino a te viene segnato, solo per te, attraverso i muri.', 'Heard: un giocatore che colpisci viene tracciato per 30 secondi, a meno che non si allontani di 100 blocchi.', 'Gem Sense: senti il portatore di gemma più vicino — e lui sente te.'],
+             ['Resonance: после трёх ударов цель начинает резонировать, и следующий удар — Shatterwave.', 'Vibrations: любой, кто движется рядом, подсвечивается — только для тебя и сквозь стены.', 'Heard: игрок, которого ты ударишь, отслеживается 30 секунд, если не уйдёт дальше чем на 100 блоков.', 'Gem Sense: ты чувствуешь ближайшего носителя другого самоцвета — а он чувствует тебя.']),
     f: L('Sonic Lunge (2 charges): dash ahead leaving an Echo of yourself; press again to snap back through everyone.',
          'Sonic Lunge (2 cariche): scatta in avanti lasciando un Echo di te; premi di nuovo per tornare indietro attraverso tutti.',
          'Sonic Lunge (2 заряда): рывок вперёд, после которого остаётся твоё Echo; нажми ещё раз, чтобы метнуться обратно сквозь всех.'),
@@ -338,7 +338,7 @@ export const GEM_DAMAGE = {
   anchor: [
     ['Fire!', '3.5❤', 50, L('a direct hit; 2❤ to those near it, half of that point-blank', 'un colpo diretto; 2❤ a chi è vicino, la metà a bruciapelo', 'при прямом попадании; 2❤ тем, кто рядом, вдвое меньше в упор')],
     ['Double Shot', '3.5❤', 50, L('slowed 2 s, and a shield it hits is down for 3 s', 'rallentati per 2 s, e uno scudo colpito resta abbassato per 3 s', 'замедление на 2 с, а задетый щит опущен 3 с')],
-    ['Drop Anchor', '4❤', 50, L('6❤ right under it; chained for 3 s, 4.5 s if Marked', '6❤ proprio sotto; incatenati per 3 s, 4,5 s se Marked', '6❤ прямо под ним; прикованы на 3 с, с меткой Marked — на 4,5 с')],
+    ['Drop Anchor', '4❤', 65, L('6❤ right under it; chained for 3 s, 4.5 s if Marked', '6❤ proprio sotto; incatenati per 3 s, 4,5 s se Marked', '6❤ прямо под ним; прикованы на 3 с, с меткой Marked — на 4,5 с')],
     ['Haul Anchor', '1.5❤', 30, L('everyone on its chains is dragged to you', 'chiunque sia incatenato viene trascinato da te', 'все прикованные летят к тебе')],
   ],
   chrono: [
