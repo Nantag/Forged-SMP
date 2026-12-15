@@ -9,6 +9,7 @@ const COLOR = {
   TofuuqMC: '#f1e6cf', GoofyIsHere_: '#ff9ad2', Ffranci_: '#5fe0e0', DaveTheGex: '#d9a873', BatuDream: '#b7e06a', Mo0_0on: '#b9c4da',
   R3pl4yk: '#f08a63', Excavity: '#9fb2cc', LuckyFirstGold: '#ffe08a', shigan00: '#86e6c4', skubimurfi: '#e3b0f2',
   B_WordSpamming: '#8fd0ff', BestPabloYT: '#ffb38a', Fenrift: '#a6b8ff', '2bd7': '#c8d08a',
+  Wyzz111: '#ff7fa8', fragganox: '#9cf29c', BQWN: '#d8c08a',
 };
 
 // A beat is one stop of the text. say: chat lines; at: the mace's clock, in seconds left.
@@ -227,7 +228,114 @@ const DAY2 = {
   end: L('Ten in the evening. Four are still playing.', 'Le dieci di sera. Quattro stanno ancora giocando.', 'Десять вечера. Четверо всё ещё играют.'),
   source: L('Taken from the server\'s own Chronicle and log, up to 22:00. Chat lines are the players\' words; some lines between them are left out. Kills of vault guards and bosses aren\'t counted.', 'Tratto dal Chronicle e dal log del server, fino alle 22:00. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Le guardie e i boss dei caveau non sono nel conto.', 'По записям Chronicle и логу самого сервера, до 22:00. Реплики — слова игроков, часть строк между ними опущена. Стражи и боссы хранилищ не учитываются.'),
 };
-const DAYS = [DAY1, DAY2], LATEST = DAYS[DAYS.length - 1];
+const DAY3 = {
+  id: 3, cover: 'cover3', from: 0, to: 1440, ticks: [[0, '00:00'], [360, '06:00'], [720, '12:00'], [1080, '18:00'], [1440, '24:00']],
+  title: L('Day three', 'Giorno tre', 'День третий'),
+  date: L('Season 3, Monday 14 December 2026', 'Stagione 3, lunedì 14 dicembre 2026', 'Сезон 3, понедельник, 14 декабря 2026'),
+  lead: L('A quiet Monday. Sixteen deaths, and seven of them are Wyzz111\'s.', 'Un lunedì tranquillo. Sedici morti, e sette sono di Wyzz111.', 'Тихий понедельник. Шестнадцать смертей, и семь из них — у Wyzz111.'),
+  askSub: L('Day three: a quiet Monday, a dripleaf nobody sells, and a prison.', 'Giorno tre: un lunedì tranquillo, una foglia gocciolante che nessuno vende e una prigione.', 'День третий: тихий понедельник, большой капельный лист, который никто не продаёт, и тюрьма.'),
+  chapters: [
+    { id: 'friends', time: '00:05', title: L('We\'re all friends', 'Siamo tutti amici', 'Мы же все друзья'), beats: [
+      { text: L('Just past midnight. skubimurfi, on the second day on the server, builds ItsSt4rdust a nether portal near spawn, and decorates it.',
+                'Mezzanotte passata. skubimurfi, al secondo giorno sul server, costruisce a ItsSt4rdust un portale per il Nether vicino allo spawn, e lo decora.',
+                'Только что перевалило за полночь. skubimurfi, второй день на сервере, строит для ItsSt4rdust портал в Незер у спавна и украшает его.'),
+        say: [['skubimurfi', 'wtf was that yellow beam'], ['ItsSt4rdust', 'my gem'], ['skubimurfi', 'oh i dont know anything about these mods'], ['ItsSt4rdust', 'its not mod its plugins']] },
+      { text: L('ItsSt4rdust asks what skubimurfi will do against powers they know nothing about.',
+                'ItsSt4rdust chiede cosa farà skubimurfi contro poteri che non conosce.',
+                'ItsSt4rdust спрашивает, что skubimurfi будет делать против сил, о которых ничего не знает.'),
+        say: [['skubimurfi', 'im used to vanilla'], ['ItsSt4rdust', 'I know but what will u do if I try to kill u and u dont know what I\'m using and how to counter'], ['skubimurfi', 'but you won\'t right'], ['skubimurfi', 'we;re all friends'], ['skubimurfi', '(im delusional)'], ['ItsSt4rdust', 'yeah yeah I wont kill u']] },
+      { text: L('Two Starsteel ingots for skubimurfi\'s boots: a fall from five blocks won\'t hurt any more. Then skubimurfi goes through the new portal, on a college dorm\'s wifi.',
+                'Due lingotti di Starsteel per gli stivali di skubimurfi: una caduta da cinque blocchi non fa più male. Poi skubimurfi attraversa il portale nuovo, con il wifi di uno studentato.',
+                'Два слитка Starsteel для ботинок skubimurfi: падение с пяти блоков больше не страшно. Потом skubimurfi проходит через новый портал — на вайфае студенческой общаги.'),
+        say: [['skubimurfi', 'if i die it\'s because of lag'], ['ItsSt4rdust', 'dont die pls'], ['skubimurfi', 'there are like 4929 blazes in here']] },
+      { text: L('The wifi drops skubimurfi at 00:30, and again at 00:36. At 00:37 a blaze\'s fireball does the rest, and thirty-six levels go with it.',
+                'Il wifi butta fuori skubimurfi alle 00:30, e di nuovo alle 00:36. Alle 00:37 la palla di fuoco di un blaze fa il resto, e trentasei livelli se ne vanno con lei.',
+                'Вайфай выкидывает skubimurfi в 00:30 и ещё раз в 00:36. В 00:37 огненный шар ифрита довершает дело, и с ним уходят тридцать шесть уровней.'),
+        say: [['skubimurfi', 'my college really wants me to study instead of playing'], ['skubimurfi', 'freaking dorm wifi']] },
+      { text: L('ItsSt4rdust goes back for the things with skubimurfi, then adds a combat potion, blaze rods and an enchanted golden apple.',
+                'ItsSt4rdust torna con skubimurfi a recuperare la roba, poi aggiunge una pozione da combattimento, delle verghe di blaze e una mela d\'oro incantata.',
+                'ItsSt4rdust возвращается со skubimurfi за вещами, а сверху дарит боевое зелье, огненные стержни и зачарованное золотое яблоко.'),
+        say: [['skubimurfi', 'my hero'], ['ItsSt4rdust', 'dont die you all']] },
+    ] },
+    { id: 'team', time: '13:44', title: L('Looking for a team', 'In cerca di una squadra', 'В поисках команды'), beats: [
+      { text: L('B_WordSpamming has been coming and going since three in the morning, with nobody else online. At 13:44 there is finally someone to ask.',
+                'B_WordSpamming va e viene dalle tre di notte, senza nessun altro online. Alle 13:44 finalmente c\'è qualcuno a cui chiedere.',
+                'B_WordSpamming то заходит, то выходит с трёх часов ночи, и больше никого в сети. В 13:44 наконец есть кого спросить.'),
+        say: [['B_WordSpamming', 'do you have a team'], ['Excavity', 'nah, solo atm'], ['B_WordSpamming', 'wanna team up?'], ['Excavity', 'depends'], ['Excavity', 'are u chill and what do u do?'], ['B_WordSpamming', 'Im chill to anyone I trust and I do traps and pvp']] },
+      { text: L('They compare gear, and it\'s about the same: maxed diamond armour and a stack and a half of golden apples. Then they compare friends.',
+                'Confrontano l\'equipaggiamento, ed è più o meno lo stesso: armatura di diamante al massimo e una pila e mezza di mele d\'oro. Poi confrontano gli amici.',
+                'Сравнивают снаряжение — почти одно и то же: прокачанная алмазная броня и полтора стака золотых яблок. Потом сравнивают друзей.'),
+        say: [['B_WordSpamming', 'I also have decent connections with some of the better players in the server'], ['Excavity', 'like who?'], ['B_WordSpamming', 'stardust and shido'], ['Excavity', 'not on the best terms with star and shido tbh'], ['Excavity', 'jumped me day 1'], ['Excavity', 'escaped tho']] },
+      { text: L('One last thing: B_WordSpamming plays on two hundred milliseconds of ping.',
+                'Un\'ultima cosa: B_WordSpamming gioca con duecento millisecondi di ping.',
+                'И последнее: у B_WordSpamming пинг двести миллисекунд.'),
+        say: [['Excavity', 'that isnt horrid'], ['B_WordSpamming', 'wanna svc group?'], ['Excavity', 'sure, gimme 1 sec to connect mic']] },
+    ] },
+    { id: 'dripleaf', time: '16:24', title: L('Sixty-four netherite', 'Sessantaquattro netherite', 'Шестьдесят четыре незерита'), beats: [
+      { text: L('The afternoon brings people back. BQWN hasn\'t played here since the first season; Wyzz111 turns up a few minutes later.',
+                'Il pomeriggio riporta gente. BQWN non gioca qui dalla prima stagione; Wyzz111 arriva pochi minuti dopo.',
+                'Днём народ возвращается. BQWN не играет здесь с первого сезона; через несколько минут появляется Wyzz111.'),
+        say: [['BQWN', 'omg its lowk been so long'], ['ItsSt4rdust', 'Yeah, have u kept up with the updates'], ['BQWN', 'kinda but not much']] },
+      { text: L('16:40. ItsSt4rdust needs a big dripleaf.', '16:40. A ItsSt4rdust serve una foglia gocciolante grande.', '16:40. ItsSt4rdust нужен большой капельный лист.'),
+        say: [['ItsSt4rdust', 'yo guys does anybody have big dripleaf?'], ['Wyzz111', 'ye i do'], ['Wyzz111', 'selling it for 64 netherite'], ['ItsSt4rdust', '4 netherite'], ['Wyzz111', 'LOL']] },
+      { text: L('Asked where, Wyzz111 is "nowhere". The offer goes up.', 'Alla domanda «dove?», Wyzz111 è «da nessuna parte». L\'offerta sale.', 'На вопрос «где?» Wyzz111 отвечает: «нигде». Цена растёт.'),
+        say: [['ItsSt4rdust', 'bro?'], ['ItsSt4rdust', 'I CAN RAISE PRICE TO 8 PLSSSS'], ['ItsSt4rdust', 'BROOOO']] },
+      { text: L('Five minutes later, to everybody else:', 'Cinque minuti dopo, a tutti gli altri:', 'Через пять минут, всем остальным:'),
+        say: [['Wyzz111', 'guys i think i left him on read XD']] },
+    ] },
+    { id: 'prison', time: '17:04', title: L('A prison for Wyzz', 'Una prigione per Wyzz', 'Тюрьма для Wyzz'), beats: [
+      { text: L('17:04. GoofyIsHere_ kills Wyzz111 eighteen blocks underground, almost three thousand blocks from spawn. ItsSt4rdust remembers the dripleaf.',
+                '17:04. GoofyIsHere_ uccide Wyzz111 diciotto blocchi sottoterra, a quasi tremila blocchi dallo spawn. ItsSt4rdust si ricorda della foglia.',
+                '17:04. GoofyIsHere_ убивает Wyzz111 в восемнадцати блоках под землёй, почти в трёх тысячах блоков от спавна. ItsSt4rdust вспоминает про лист.'),
+        say: [['ItsSt4rdust', 'this is what u get for not giving me the big drip leafe'], ['Wyzz111', 'it was good business']] },
+      { text: L('Meanwhile Excavity loses two fights in eleven minutes: to Shido93 in the nether, then to ItsSt4rdust near spawn.',
+                'Intanto Excavity perde due scontri in undici minuti: con Shido93 nel Nether, poi con ItsSt4rdust vicino allo spawn.',
+                'Тем временем Excavity проигрывает два боя за одиннадцать минут: Shido93 в Незере, потом ItsSt4rdust у спавна.'),
+        say: [['Excavity', 'tabbed out, gg']] },
+      { text: L('17:28. 17:29. 17:55, nine seconds after Wyzz111 logs back in. GoofyIsHere_ every time, and every time in the same few blocks.',
+                '17:28. 17:29. 17:55, nove secondi dopo che Wyzz111 rientra. Sempre GoofyIsHere_, e sempre negli stessi pochi blocchi.',
+                '17:28. 17:29. 17:55 — через девять секунд после того, как Wyzz111 снова заходит. Каждый раз GoofyIsHere_, и каждый раз на тех же нескольких блоках.'),
+        say: [['GoofyIsHere_', 'srry']] },
+      { text: L('18:14. ItsSt4rdust comes down to the same spot and ends GoofyIsHere_\'s streak of five.',
+                '18:14. ItsSt4rdust scende nello stesso punto e chiude la serie di cinque di GoofyIsHere_.',
+                '18:14. ItsSt4rdust спускается туда же и обрывает серию GoofyIsHere_ из пяти убийств.'),
+        say: [['ItsSt4rdust', 'I\'ll put all of your stuff in chests']] },
+      { text: L('Wyzz111 tells the others what it was like.', 'Wyzz111 racconta agli altri com\'è andata.', 'Wyzz111 рассказывает остальным, как всё было.'),
+        say: [['Wyzz111', 'no he held me captive lmao'], ['Wyzz111', 'ye but he spam killed me']] },
+      { text: L('18:25. A skeleton at spawn, then TofuuqMC twice in ten seconds, back in the same few blocks. Three seconds later Wyzz111 logs out for the day: seven deaths in under fifty minutes online.',
+                '18:25. Uno scheletro allo spawn, poi TofuuqMC due volte in dieci secondi, di nuovo negli stessi pochi blocchi. Tre secondi dopo Wyzz111 esce per oggi: sette morti in meno di cinquanta minuti online.',
+                '18:25. Скелет у спавна, потом дважды за десять секунд TofuuqMC — снова на тех же блоках. Через три секунды Wyzz111 выходит до конца дня: семь смертей меньше чем за пятьдесят минут в игре.') },
+      { text: L('At 19:18 GoofyIsHere_ explains.', 'Alle 19:18 GoofyIsHere_ spiega.', 'В 19:18 GoofyIsHere_ объясняет.'),
+        say: [['GoofyIsHere_', 'we made our base into a prison for wyzz'], ['ItsSt4rdust', 'poor guy'], ['GoofyIsHere_', 'it was deserved'], ['TofuuqMC', 'bro he leaked our base']] },
+    ] },
+    { id: 'first', time: '20:46', title: L('First evening', 'La prima sera', 'Первый вечер'), beats: [
+      { text: L('20:46. fragganox joins for the first time and suffocates in a wall thirteen seconds later.',
+                '20:46. fragganox entra per la prima volta e soffoca in un muro tredici secondi dopo.',
+                '20:46. fragganox впервые заходит на сервер и через тринадцать секунд задыхается в стене.'),
+        say: [['ItsSt4rdust', 'what'], ['fragganox', 'yo theres no naked killing right'], ['fragganox', 'u cant kill naked players'], ['ItsSt4rdust', 'yes u cant'], ['fragganox', 'thank god'], ['ItsSt4rdust', 'unless u have a sword in your hand']] },
+      { text: L('ItsSt4rdust hands out spare gear at spawn.', 'ItsSt4rdust distribuisce equipaggiamento di scorta allo spawn.', 'ItsSt4rdust раздаёт запасное снаряжение у спавна.'),
+        say: [['fragganox', 'ur not ganna kill me right'], ['ItsSt4rdust', 'well'], ['ItsSt4rdust', 'aAHAHAHAHAH JK'], ['fragganox', 'i was about to run']] },
+      { text: L('21:03. A creeper. Four minutes later:', '21:03. Un creeper. Quattro minuti dopo:', '21:03. Крипер. Через четыре минуты:'),
+        say: [['fragganox', 'got my stuff back']] },
+      { text: L('Then the question every newcomer asks sooner or later.', 'Poi la domanda che prima o poi fa ogni nuovo arrivato.', 'Потом вопрос, который рано или поздно задаёт каждый новичок.'),
+        say: [['fragganox', 'who has the mace'], ['ItsSt4rdust', 'shido9'], ['fragganox', 'oh no']] },
+      { text: L('And the best advice of the day.', 'E il miglior consiglio della giornata.', 'И лучший совет дня.'),
+        say: [['fragganox', 'i dont know how to build one efficient'], ['ItsSt4rdust', 'just build something that makes u laugh even if not efficient']] },
+    ] },
+  ],
+  // name, hours online, deaths and kills of other players (minutes since midnight)
+  players: [
+    ['GoofyIsHere_', 2.6, [1094.5], [1024.3, 1048.2, 1049.3, 1075.2]], ['ItsSt4rdust', 9.9, [], [1043.7, 1094.5]], ['Shido93', 1.1, [], [1032.7, 1072.3]],
+    ['TofuuqMC', 3.4, [1072.3], [1105.2, 1105.3]], ['Wyzz111', .8, [1024.3, 1048.2, 1049.3, 1075.2, 1104.8, 1105.2, 1105.3], []],
+    ['Excavity', 8.8, [1032.7, 1043.7], []], ['fragganox', 2.7, [1246.8, 1263.5], []], ['LuckyFirstGold', 2.1, [1073], []],
+    ['skubimurfi', 1, [37.7], []], ['BatuDream', .5, [976.2], []], ['B_WordSpamming', 3, [], []], ['DaveTheGex', 1.6, [], []],
+    ['keibongo', 1.4, [], []], ['shigan00', .2, [], []], ['BQWN', .1, [], []],
+  ],
+  countLead: L('The whole day. Wyzz111 dies seven times between 17:04 and 18:25; nobody else dies more than twice.', 'Tutta la giornata. Wyzz111 muore sette volte tra le 17:04 e le 18:25; nessun altro muore più di due volte.', 'Весь день. Wyzz111 погибает семь раз с 17:04 до 18:25; больше никто не умирает чаще двух раз.'),
+  end: L('Midnight. Three are still on.', 'Mezzanotte. Tre sono ancora online.', 'Полночь. Трое всё ещё в игре.'),
+  source: L('Taken from the server\'s own Chronicle and log, for the whole day. Chat lines are the players\' words; some lines between them are left out. Staff and their tests are left out of the story and the count.', 'Tratto dal Chronicle e dal log del server, per tutta la giornata. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Lo staff e i suoi test sono fuori dal racconto e dal conto.', 'По записям Chronicle и логу самого сервера, за весь день. Реплики — слова игроков, часть строк между ними опущена. Администрация и её тесты не входят ни в рассказ, ни в итог.'),
+};
+const DAYS = [DAY1, DAY2, DAY3], LATEST = DAYS[DAYS.length - 1];
 let DAY = LATEST; // the one being read: #/journal is the latest, #/journal/1 the first
 const W_ = {
   scroll: L('Scroll', 'Scorri', 'Листай'),
@@ -439,6 +547,55 @@ const hall = (g, S, o) => g.drawImage(S.keep('hall', (k, w, h) => {
     box(k, x - 12, S.gy - 6, 24, 6, o.pillar); box(k, x - 12, S.gy - 6, 24, 1, o.edge); box(k, x - 3, S.gy - 72, 6, 6, o.spot); glow(k, x, S.gy - 69, 34, o.spot, .5);
   }
 }), 0, 0);
+
+// day three: a spruce at spawn with its lights, snow, a nether portal, blazes, a big dripleaf, a price in netherite
+const snow = (g, W, H, t, n = 80) => { for (let i = 0; i < n; i++) {
+  const s = rnd(i, 4) > .8 ? 2 : 1, y = (rnd(i, 2) * H + t * (5 + rnd(i, 3) * 9)) % H, x = (rnd(i) * W + Math.sin(t * .7 + i) * 6 + W) % W;
+  box(g, x, y, s, s, `rgba(235,240,255,${(.3 + .5 * rnd(i, 5)).toFixed(2)})`);
+} };
+const tree = (g, x, y0, y1, t) => {
+  const h = y1 - y0, tiers = 5;
+  glow(g, x, y0 + h * .55, h * .75, '#ffcf7a', .16);
+  box(g, x - 3, y1 - h * .08, 6, h * .08 + 1, '#3a2414');
+  for (let r = 0; r < h * .92; r += 2) {
+    const f = r / (h * .92), tf = (f * tiers) % 1, w = h * .36 * (.1 + .5 * Math.floor(f * tiers) / tiers + .4 * tf);
+    box(g, x - w, y0 + r, w * 2, 2, tf > .88 ? '#c8d4e6' : r % 4 ? '#0e2a1c' : '#153824');
+  }
+  for (let i = 0; i < 34; i++) {
+    const f = .1 + rnd(i, 5) * .84, tf = (f * tiers) % 1, w = h * .36 * (.1 + .5 * Math.floor(f * tiers) / tiers + .4 * tf) * .85;
+    const lx = x + (rnd(i, 6) * 2 - 1) * w, ly = y0 + f * h * .92, c = ['#ff4a4a', '#ffd04a', '#4ab4ff', '#7aff8a', '#ff8ad8'][i % 5], on = .5 + .5 * Math.sin(t * 2.2 + i * 1.7);
+    glow(g, lx, ly, 7, c, .5 * on); box(g, lx, ly, 2, 2, on > .3 ? c : '#2a2a2a');
+  }
+  glow(g, x, y0 - 2, 22, '#ffe48a', .7 + .2 * Math.sin(t * 3)); box(g, x - 1, y0 - 7, 3, 9, '#fff0a0'); box(g, x - 4, y0 - 4, 9, 3, '#fff0a0');
+};
+const portal = (g, x, y, t, s = 11) => {
+  const w = 4 * s, h = 5 * s, x0 = Math.round(x - w / 2), y0 = y - h;
+  glow(g, x, y - h / 2, h * 1.1, '#9a4aff', .4);
+  box(g, x0, y0, w, h, '#100a1c'); box(g, x0, y0, w, 1, '#3c2c5c'); box(g, x0, y0, 1, h, '#3c2c5c');
+  for (let r = 0; r < h - 2 * s; r += 2) for (let c = 0; c < w - 2 * s; c += 2) {
+    const v = Math.sin(c * .35 + Math.sin(r * .2 + t * 2) * 2 + t * 3) * .5 + .5;
+    box(g, x0 + s + c, y0 + s + r, 2, 2, v > .75 ? '#c88aff' : v > .4 ? '#7a2ad0' : '#4a1490');
+  }
+};
+const blaze = (g, x, y, t) => {
+  glow(g, x, y + 4, 26, '#ffb030', .45);
+  for (let i = 0; i < 8; i++) { const a = t * 2.4 + i / 8 * TAU, r = 7 + (i % 2) * 3; box(g, x + Math.cos(a) * r - 1, y + 6 + (i % 2) * 5 + Math.sin(a) * 2, 2, 6, Math.sin(a) > 0 ? '#ffc040' : '#b8701a'); }
+  box(g, x - 4, y - 4, 8, 8, '#e8b030'); box(g, x - 4, y - 4, 8, 2, '#fff0a0'); box(g, x - 3, y - 1, 2, 1, '#2a1000'); box(g, x + 1, y - 1, 2, 1, '#2a1000');
+};
+const dripleaf = (g, x, y, t) => {
+  const sway = Math.round(Math.sin(t * 1.3) * 1);
+  box(g, x - 1, y - 30, 2, 30, '#3c7a28'); box(g, x, y - 30, 1, 30, '#5a9a3a');
+  for (let i = 0; i < 9; i++) box(g, x - 13 + i * 3 + sway, y - 33 + Math.abs(i - 4) * .4, 3, 3, i % 2 ? '#6ab83a' : '#5aa830');
+  box(g, x - 13 + sway, y - 34, 27, 1, '#9ad86a');
+};
+// a price in netherite, over somebody's head
+const price = (g, x, y, n, a, big) => {
+  if (a <= 0) return; const im = icon('netherite_ingot'), s = big ? 16 : 12;
+  g.save(); g.globalAlpha = a; box(g, x - s - 6, y - s / 2 - 3, s * 2 + 16, s + 6, 'rgba(10,8,14,.75)');
+  if (im) g.drawImage(im, x - s - 3, y - s / 2, s, s);
+  g.font = `700 ${big ? 15 : 11}px monospace`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = big ? '#ffd04a' : '#fff'; g.fillText(n, x + 2, y + 1); g.restore();
+};
+const say = (g, x, y, s, a = 1, c = '#fff') => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = '700 12px monospace'; g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillText(s, x + 1, y + 1); g.fillStyle = c; g.fillText(s, x, y); g.restore(); };
 
 // S: W, H the canvas; wide: text beside the scene, not over it; fx, gy: where the scene's middle and ground are; b: which beat, with fractions
 const SCENES = {
@@ -768,6 +925,135 @@ const SCENES = {
     }
     sparksUp(g, W, H, t, 22, ['#ff7a4a', '#ffb04a'], { v: .8 });
   },
+  // ── day three ──
+  cover3(g, S, t) {
+    const { W, H, wide, fx } = S, base = H * .94, tx = fx + (wide ? 20 : 0);
+    grad(g, W, H, [[0, '#03050c'], [.5, '#0b1630'], [.85, '#1c2a44'], [1, '#2a3650']]);
+    stars(g, W, H * .6, t);
+    g.drawImage(ridge(S, 'far', { y: H * .78, amp: 22, c: '#0c1426', top: '#c8d4ea', seed: 7 }), 0, 0);
+    tree(g, tx, H * (wide ? .2 : .14), base - 4, t);
+    g.drawImage(ridge(S, 'near', { y: H * .9, amp: 8, c: '#0a0f1c', top: '#e8eef8', seed: 4 }), 0, 0);
+    box(g, 0, base - 1, W, H, '#070a12');
+    const all = DAY.players.map(p => p[0]), step = wide ? 24 : 23, n = all.length;
+    for (let i = 0; i < n; i++) {
+      const px = fx + (i - (n - 1) / 2) * step;
+      if (px > -10 && px < W + 10) put(g, all[i], px, base + (i % 3) * 3 - 2, { view: 'back', dark: .68, rim: '#ffd9a0', lx: px < tx ? 1 : -1 });
+    }
+    snow(g, W, H, t, 110);
+  },
+  friends(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    if (b < 1.55) { // the portal, at night by spawn
+      const px = fx + 44;
+      grad(g, W, H, [[0, '#04060e'], [.6, '#0e1830'], [1, '#1a2640']]); stars(g, W, gy * .8, t, 90);
+      g.drawImage(ridge(S, 'n', { y: gy - 16, amp: 14, c: '#0a1120', top: '#24344e', seed: 12 }), 0, 0);
+      g.drawImage(S.keep('grass', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .05 + 3) * 1.4) * 2; box(k, x, y, 8, H, '#0a0e16'); box(k, x, y, 8, 2, '#2a4a3a'); } }), 0, 0);
+      portal(g, px, gy + 1, t);
+      for (const dx of [-32, 32]) { box(g, px + dx - 2, gy - 8, 5, 8, '#2a2a30'); box(g, px + dx - 1, gy - 7, 3, 5, '#ffb84a'); glow(g, px + dx, gy - 4, 18, '#ffb84a', .5); }
+      for (let i = 0; i < 7; i++) box(g, px - 26 + i * 9, gy - 3, 2, 2, ['#ff6a8a', '#ffd04a', '#8ab4ff'][i % 3]);
+      const beam = clamp(1 - Math.abs(b - .25) * 2.2);
+      if (beam > 0) { pillar(g, fx - 34, 0, gy, 10, '#ffe04a', beam * (.75 + .25 * Math.sin(t * 9))); glow(g, fx - 34, gy - 16, 50, '#ffe04a', .5 * beam); }
+      put(g, 'ItsSt4rdust', fx - 34, gy + 1, { a1: b > .8 ? -40 : -14, a2: 8, dark: .5, rim: '#c890ff' });
+      put(g, 'skubimurfi', fx + 4, gy + 1, { flip: 1, a1: b < .6 ? -10 : -30, a2: 8, dark: .5, rim: '#c890ff', lx: -1 });
+      if (b > 1.3) box(g, 0, 0, W, H, `rgba(150,70,255,${((b - 1.3) * 3.6).toFixed(2)})`);
+      return;
+    }
+    grad(g, W, H, [[0, '#160303'], [.5, '#3a0a08'], [gy / H, '#6a1a0c'], [1, '#6a1a0c']]);
+    g.drawImage(S.keep('roof', (k, w) => { for (let x = 0; x < w; x += 8) { const h = 12 + Math.abs(Math.sin(x * .03)) * 20 + rnd(x) * 14; box(k, x, 0, 8, h, '#120305'); box(k, x, h - 1, 8, 1, '#5a1810'); } }), 0, 0);
+    g.drawImage(S.keep('rack', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .05) * 1.4) * 2; box(k, x, y, 8, H, '#3a0c0c'); box(k, x, y, 8, 2, '#8a2a1a'); if (rnd(x) > .5) box(k, x + 2, y + 6 + rnd(x, 2) * 20, 3, 2, '#5a1414'); } }), 0, 0);
+    for (let i = 0; i < 5; i++) blaze(g, fx + 40 + i * 30 + Math.sin(t * .8 + i) * 6, gy - 52 - (i % 2) * 22 + Math.sin(t * 1.6 + i * 2) * 4, t + i);
+    const gone = b > 2.6 && b < 3.55, back = clamp((b - 3.5) * 4), sx = fx - 6;
+    if (b > 2.15 && b < 2.62) { const q = (b - 2.15) / .47, x = fx + 70 + (sx - fx - 70) * q, y = gy - 74 + (58) * q; glow(g, x, y, 22, '#ff8a2a', .8); box(g, x - 3, y - 3, 6, 6, '#ffb040'); box(g, x - 1, y - 1, 2, 2, '#fff0a0'); }
+    if (!gone && b < 3.5) put(g, 'skubimurfi', sx, gy + 1, { a1: b > 2.4 ? -100 : -30, a2: 10, l1: -8, l2: 8, dark: .45, rim: b > 2.45 ? '#ff3a2a' : '#ff8a3a' });
+    if (gone) { const q = clamp((b - 2.6) * 2); for (let i = 0; i < 22; i++) box(g, sx + (rnd(i) - .5) * 70 * q, gy - 10 - rnd(i, 2) * 50 * Math.sin(q * Math.PI) + q * 20, 2, 2, rgba(i % 3 ? '#8aff4a' : '#e8ff7a', (1 - q * .7).toFixed(2))); }
+    if (back > 0) {
+      put(g, 'ItsSt4rdust', fx - 44, gy + 1, { a1: -60, a2: 8, dark: .45, rim: '#ff8a3a', alpha: back });
+      put(g, 'skubimurfi', sx, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .45, rim: '#ff8a3a', lx: -1, alpha: back });
+      ['golden_apple', 'blaze_rod', 'combat_potion'].forEach((k, i) => { const q = (t * .45 + i / 3) % 1, im = icon(k); if (im) { g.save(); g.globalAlpha = back * Math.sin(q * Math.PI); g.drawImage(im, fx - 40 + q * 32, gy - 44 - Math.sin(q * Math.PI) * 14, 12, 12); g.restore(); } });
+    }
+    sparksUp(g, W, H, t, 40, ['#ff7a1a', '#ffb04a'], { v: 1 });
+  },
+  team(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff2c8';
+    grad(g, W, H, [[0, '#3a6ab0'], [.6, '#8ab8e0'], [gy / H, '#cfe2f0'], [1, '#cfe2f0']]);
+    glow(g, fx + 120, H * .12, 60, '#fff4c0', .6);
+    drift(g, clouds(S, 'day', { n: 9, seed: 3, y: H * .08, h: H * .25, c: 'rgba(255,255,255,.7)', top: 'rgba(255,255,255,.95)' }), W, t * 2);
+    g.drawImage(ridge(S, 'far', { y: gy - 26, amp: 16, c: '#6a96a4', top: '#a8cad0', seed: 4 }), 0, 0);
+    g.drawImage(ridge(S, 'mid', { y: gy - 8, amp: 8, c: '#3f6e44', top: '#6ea860', seed: 9 }), 0, 0);
+    g.drawImage(S.keep('grass', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .04) * 1.4) * 2; box(k, x, y, 8, H, '#5a3e28'); box(k, x, y, 8, 3, '#5fa040'); if (rnd(x) > .6) box(k, x + 3, y - 3, 1, 3, '#4a8a34'); } }), 0, 0);
+    const bx = fx - 28, ex = fx + 28;
+    put(g, 'B_WordSpamming', bx, gy + 1, { a1: b < .5 ? -40 : -14, a2: 8, dark: .28, rim });
+    put(g, 'Excavity', ex, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .28, rim, lx: -1 });
+    say(g, ex, gy - 42, '?', clamp((b - .2) * 5) * (1 - clamp((b - .8) * 5)));
+    const gear = clamp((b - .6) * 4) * (1 - clamp((b - 1.25) * 5));
+    if (gear > 0) ['diamond_chestplate', 'golden_apple'].forEach((k, i) => { const im = icon(k); if (im) { g.save(); g.globalAlpha = gear; for (const x of [bx, ex]) g.drawImage(im, x - 14 + i * 16, gy - 54 + Math.sin(t * 2 + i + x) * 2, 12, 12); g.restore(); } });
+    const pals = clamp((b - 1.15) * 5) * (1 - clamp((b - 1.85) * 5));
+    if (pals > 0) { head(g, 'ItsSt4rdust', bx - 18, gy - 58, 14, pals); head(g, 'Shido93', bx + 4, gy - 58, 14, pals);
+      if (b > 1.45) { g.save(); g.globalAlpha = pals; g.strokeStyle = '#ff3a3a'; g.lineWidth = 2; g.beginPath(); g.moveTo(bx - 20, gy - 60); g.lineTo(bx + 20, gy - 42); g.moveTo(bx + 20, gy - 60); g.lineTo(bx - 20, gy - 42); g.stroke(); g.restore(); } }
+    const call = clamp((b - 1.6) * 4);
+    if (call > 0) {
+      say(g, bx, gy - 44, '200ms', call * (1 - clamp((b - 1.95) * 4)), '#ffd04a');
+      if (b > 1.9) for (let i = 0; i < 3; i++) { const q = (t * .7 + i / 3) % 1; g.strokeStyle = rgba('#5fe08d', ((1 - q) * .7).toFixed(2)); g.lineWidth = 1; g.beginPath(); g.arc(fx, gy - 24, 6 + q * 26, 0, TAU); g.stroke(); }
+    }
+  },
+  dripleaf(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#ffd2a0';
+    grad(g, W, H, [[0, '#2c4a86'], [.5, '#8a8ab8'], [gy / H, '#f0b884'], [1, '#f0b884']]);
+    glow(g, fx - 120, gy - 30, 110, '#ffd08a', .55, 1.4);
+    drift(g, clouds(S, 'aft', { n: 8, seed: 9, y: H * .1, h: H * .22, c: 'rgba(255,220,200,.55)', top: 'rgba(255,240,220,.8)' }), W, t * 2);
+    g.drawImage(ridge(S, 'far', { y: gy - 22, amp: 14, c: '#6a6a94', top: '#c8a8b8', seed: 2 }), 0, 0);
+    g.drawImage(S.keep('moss', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .05 + 1) * 1.4) * 2; box(k, x, y, 8, H, '#3a2a22'); box(k, x, y, 8, 3, '#5a8a30'); } }), 0, 0);
+    const wz = clamp((b - .25) * 4) * (1 - clamp((b - 1.75) * 4)), bq = 1 - clamp((b - .7) * 5), wx = fx + 46;
+    dripleaf(g, wx + 24, gy + 1, t);
+    if (bq > 0) put(g, 'BQWN', fx - 72, gy + 1, { a1: -150 + Math.round(Math.sin(t * 6)) * 20, a2: 8, dark: .35, rim, alpha: bq });
+    put(g, 'ItsSt4rdust', fx - 30, gy + 1, { a1: b > 1.6 && b < 2.6 ? -150 + Math.round(Math.sin(t * 8)) * 16 : -20, a2: b > 1.6 && b < 2.6 ? -130 : 8, dark: .35, rim });
+    if (wz > 0) put(g, 'Wyzz111', wx, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .35, rim, lx: -1, alpha: wz });
+    price(g, wx, gy - 48, '64', clamp((b - .85) * 5) * wz);
+    price(g, fx - 30, gy - 48, b < 1.7 ? '4' : '8', clamp((b - 1) * 5) * (1 - clamp((b - 2.7) * 4)), b >= 1.7);
+    if (b > 2.6) say(g, wx, gy - 30 - Math.sin(t * 2) * 2, 'XD', clamp((b - 2.6) * 4), '#ff7fa8');
+  },
+  prison(g, S, t) {
+    const { W, H, fx, gy, b } = S, cx = fx + 30, hit = (t * 1.3) % 1;
+    g.drawImage(S.keep('deep', (k, w, h) => {
+      for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) { const v = 22 + rnd(x + y * 5.3) * 14; box(k, x, y, 8, 8, `rgb(${v},${v},${v + 8})`); if (rnd(x, y) > .75) box(k, x + 2, y + 3, 4, 1, 'rgba(0,0,0,.4)'); }
+      for (let x = 0; x < w; x += 8) { box(k, x, gy, 8, h, '#17171e'); box(k, x, gy, 8, 1, '#4a4a5a'); }
+      box(k, cx - 26, gy - 58, 52, 58, '#0b0b10'); // inside the cell
+    }), 0, 0);
+    glow(g, fx - 70, gy - 40, 80, '#ffa040', .45); box(g, fx - 71, gy - 40, 2, 8, '#8a5a2b'); box(g, fx - 71, gy - 43, 2, 3, '#ffe9a8');
+    const kill = (b < .45) || (b > 1.85 && b < 2.6) || (b > 4.9 && b < 5.5), struck = kill && hit < .22;
+    put(g, 'Wyzz111', cx + 4 + (struck ? 4 : 0), gy + 1, { flip: 1, a1: struck ? -60 : 30, a2: 30, dark: .5, rim: struck ? '#ff3a3a' : '#ffb35a', lx: -1, alpha: b > 5.5 && b < 6 ? 1 - clamp((b - 5.5) * 6) : 1 });
+    for (let x = cx - 24; x <= cx + 24; x += 6) box(g, x, gy - 56, 2, 56, '#8a8a96'); box(g, cx - 26, gy - 58, 52, 2, '#6a6a76'); box(g, cx - 26, gy - 30, 52, 1, '#6a6a76');
+    const sd = clamp((b - 2.7) * 4), gd = clamp((b - 3.05) * 4) * (1 - clamp((b - 5.8) * 4)), tf = clamp((b - 4.6) * 4);
+    if (gd < 1) put(g, 'GoofyIsHere_', cx - 42 + (kill && hit < .22 ? 6 : 0), gy + 1, { a1: kill && hit < .22 ? -120 : -50, a2: 12, l1: -12, l2: 12, item: 'diamond_sword', rot: gd * 1.4, dark: .45, rim: b > 2.9 && b < 3.3 && hit < .3 ? '#ff3a3a' : '#ffb35a', alpha: 1 - gd });
+    if (b > 5.8) put(g, 'GoofyIsHere_', cx - 64, gy + 1, { a1: -14, a2: 8, dark: .45, rim: '#ffb35a', alpha: clamp((b - 5.8) * 4) });
+    if (sd > 0 && b < 4.4) put(g, 'ItsSt4rdust', cx - 78 + sd * 14, gy + 1, { a1: b > 2.9 && b < 3.3 && hit < .3 ? -120 : -50, a2: 12, l1: -12, l2: 12, item: 'starsteel_sword', dark: .45, rim: '#ffb35a', alpha: sd * (1 - clamp((b - 4) * 3)) });
+    if (tf > 0) put(g, 'TofuuqMC', cx - 40 + (b > 4.9 && b < 5.5 && hit < .22 ? 6 : 0), gy + 1, { a1: b > 4.9 && b < 5.5 && hit < .22 ? -120 : -40, a2: 12, l1: -12, l2: 12, item: 'diamond_sword', dark: .45, rim: '#ffb35a', alpha: tf });
+    // Wyzz111's deaths so far
+    const n = b < .3 ? 0 : b < 1.95 ? 1 : b < 2.2 ? 2 : b < 2.45 ? 3 : b < 4.55 ? 4 : b < 5 ? 5 : b < 5.25 ? 6 : 7, a = clamp((b + .2) * 3);
+    for (let i = 0; i < 7; i++) { const x = fx - 70 + i * 22, y = Math.round(H * .07); head(g, 'Wyzz111', x, y, 16, a * (i < n ? 1 : .2)); if (i < n) box(g, x - 2, y + 7, 20, 2, rgba('#ff4a3a', (a * .9).toFixed(2))); }
+  },
+  first(g, S, t) {
+    const { W, H, fx, gy, b } = S, fg = fx + 6, rim = '#ffd9a0';
+    grad(g, W, H, [[0, '#04060e'], [.6, '#0e1830'], [1, '#1a2640']]); stars(g, W, gy * .8, t, 90);
+    tree(g, fx + (S.wide ? 78 : -110), gy - (S.wide ? 96 : 120), gy + 1, t);
+    g.drawImage(S.keep('snowfield', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .045 + 2) * 1.4) * 2; box(k, x, y, 8, H, '#0c111c'); box(k, x, y, 8, 2, '#dfe8f6'); } }), 0, 0);
+    const wall = b < .45, boom = clamp((b - 2.15) * 4), down = b > 2.25 && b < 2.75, mace = clamp((b - 2.7) * 4) * (1 - clamp((b - 3.75) * 4)), hut = clamp((b - 3.7) * 3);
+    if (hut > 0) { // something to laugh at
+      g.save(); g.globalAlpha = hut; const hx = fg + 30;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4 - (r === 3 ? 1 : 0); c++) box(g, hx + c * 8 + (r % 2) * 2, gy - 8 - r * 8, 8, 8, ['#6a4a2a', '#7a5434', '#5a3e22'][(r + c) % 3]);
+      box(g, hx + 10, gy - 14, 5, 13, '#3a2414'); box(g, hx + 4, gy - 26, 3, 3, '#fff'); box(g, hx + 20, gy - 26, 3, 3, '#fff'); box(g, hx + 6, gy - 20, 14, 2, '#fff'); box(g, hx + 4, gy - 22, 2, 2, '#fff'); box(g, hx + 20, gy - 22, 2, 2, '#fff');
+      g.restore();
+    }
+    if (!down) put(g, 'fragganox', fg, gy + 1, { view: mace > .3 ? 'back' : 'side', flip: mace > .3 ? 0 : 1, a1: wall ? -150 + Math.round(Math.sin(t * 10)) * 20 : -14, a2: 8, dark: .5, rim: wall && Math.sin(t * 12) > 0 ? '#ff3a3a' : rim, lx: -1, alpha: b > 2.75 ? clamp((b - 2.75) * 5) : 1 });
+    if (wall) for (let i = 0; i < 2; i++) box(g, fg - 8, gy - 34 - i * 0, 16, 16, i ? '#6a6a72' : '#7a7a84');
+    const st = clamp((b - .3) * 4) * (1 - clamp((b - 2) * 4));
+    if (st > 0) put(g, 'ItsSt4rdust', fx - 40, gy + 1, { a1: b < 1 ? -60 : -30, a2: 8, item: b > .55 && b < 1 ? 'starsteel_sword' : null, dark: .5, rim, alpha: st });
+    if (b > 1 && b < 2) ['diamond_chestplate', 'iron_sword', 'golden_apple'].forEach((k, i) => { const q = (t * .45 + i / 3) % 1, im = icon(k); if (im) { g.save(); g.globalAlpha = Math.sin(q * Math.PI) * clamp((b - 1) * 4) * (1 - clamp((b - 1.75) * 4)); g.drawImage(im, fx - 36 + q * 38, gy - 44 - Math.sin(q * Math.PI) * 14, 12, 12); g.restore(); } });
+    if (boom < 1 && b > 1.6) { const q = clamp((b - 1.6) * 2); creeper(g, fg + 60 - q * 46, gy + 1, q, b > 2 && Math.sin(t * 18) > 0); }
+    if (boom > 0 && boom < 1) { glow(g, fg + 14, gy - 14, 70, '#fff0c0', .9 * (1 - boom)); for (let i = 0; i < 24; i++) box(g, fg + 14 + (rnd(i) - .5) * 110 * boom, gy - 10 - rnd(i, 2) * 50 * Math.sin(boom * Math.PI), 3, 3, i % 2 ? '#3a3a3a' : '#6a4a2a'); }
+    if (mace > 0) { const im = icon('mace'); glow(g, fg + 40, H * .16, 46, '#ff3a3a', .6 * mace); if (im) { g.save(); g.globalAlpha = mace; g.translate(fg + 40, H * .16 + Math.sin(t * 2) * 2); g.rotate(Math.sin(t) * .15); g.drawImage(im, -14, -14, 28, 28); g.restore(); } }
+    snow(g, W, H, t, 70);
+  },
 };
 
 // ── Running it ───────────────────────────────────────────────────────────────
@@ -819,7 +1105,7 @@ export function mountJournal(root, { loadSkin, reduceMotion }) {
   root.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) document.getElementById(b.dataset.go)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); });
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: innerWidth < 900 ? '-48% 0px -5% 0px' : '-22% 0px -22% 0px' });
   root.querySelectorAll('.jr-txt').forEach(x => io.observe(x));
-  ['mace', 'golden_apple', 'diamond_sword', 'iron_sword', 'starsteel_sword', 'diamond_pickaxe', 'totem_of_undying', ...VAULTS.map(v => `gems/${v[0]}`)].forEach(icon);
+  ['mace', 'golden_apple', 'diamond_sword', 'iron_sword', 'starsteel_sword', 'diamond_pickaxe', 'totem_of_undying', 'netherite_ingot', 'blaze_rod', 'combat_potion', 'diamond_chestplate', ...VAULTS.map(v => `gems/${v[0]}`)].forEach(icon);
   DAY.players.forEach(async ([n]) => {
     const skin = await loadSkin(n);
     if (!skin || !live) return;
