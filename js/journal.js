@@ -372,7 +372,6 @@ const DAY4 = {
                 '20:38: "You dreamed of a fire last night. So did everyone else." E alle 23:12: "For a moment every animal stopped and looked the same way."',
                 '20:38: "You dreamed of a fire last night. So did everyone else." А в 23:12: "For a moment every animal stopped and looked the same way."'),
         say: [['fragganox', 'random shi happens too?'], ['ItsSt4rdust', 'yeah']] },
-      { text: L('It isn\'t random. HATE is halfway there.', 'Non è un caso. HATE è a metà strada.', 'Это не случайность. HATE уже на полпути.') },
     ] },
     { id: 'waffles', time: '17:04', title: L('Eight hundred blocks', 'Ottocento blocchi', 'Восемьсот блоков'), beats: [
       { text: L('17:04. Waffles_and_Dogs joins for the first time.', '17:04. Waffles_and_Dogs entra per la prima volta.', '17:04. Waffles_and_Dogs заходит впервые.'),
@@ -1280,8 +1279,6 @@ const SCENES = {
     if (pigs > 0) for (let i = 0; i < 4; i++) { const x = fx - 70 + i * 34, y = gy + 1; g.save(); g.globalAlpha = pigs; box(g, x - 7, y - 8, 12, 6, '#d88a8a'); box(g, x + 5, y - 10, 6, 6, '#e8a0a0'); box(g, x + 10, y - 8, 2, 2, '#a85a5a'); box(g, x - 6, y - 2, 2, 2, '#b87070'); box(g, x + 2, y - 2, 2, 2, '#b87070'); g.restore(); }
     const ppl = clamp((b - .6) * 4) * (1 - clamp((b - 2.9) * 4));
     [['LuckyFirstGold', -40], ['ItsSt4rdust', 0], ['Excavity', 40]].forEach(([n, dx], i) => { if (ppl > 0) put(g, n, fx + dx, gy + 1, { flip: i === 2 ? 1 : 0, a1: -14, a2: 8, lean: b < 1.6 ? 6 : 0, dark: .55, rim: '#ff9a5a', lx: i === 2 ? -1 : 1, alpha: ppl }); });
-    const half = clamp((b - 3.6) * 3);
-    if (half > 0) { const w = W * .5 * half, p = .6 + .4 * Math.sin(t * 2.4); glow(g, w, gy + 2, 40, '#ff2a1a', .5 * p); box(g, 0, gy + 1, w, 2, rgba('#ff3a2a', p)); box(g, 0, gy + 3, w, 1, rgba('#ffb060', .6 * p)); }
   },
   waffles(g, S, t) {
     const { W, H, fx, gy, b } = S, wx = fx - 6;
