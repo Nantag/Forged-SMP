@@ -360,6 +360,20 @@ const DAY4 = {
                 'Полдень. B_WordSpamming просит показать базу Excavity.'),
         say: [['B_WordSpamming', 'may I go to your base?'], ['Excavity', 'nah sorry, id like to keep it private since im working on something'], ['B_WordSpamming', 'do you have enough slime for atleast one block of slime?'], ['Excavity', 'nope ,no slime']] },
     ] },
+    { id: 'warm', time: '15:58', title: L('It has never been warm', 'Non è mai stato caldo', 'Никогда не было тепло'), beats: [
+      { text: L('15:58. A line in chat that no player wrote: "The ground is warm this morning. It has never been warm."',
+                '15:58. Una riga in chat che nessun giocatore ha scritto: "The ground is warm this morning. It has never been warm."',
+                '15:58. Строка в чате, которую не писал ни один игрок: "The ground is warm this morning. It has never been warm."') },
+      { text: L('16:44. The same line again. This time people notice.', '16:44. Di nuovo la stessa riga. Stavolta qualcuno se ne accorge.', '16:44. Та же строка ещё раз. На этот раз её замечают.'),
+        say: [['ItsSt4rdust', 'did a massage pop up for u guys also?'], ['Excavity', 'ye'], ['LuckyFirstGold', 'yes']] },
+      { text: L('18:58: "The stars were one short tonight."', '18:58: "The stars were one short tonight."', '18:58: "The stars were one short tonight."'),
+        say: [['ItsSt4rdust', 'what?']] },
+      { text: L('20:38: "You dreamed of a fire last night. So did everyone else." And at 23:12: "For a moment every animal stopped and looked the same way."',
+                '20:38: "You dreamed of a fire last night. So did everyone else." E alle 23:12: "For a moment every animal stopped and looked the same way."',
+                '20:38: "You dreamed of a fire last night. So did everyone else." А в 23:12: "For a moment every animal stopped and looked the same way."'),
+        say: [['fragganox', 'random shi happens too?'], ['ItsSt4rdust', 'yeah']] },
+      { text: L('It isn\'t random. HATE is halfway there.', 'Non è un caso. HATE è a metà strada.', 'Это не случайность. HATE уже на полпути.') },
+    ] },
     { id: 'waffles', time: '17:04', title: L('Eight hundred blocks', 'Ottocento blocchi', 'Восемьсот блоков'), beats: [
       { text: L('17:04. Waffles_and_Dogs joins for the first time.', '17:04. Waffles_and_Dogs entra per la prima volta.', '17:04. Waffles_and_Dogs заходит впервые.'),
         say: [['Waffles_and_Dogs', 'yo guys'], ['Waffles_and_Dogs', 'bruh i spawned like 800 blocks away from spawn'], ['ItsSt4rdust', 'lol']] },
@@ -395,16 +409,16 @@ const DAY4 = {
         say: [['keibongo', 'venite gruppo vc'], ['MikyTiratore', 'tra 10 min, vado a farmi la doccia'], ['MikyTiratore', 'dove spawn'], ['keibongo', 'fai /spawn'], ['MikyTiratore', 'okiiiiiii'], ['MikyTiratore', 'non ti sento se stai parlando'], ['keibongo', 'bruhhhhhhhhhhhhhhhh']] },
     ] },
     { id: 'gauntlet', time: '20:00', title: L('The Gauntlet', 'Il Gauntlet', 'Gauntlet'), beats: [
-      { text: L('20:00. The Gauntlet opens: six rounds, from the Midway to the Purge, and nothing anyone carries can be lost. Seven players join in two minutes.',
-                '20:00. Si apre il Gauntlet: sei round, dal Midway alla Purge, e niente di quello che si porta dietro può andare perso. In due minuti entrano sette giocatori.',
-                '20:00. Открывается Gauntlet: шесть раундов, от Midway до Purge, и ничего из того, что при себе, потерять нельзя. За две минуты заходят семь игроков.'),
+      { text: L('20:00. The Gauntlet opens: six rounds, from the Midway to the Purge, and nothing anyone carries can be lost. Eight are in when it starts.',
+                '20:00. Si apre il Gauntlet: sei round, dal Midway alla Purge, e niente di quello che si porta dietro può andare perso. Quando comincia, dentro sono in otto.',
+                '20:00. Открывается Gauntlet: шесть раундов, от Midway до Purge, и ничего из того, что при себе, потерять нельзя. К старту внутри восемь человек.'),
         say: [['ItsSt4rdust', 'shido is goin to loose it, can he enter later?']] },
       { text: L('20:14. Shido93 arrives, twelve minutes after the start, and asks to be let in: eight times with the same sentence, a few more without it.',
                 '20:14. Arriva Shido93, dodici minuti dopo l\'inizio, e chiede di entrare: otto volte con la stessa frase, qualcuna in più senza.',
                 '20:14. Появляется Shido93 — через двенадцать минут после начала — и просит пустить: восемь раз одной и той же фразой и ещё несколько раз без неё.'),
         say: [['Shido93', 'tp'], ['Shido93', 'pls'], ['Shido93', 'nantag tp i just wanna play for fun'], ['Shido93', 'pls'], ['Shido93', 'im looking stardust stream it looks fun'], ['ItsSt4rdust', 'dai bro tippalo']] },
       { text: L('Inside, GoofyIsHere_\'s connection gives out nine times in ten minutes.', 'Dentro, la connessione di GoofyIsHere_ salta nove volte in dieci minuti.', 'Внутри соединение GoofyIsHere_ обрывается девять раз за десять минут.') },
-      { text: L('20:23. Excavity wins, with 151 points: six more than second place.', '20:23. Vince Excavity, con 151 punti: sei più del secondo.', '20:23. Побеждает Excavity со 151 очком — на шесть больше, чем у второго места.'),
+      { text: L('20:23. Excavity wins with 151 points. nantag is second with 145, ukingl_isback third with 133.', '20:23. Vince Excavity con 151 punti. Al secondo posto nantag con 145, al terzo ukingl_isback con 133.', '20:23. Побеждает Excavity со 151 очком. На втором месте nantag со 145, на третьем ukingl_isback со 133.'),
         say: [['Excavity', 'GG'], ['ItsSt4rdust', 'gg'], ['keibongo', 'gg']] },
       { text: L('Then the crates. GoofyIsHere_\'s Epic Crate holds a Starsteel Sword, TofuuqMC\'s five Starsteel Ingots, ukingl_isback\'s a Wifi Portal.',
                 'Poi le casse. Nella Epic Crate di GoofyIsHere_ c\'è una Starsteel Sword, in quella di TofuuqMC cinque Starsteel Ingot, in quella di ukingl_isback un Wifi Portal.',
@@ -438,9 +452,10 @@ const DAY4 = {
     ['Waffles_and_Dogs', .2, [1036.1], []], ['Excavity', 13.8, [], []], ['ItsSt4rdust', 8.2, [], []], ['ukingl_isback', 6.2, [], []],
     ['keibongo', 2.2, [], []], ['TofuuqMC', 2.2, [], []], ['Shido93', 1, [], []], ['B_WordSpamming', .4, [], []], ['Wyzz111', 0, [], []],
   ],
+  cast: ['nantag'], // in a scene, not in the count
   countLead: L('The whole day. No player kills another: the six deaths go to the void (twice), a skeleton, a wall, the Gauntlet and a bot.', 'Tutta la giornata. Nessun giocatore ne uccide un altro: le sei morti sono del vuoto (due), di uno scheletro, di un muro, del Gauntlet e di un bot.', 'Весь день. Ни один игрок не убивает другого: шесть смертей — это пустота (дважды), скелет, стена, Gauntlet и бот.'),
   end: L('Midnight. ItsSt4rdust is still at the forge.', 'Mezzanotte. ItsSt4rdust è ancora alla forgia.', 'Полночь. ItsSt4rdust всё ещё у кузницы.'),
-  source: L('Taken from the server\'s own Chronicle and log, for the whole day. Chat lines are the players\' words; some lines between them are left out. Staff and their tests are left out of the story and the count.', 'Tratto dal Chronicle e dal log del server, per tutta la giornata. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Lo staff e i suoi test sono fuori dal racconto e dal conto.', 'По записям Chronicle и логу самого сервера, за весь день. Реплики — слова игроков, часть строк между ними опущена. Администрация и её тесты не входят ни в рассказ, ни в итог.'),
+  source: L('Taken from the server\'s own Chronicle and log, for the whole day. Chat lines are the players\' words; some lines between them are left out. Staff tests are left out of the story, and staff out of the count.', 'Tratto dal Chronicle e dal log del server, per tutta la giornata. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. I test dello staff sono fuori dal racconto, e lo staff è fuori dal conto.', 'По записям Chronicle и логу самого сервера, за весь день. Реплики — слова игроков, часть строк между ними опущена. Тесты администрации не входят в рассказ, а сама администрация — в итог.'),
 };
 const DAYS = [DAY1, DAY2, DAY3, DAY4], LATEST = DAYS[DAYS.length - 1];
 let DAY = LATEST; // the one being read: #/journal is the latest, #/journal/1 the first
@@ -1250,6 +1265,24 @@ const SCENES = {
     const sl = clamp((b - 3.3) * 4);
     if (sl > 0) { g.save(); g.globalAlpha = sl; box(g, fx - 6, H * .14, 14, 14, '#6ac050'); box(g, fx - 3, H * .14 + 3, 8, 8, '#8ae070'); g.strokeStyle = '#ff3a3a'; g.lineWidth = 2; g.beginPath(); g.moveTo(fx - 9, H * .14 - 3); g.lineTo(fx + 11, H * .14 + 17); g.stroke(); g.restore(); }
   },
+  warm(g, S, t) {
+    const { W, H, fx, gy, b } = S, heat = .3 + .2 * Math.sin(t * 1.4);
+    grad(g, W, H, [[0, '#05060c'], [.6, '#141228'], [gy / H, '#2a1814'], [1, '#2a1814']]);
+    stars(g, W, gy * .8, t, 90);
+    const fire = clamp((b - 2.6) * 4) * (1 - clamp((b - 3.7) * 4));
+    if (fire > 0) glow(g, fx + 60, gy - 6, 160, '#ff6a1a', .45 * fire, 2);
+    g.drawImage(ridge(S, 'far', { y: gy - 18, amp: 12, c: '#120c14', top: '#3a2420', seed: 17 }), 0, 0);
+    g.drawImage(S.keep('earth', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .05 + 5) * 1.4) * 2; box(k, x, y, 8, H, '#1a1210'); box(k, x, y, 8, 2, '#3a5a2a'); } }), 0, 0);
+    for (let i = 0; i < 9; i++) { const x = rnd(i, 21) * W, y = gy + 8 + rnd(i, 22) * (H - gy - 12); glow(g, x, y, 16, '#ff7a2a', heat * .6); box(g, x - 4, y, 8 + rnd(i, 23) * 8, 1, rgba('#ffb060', heat)); }
+    const star = clamp((b - 1.6) * 4) * (1 - clamp((b - 2.7) * 4)), sx = fx + 40, sy = Math.round(H * .16);
+    if (star > 0) { g.save(); g.globalAlpha = star; g.strokeStyle = 'rgba(200,210,255,.5)'; g.setLineDash([2, 2]); g.beginPath(); g.arc(sx, sy, 6, 0, TAU); g.stroke(); g.restore(); }
+    const pigs = clamp((b - 3) * 4) * (1 - clamp((b - 3.8) * 4));
+    if (pigs > 0) for (let i = 0; i < 4; i++) { const x = fx - 70 + i * 34, y = gy + 1; g.save(); g.globalAlpha = pigs; box(g, x - 7, y - 8, 12, 6, '#d88a8a'); box(g, x + 5, y - 10, 6, 6, '#e8a0a0'); box(g, x + 10, y - 8, 2, 2, '#a85a5a'); box(g, x - 6, y - 2, 2, 2, '#b87070'); box(g, x + 2, y - 2, 2, 2, '#b87070'); g.restore(); }
+    const ppl = clamp((b - .6) * 4) * (1 - clamp((b - 2.9) * 4));
+    [['LuckyFirstGold', -40], ['ItsSt4rdust', 0], ['Excavity', 40]].forEach(([n, dx], i) => { if (ppl > 0) put(g, n, fx + dx, gy + 1, { flip: i === 2 ? 1 : 0, a1: -14, a2: 8, lean: b < 1.6 ? 6 : 0, dark: .55, rim: '#ff9a5a', lx: i === 2 ? -1 : 1, alpha: ppl }); });
+    const half = clamp((b - 3.6) * 3);
+    if (half > 0) { const w = W * .5 * half, p = .6 + .4 * Math.sin(t * 2.4); glow(g, w, gy + 2, 40, '#ff2a1a', .5 * p); box(g, 0, gy + 1, w, 2, rgba('#ff3a2a', p)); box(g, 0, gy + 3, w, 1, rgba('#ffb060', .6 * p)); }
+  },
   waffles(g, S, t) {
     const { W, H, fx, gy, b } = S, wx = fx - 6;
     grad(g, W, H, [[0, '#1c1a3a'], [.45, '#6a4a6a'], [gy / H, '#e88a5a'], [1, '#e88a5a']]);
@@ -1332,13 +1365,16 @@ const SCENES = {
     const names = ['ukingl_isback', 'GoofyIsHere_', 'Excavity', 'ItsSt4rdust', 'TofuuqMC', 'keibongo', 'MikyTiratore'], won = b > 2.6, cr = clamp((b - 3.6) * 4);
     names.forEach((n, i) => {
       const x = cx + (i - 3) * 19 + (i > 2 ? 4 : -4), goofy = n === 'GoofyIsHere_' && b > 1.6 && b < 2.6;
-      if (won && n === 'Excavity') return;
+      if (won && (n === 'Excavity' || n === 'ukingl_isback')) return;
       put(g, n, x, gy + 10, { view: 'front', a1: won ? -150 + Math.round(Math.sin(t * 6 + i)) * 20 : 0, dark: .5, rim, alpha: goofy ? (Math.sin(t * 9) > .2 ? 1 : .15) : 1, size: .85 });
     });
     if (won) { // the podium
-      const px = cx, py = gy - 20; box(g, px - 12, py, 24, 20, '#c8a040'); box(g, px - 12, py, 24, 1, '#ffe08a'); say(g, px, py + 14, '1', 1, '#3a2a08');
-      glow(g, px, py - 24, 40, '#ffe06a', .5); put(g, 'Excavity', px, py + 1, { view: 'front', a1: -170, a2: 170, dark: .35, rim: '#ffe08a' });
-      say(g, px, py - 46, '151', 1, '#ffe08a');
+      glow(g, cx, gy - 44, 40, '#ffe06a', .5);
+      for (const [n, dx, h, c, pts, k] of [['nantag', -24, 13, '#b8bcc8', '145', '2'], ['ukingl_isback', 24, 8, '#c8844a', '133', '3'], ['Excavity', 0, 20, '#c8a040', '151', '1']]) {
+        const px = cx + dx, py = gy - h; box(g, px - 12, py, 24, h, c); box(g, px - 12, py, 24, 1, '#fff2c0'); say(g, px, py + Math.min(14, h - 2), k, 1, '#2a1a08');
+        put(g, n, px, py + 1, { view: 'front', a1: k === '1' ? -170 : -20, a2: k === '1' ? 170 : 20, dark: .35, rim: '#ffe08a' });
+        say(g, px, py - 40, pts, 1, k === '1' ? '#ffe08a' : '#fff');
+      }
     }
     if (b > .8 && b < 2.2) { // outside, asking
       const a = clamp((b - .8) * 4) * (1 - clamp((b - 1.9) * 4)), sx = cx + (S.wide ? 72 : 64);
@@ -1439,11 +1475,11 @@ export function mountJournal(root, { loadSkin, reduceMotion }) {
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: innerWidth < 900 ? '-48% 0px -5% 0px' : '-22% 0px -22% 0px' });
   root.querySelectorAll('.jr-txt').forEach(x => io.observe(x));
   ['mace', 'golden_apple', 'diamond_sword', 'iron_sword', 'starsteel_sword', 'diamond_pickaxe', 'totem_of_undying', 'netherite_ingot', 'blaze_rod', 'combat_potion', 'diamond_chestplate', 'anvil', 'diamond_block', 'spyglass', 'chest', 'starsteel_ingot', 'ender_eye', 'netherite_ingot', ...VAULTS.map(v => `gems/${v[0]}`)].forEach(icon);
-  DAY.players.forEach(async ([n]) => {
+  [...DAY.players, ...(DAY.cast || []).map(n => [n])].forEach(async ([n]) => {
     const skin = await loadSkin(n);
     if (!skin || !live) return;
     const head = root.querySelector(`[data-head="${n}"]`), h = skin.legacy ? 24 : 56;
-    head.style.cssText = `background-image:url("${skin.url}"),url("${skin.url}");background-size:800% ${skin.legacy ? 400 : 800}%;background-position:${4000 / 56}% ${800 / h}%,${800 / 56}% ${800 / h}%`;
+    if (head) head.style.cssText = `background-image:url("${skin.url}"),url("${skin.url}");background-size:800% ${skin.legacy ? 400 : 800}%;background-position:${4000 / 56}% ${800 / h}%,${800 / 56}% ${800 / h}%`;
     if (skinImg[n]) return;
     const img = new Image(); img.crossOrigin = 'anonymous'; img.src = skin.url;
     try { await img.decode(); skinImg[n] = img; sprites = new Map(); dirty = true; } catch { /* stays a plain figure */ }
