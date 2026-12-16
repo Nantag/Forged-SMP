@@ -372,10 +372,10 @@ const DAY4 = {
                 'Через пять минут GoofyIsHere_ находит кое-что на спавне. Waffles_and_Dogs сегодня больше не заходит.'),
         say: [['GoofyIsHere_', 'I JUST FOUND WAFFLESS HEAD IN SPAWN LMAO'], ['ItsSt4rdust', 'he rage quitted 2 min ago'], ['GoofyIsHere_', 'i thought he never joined lmao']] },
     ] },
-    { id: 'bounty', time: '18:15', title: L('Twenty-five stacks', 'Venticinque stack', 'Двадцать пять стаков'), beats: [
+    { id: 'bounty', time: '18:15', title: L('Twenty-five stacks (not really)', 'Venticinque stack (più o meno)', 'Двадцать пять стаков (не совсем)'), beats: [
       { text: L('18:15. Wyzz111 is back, for eighty seconds.', '18:15. Wyzz111 torna, per ottanta secondi.', '18:15. Wyzz111 возвращается — на восемьдесят секунд.'),
         say: [['Wyzz111', 'what is this base dude'], ['GoofyIsHere_', 'a prison'], ['GoofyIsHere_', 'lmao'], ['Wyzz111', 'u serious']] },
-      { text: L('18:48. LuckyFirstGold puts a bounty on ItsSt4rdust.', '18:48. LuckyFirstGold mette una taglia su ItsSt4rdust.', '18:48. LuckyFirstGold назначает награду за голову ItsSt4rdust.'),
+      { text: L('18:48. LuckyFirstGold puts a bounty on ItsSt4rdust, then describes it in chat. The real one is a good deal smaller.', '18:48. LuckyFirstGold mette una taglia su ItsSt4rdust, poi la descrive in chat. Quella vera è parecchio più piccola.', '18:48. LuckyFirstGold назначает награду за голову ItsSt4rdust и расписывает её в чате. Настоящая — куда скромнее.'),
         say: [['LuckyFirstGold', 'Stardust, I’ve put a lot of valuable things on your head (25 stacks of diamonds)'], ['LuckyFirstGold', 'use /bounty list'], ['ItsSt4rdust', 'yeah I see']] },
       { text: L('GoofyIsHere_ has something to add.', 'GoofyIsHere_ ha qualcosa da aggiungere.', 'GoofyIsHere_ есть что добавить.'),
         say: [['GoofyIsHere_', 'nah u blind asf'], ['GoofyIsHere_', 'u cant even see a future'], ['ItsSt4rdust', ':/'], ['GoofyIsHere_', 'yo mb bru it was my fingers not me'], ['GoofyIsHere_', 'they typed too fast']] },
@@ -1288,7 +1288,8 @@ const SCENES = {
     const gone = b > 3.45, back = clamp((b - .4) * 4);
     if (!gone) put(g, 'ItsSt4rdust', sx, gy + 1, { view: b > 3.05 ? 'back' : 'side', a1: b > 3.05 ? -20 : -14, a2: 8, dark: .5, rim, alpha: back });
     else { const q = clamp((b - 3.45) * 3); for (let i = 0; i < 14; i++) box(g, sx + (rnd(i) - .5) * 20, gy - 4 - rnd(i, 2) * 30 - q * 20, 1, 1, rgba('#c9a6ff', (1 - q).toFixed(2))); }
-    tag(g, sx, gy - 54 + Math.sin(t * 2) * 2, 'diamond_block', '×25 stacks', clamp((b - .85) * 4) * (gone ? .5 : 1), '#8ff0ff');
+    tag(g, sx, gy - 54 + Math.sin(t * 2) * 2, 'diamond', b < 1.5 ? '×25 stacks' : '×25 stacks?', clamp((b - .85) * 4) * (gone ? .5 : 1), '#8ff0ff');
+    if (b > 1.25) { const a = clamp((b - 1.25) * 4) * (gone ? .5 : 1); g.save(); g.globalAlpha = a; g.strokeStyle = '#ff5a52'; g.lineWidth = 2; g.beginPath(); g.moveTo(sx - 4, gy - 54); g.lineTo(sx + 40, gy - 54); g.stroke(); g.restore(); }
     if (b > 1.6 && b < 2.6) { const a = clamp((b - 1.7) * 4) * (1 - clamp((b - 2.4) * 5)); put(g, 'GoofyIsHere_', sx - 40, gy + 1, { a1: -50 + Math.round(Math.sin(t * 8)) * 16, a2: 8, dark: .5, rim, alpha: a }); say(g, sx - 40, gy - 44, 'lol', a, '#ff9ad2'); }
     const spy = clamp((b - 2.6) * 4);
     if (spy > 0) { // up the tree
