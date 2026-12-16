@@ -1,0 +1,92 @@
+/* ── The Extreme God Suprime Gem (js/supreme.js): the secret page #/supreme and the 1-in-20 meme on the Gems page ── */
+
+/* everything rainbow: a hue gradient sliding through the text */
+@keyframes sg-slide { to { background-position: 200% 0; } }
+@keyframes sg-hue { to { filter: hue-rotate(360deg); } }
+@keyframes sg-spin { to { rotate: 360deg; } }
+@keyframes sg-bob { 50% { translate: 0 -10px; } }
+@keyframes sg-punch { 30% { scale: 1.18; } 60% { scale: .94; } }
+.sg-rgb, .sg-rgb-all :is(dt, dd, li, kbd) {
+  background: linear-gradient(90deg, #ff5f5f, #ffb04a, #fff36a, #5fe36a, #35f2e0, #6aa8ff, #b56cff, #ff6fd0, #ff5f5f) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sg-slide 3s linear infinite;
+}
+.sg-rgb-all kbd { border-color: #ff6fd0; }
+.sg-rgb-box, .sg-card { border: 2px solid #ff5f5f; animation: sg-hue 2.4s linear infinite; }
+.sg-card { box-shadow: 0 0 26px rgba(255,95,95,.35), inset 0 0 30px rgba(255,95,95,.08); }
+.sg-card:hover, .sg-card:target { border-color: #ff5f5f; box-shadow: 0 0 40px rgba(255,95,95,.55); }
+
+/* the badge with the whole rarity on it: as long as it is */
+.sg-rarity { display: inline; border-color: #ff5f5f; line-height: 1.9; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.shelf-label b.sg-rgb { text-transform: none; letter-spacing: .04em; font-size: .7rem; line-height: 1.5; }
+.sg-more { display: inline-block; margin-top: .6rem; font: 700 .85rem var(--mono); }
+
+/* the 32-frame texture as a sprite strip (the secret page blends its frames on a canvas instead) */
+@keyframes sg-frames { to { background-position-y: calc(var(--s) * -32); } }
+.sg-sprite {
+  --s: 64px; display: inline-block; flex-shrink: 0; vertical-align: middle; width: var(--s); height: var(--s);
+  background: url(../img/gems/supreme.png?v=1) 0 0 / var(--s) calc(var(--s) * 32) no-repeat;
+  image-rendering: pixelated; animation: sg-frames 1.6s steps(32) infinite;
+  filter: drop-shadow(0 0 12px rgba(255,111,208,.6));
+}
+.shelf-gem .sg-sprite { animation: sg-frames 1.6s steps(32) infinite, gem-bob 3.2s ease-in-out infinite; }
+
+/* ── the secret page ── */
+.sg { position: relative; max-width: 820px; margin: 0 auto; padding: 1.5rem 0 3rem; text-align: center; isolation: isolate; }
+.sg-rays {
+  --w: min(1400px, 100vw); position: absolute; left: 50%; top: 210px; width: var(--w); height: var(--w); translate: -50% -50%; z-index: -1; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.07) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 55%); mask: radial-gradient(circle, #000 10%, transparent 55%);
+  animation: sg-spin 40s linear infinite;
+}
+.sg-stage { position: relative; width: 300px; height: 300px; margin: .6rem auto 0; display: grid; place-items: center; }
+.sg-halo {
+  position: absolute; inset: 20px; border-radius: 50%; filter: blur(34px); opacity: .55;
+  background: conic-gradient(#ff5f5f, #ffb04a, #fff36a, #5fe36a, #35f2e0, #6aa8ff, #b56cff, #ff6fd0, #ff5f5f);
+  animation: sg-spin 4s linear infinite;
+}
+.sg-gem { position: relative; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; animation: sg-bob 3.2s ease-in-out infinite; }
+.sg-gem canvas { width: 256px; height: 256px; image-rendering: pixelated; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+.sg-gem.punch canvas { animation: sg-punch .35s ease-out; }
+.sg-gem:focus-visible { outline: 2px dashed #fff; outline-offset: 6px; border-radius: 12px; }
+.sg-shadow { position: absolute; bottom: 4px; width: 140px; height: 18px; border-radius: 50%; background: rgba(0,0,0,.55); filter: blur(6px); }
+.sg-name { font: 700 clamp(1.7rem, 5vw, 2.8rem)/1.15 var(--display); margin: .4rem 0 .6rem; animation: sg-hue 3s linear infinite; text-shadow: 0 0 22px rgba(255,255,255,.25); }
+.sg-lead { margin: 0 auto 2rem; max-width: 560px; }
+
+/* the in-game tooltip */
+.sg-tip {
+  display: inline-block; text-align: left; max-width: 100%; overflow-x: auto; margin: 0 auto 2.2rem; padding: .55rem .8rem .6rem;
+  background: rgba(16,0,16,.94); border: 2px solid #25015b; outline: 2px solid rgba(16,0,16,.94);
+  box-shadow: inset 0 0 0 2px #5000ff40; font: 15px/1.45 var(--mono); text-shadow: 2px 2px 0 rgba(0,0,0,.6); white-space: nowrap;
+}
+.sg-tip p { margin: 0; }
+.sg-tip p:not(.g) { animation: sg-hue 3s linear infinite; }
+.sg-tip .sg-tip-name { font-weight: 700; margin-bottom: .15rem; }
+.sg-tip .g { color: #aaa; font-style: italic; }
+
+.sg-try h2, .sg-stats h2 { font: 700 .85rem var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 .8rem; }
+.sg-keys { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.sg-key kbd { font: 700 1rem var(--mono); background: none; border: 0; color: inherit; padding: 0; }
+.sg-bar { min-height: 1.5em; margin: 1rem 0 .2rem; font: 600 15px var(--mono); text-shadow: 2px 2px 0 rgba(0,0,0,.6); opacity: 0; transition: opacity .6s; }
+.sg-reply { min-height: 1.5em; margin: 0; color: var(--text2); font-style: italic; opacity: 0; transition: opacity .6s; }
+.sg-bar.show, .sg-reply.show { opacity: 1; transition: none; animation: mc-line .2s ease-out; }
+.sg-bar.show { animation: mc-line .2s ease-out, sg-hue 3s linear infinite; }
+
+.sg-stats { margin: 2.4rem auto 0; max-width: 560px; }
+.sg-stats dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; margin: 0; }
+.sg-stats dl > div { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: .7rem .5rem; }
+.sg-stats dt { font: 600 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sg-stats dd { margin: .2rem 0 0; font: 700 1.6rem var(--display); }
+.sg-stats .inf { border-color: #ff6fd0; animation: sg-hue 2.4s linear infinite; }
+.sg-stats .inf dd { color: #ff6fd0; text-shadow: 0 0 14px #ff6fd0; }
+.sg-back { display: inline-block; margin-top: 2.4rem; font: 600 .85rem var(--mono); color: var(--muted); }
+
+@media (max-width: 560px) {
+  .sg-stage { width: 220px; height: 220px; }
+  .sg-gem canvas { width: 180px; height: 180px; }
+  .sg-tip { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg *, .sg-rgb, .sg-rgb-all *, .sg-card, .sg-rgb-box, .sg-sprite { animation: none !important; }
+}
+.sg-rgb-all li::before { color: #ff5f5f; }

@@ -14,6 +14,12 @@ The Season 3 site, at the root. Season 2's site is kept at `/s2/`; `/dev/` (the 
 
 Hidden on purpose: the anomaly rift and its step on the timeline are glitched; HATE and staff events aren't mentioned.
 
+Secret: `#/supreme` (or type "supreme" or "omega" anywhere) is a page for the Extreme God Suprime Gem, the HonoredOne gem
+with no ability at all: its animated texture (`img/gems/supreme.png`, the resource pack's 32-frame strip), the in-game
+tooltip, and F / Sneak + F buttons that do nothing. One visit to the Gems page in 20 (always with `?supreme` in the
+address) it also turns up on the shelf and in the gem list, everything rainbow and its whole rarity on one badge.
+It's in `js/supreme.js` and `css/supreme.css`.
+
 Live status reads `items.json` (version 2) from `Nantag/forged-smp-data`, which the server's WeaponTracker plugin
 writes (`website.path: items.json`). It names who has each item, never where it is.
 

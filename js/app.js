@@ -4,10 +4,11 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
   BREWS, REAGENTS, BREW_STEPS,
-} from './data.js?v=20261216d';
-import { initFx, mountFx, sparks } from './fx.js?v=20261216d';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261216d';
-import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261216d';
+} from './data.js?v=20261216e';
+import { initFx, mountFx, sparks } from './fx.js?v=20261216e';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261216e';
+import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261216e';
+import { SUPREME_PAGE, supremePage, mountSupreme, initSupreme, supremeRoll, supremeShelf, supremeCard } from './supreme.js?v=20261216e';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -571,6 +572,7 @@ const gemOpensText = tier => tier.opensDay ? fillIn(u('gemOpens'), { d: whenLabe
 
 PAGES.gems = () => {
   const order = GEM_TIERS.map(g => g.key);
+  const supreme = supremeRoll(); // 1 in 20: the Extreme God Suprime Gem turns up, as a joke (js/supreme.js)
   const sorted = [...GEMS].sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
   return `
   ${head(u('gems'), u('gemsLead'), t(L(`${GEMS.length} · ONE OF EACH`, `${GEMS.length} · UNA PER TIPO`, `${GEMS.length} · В ЕДИНСТВЕННОМ ЭКЗЕМПЛЯРЕ`)))}
@@ -586,6 +588,7 @@ PAGES.gems = () => {
         </div>
         <div class="shelf-label"><b>${esc(t(tier.name))}</b><span>${gemOpensText(tier)}</span></div>
       </div>`).join('')}
+    ${supreme ? supremeShelf(esc) : ''}
   </div>
 
   ${section(u('gemRules'), `
@@ -599,6 +602,7 @@ PAGES.gems = () => {
   ${section(u('gemList'), `
     <p class="w-live" id="gem-live" hidden></p>
     <div class="grid g2 weapon-grid">
+      ${supreme ? supremeCard(t, esc, { gifts: u('gifts'), power1: u('power1'), power2: u('power2'), dmg: esc(t(L('Damage', 'Danni', 'Урон'))) }) : ''}
       ${sorted.map(g => {
         const tier = GEM_TIER[g.tier], v = GEM_VAULT[g.key];
         return `
@@ -2231,6 +2235,11 @@ MOUNT.notfound = () => {
 };
 
 PAGES[TEAR_PAGE] = () => tearPage(t);
+PAGES[SUPREME_PAGE] = () => supremePage(t, esc);
+MOUNT[SUPREME_PAGE] = () => {
+  document.title = `✦ Extreme God Suprime Gem ✦ · ${SITE.name}`;
+  cleanupFns.push(mountSupreme(document.querySelector('.sg'), t, esc));
+};
 MOUNT[TEAR_PAGE] = () => {
   document.title = '██████';
   document.body.classList.add('tr-on');
@@ -2555,5 +2564,6 @@ refreshLive();
 setInterval(refreshLive, 120000);
 initFx({ SEASON, SITE, t, esc, launchAt, stepHours });
 initTears(t);
+initSupreme();
 // the journal, offered once to whoever hasn't seen it
 setTimeout(() => { if (!/^#\/journal/.test(location.hash)) askJournal(t, esc); }, 1800);
