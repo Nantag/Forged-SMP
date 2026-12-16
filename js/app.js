@@ -4,10 +4,10 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
   BREWS, REAGENTS, BREW_STEPS,
-} from './data.js?v=20261215a';
-import { initFx, mountFx, sparks } from './fx.js?v=20261215a';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261215a';
-import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261215a';
+} from './data.js?v=20261216a';
+import { initFx, mountFx, sparks } from './fx.js?v=20261216a';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261216a';
+import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261216a';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language

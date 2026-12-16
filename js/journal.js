@@ -9,7 +9,7 @@ const COLOR = {
   TofuuqMC: '#f1e6cf', GoofyIsHere_: '#ff9ad2', Ffranci_: '#5fe0e0', DaveTheGex: '#d9a873', BatuDream: '#b7e06a', Mo0_0on: '#b9c4da',
   R3pl4yk: '#f08a63', Excavity: '#9fb2cc', LuckyFirstGold: '#ffe08a', shigan00: '#86e6c4', skubimurfi: '#e3b0f2',
   B_WordSpamming: '#8fd0ff', BestPabloYT: '#ffb38a', Fenrift: '#a6b8ff', '2bd7': '#c8d08a',
-  Wyzz111: '#ff7fa8', fragganox: '#9cf29c', BQWN: '#d8c08a',
+  Wyzz111: '#ff7fa8', fragganox: '#9cf29c', BQWN: '#d8c08a', Waffles_and_Dogs: '#e8b46a', MikyTiratore: '#6ad0a0',
 };
 
 // A beat is one stop of the text. say: chat lines; at: the mace's clock, in seconds left.
@@ -335,7 +335,114 @@ const DAY3 = {
   end: L('Midnight. Three are still on.', 'Mezzanotte. Tre sono ancora online.', 'Полночь. Трое всё ещё в игре.'),
   source: L('Taken from the server\'s own Chronicle and log, for the whole day. Chat lines are the players\' words; some lines between them are left out. Staff and their tests are left out of the story and the count.', 'Tratto dal Chronicle e dal log del server, per tutta la giornata. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Lo staff e i suoi test sono fuori dal racconto e dal conto.', 'По записям Chronicle и логу самого сервера, за весь день. Реплики — слова игроков, часть строк между ними опущена. Администрация и её тесты не входят ни в рассказ, ни в итог.'),
 };
-const DAYS = [DAY1, DAY2, DAY3], LATEST = DAYS[DAYS.length - 1];
+const DAY4 = {
+  id: 4, cover: 'cover4', from: 0, to: 1440, ticks: [[0, '00:00'], [360, '06:00'], [720, '12:00'], [1080, '18:00'], [1440, '24:00']],
+  title: L('Day four', 'Giorno quattro', 'День четвёртый'),
+  date: L('Season 3, Tuesday 15 December 2026', 'Stagione 3, martedì 15 dicembre 2026', 'Сезон 3, вторник, 15 декабря 2026'),
+  lead: L('All day, not one player kills another. Two newcomers, a bounty, a Gauntlet, and at half past ten, the Forge.', 'Per tutto il giorno nessun giocatore ne uccide un altro. Due nuovi arrivati, una taglia, un Gauntlet e, alle dieci e mezza, la Forgia.', 'За весь день ни один игрок не убивает другого. Двое новичков, награда за голову, Gauntlet и в половине одиннадцатого — Кузница.'),
+  askSub: L('Day four: two newcomers, a bounty on ItsSt4rdust, a Gauntlet, and the Forge.', 'Giorno quattro: due nuovi arrivati, una taglia su ItsSt4rdust, un Gauntlet e la Forgia.', 'День четвёртый: двое новичков, награда за голову ItsSt4rdust, Gauntlet и Кузница.'),
+  chapters: [
+    { id: 'honey', time: '00:22', title: L('Bees are slow', 'Le api sono lente', 'Пчёлы медленные'), beats: [
+      { text: L('Twenty past midnight. ItsSt4rdust needs honey: one block, to start.',
+                'Mezzanotte e venti. A ItsSt4rdust serve del miele: un blocco, per cominciare.',
+                'Двадцать минут первого. ItsSt4rdust нужен мёд: один блок, для начала.'),
+        say: [['ItsSt4rdust', 'do u have some honey?'], ['ItsSt4rdust', 'I just need 1 to start'], ['Excavity', 'sorry was afk real quick'], ['Excavity', 'if u give me like 10 ish minutes ill prob have the full 16']] },
+      { text: L('A normal piston too, please. ItsSt4rdust wants to go to sleep soon; Excavity is waiting on the bees.',
+                'Anche un pistone normale, per favore. ItsSt4rdust vuole andare a dormire presto; Excavity aspetta le api.',
+                'И ещё обычный поршень, пожалуйста. ItsSt4rdust скоро хочет спать; Excavity ждёт пчёл.'),
+        say: [['ItsSt4rdust', 'how much time do u need cs I plan to go to sleep in a bit'], ['Excavity', 'I need 2 more honey and im done'], ['Excavity', 'bees are fking slow'], ['ItsSt4rdust', 'I know']] },
+      { text: L('00:44. Ready, at spawn. Sixteen minutes later they say goodnight.',
+                '00:44. Tutto pronto, allo spawn. Sedici minuti dopo si danno la buonanotte.',
+                '00:44. Готово, встреча на спавне. Через шестнадцать минут оба желают спокойной ночи.'),
+        say: [['Excavity', 'alr im ready'], ['ItsSt4rdust', 'ok I\'m at spawn'], ['ItsSt4rdust', 'gn'], ['Excavity', 'gn']] },
+      { text: L('Noon. B_WordSpamming asks to see Excavity\'s base.',
+                'Mezzogiorno. B_WordSpamming chiede di vedere la base di Excavity.',
+                'Полдень. B_WordSpamming просит показать базу Excavity.'),
+        say: [['B_WordSpamming', 'may I go to your base?'], ['Excavity', 'nah sorry, id like to keep it private since im working on something'], ['B_WordSpamming', 'do you have enough slime for atleast one block of slime?'], ['Excavity', 'nope ,no slime']] },
+    ] },
+    { id: 'waffles', time: '17:04', title: L('Eight hundred blocks', 'Ottocento blocchi', 'Восемьсот блоков'), beats: [
+      { text: L('17:04. Waffles_and_Dogs joins for the first time.', '17:04. Waffles_and_Dogs entra per la prima volta.', '17:04. Waffles_and_Dogs заходит впервые.'),
+        say: [['Waffles_and_Dogs', 'yo guys'], ['Waffles_and_Dogs', 'bruh i spawned like 800 blocks away from spawn'], ['ItsSt4rdust', 'lol']] },
+      { text: L('No food, either.', 'E niente da mangiare.', 'И еды тоже нет.'),
+        say: [['Waffles_and_Dogs', 'i got no food'], ['Waffles_and_Dogs', 'im abt to starve lmao'], ['Waffles_and_Dogs', 'bruh since when was there a spawn command'], ['ItsSt4rdust', 'season 1'], ['Waffles_and_Dogs', 'AND I DIDNT REALIZE LMAO']] },
+      { text: L('17:16. A skeleton\'s arrow, seventy blocks from spawn. Fifty seconds later:', '17:16. La freccia di uno scheletro, a settanta blocchi dallo spawn. Cinquanta secondi dopo:', '17:16. Стрела скелета в семидесяти блоках от спавна. Через пятьдесят секунд:'),
+        say: [['Waffles_and_Dogs', 'brb until its day']] },
+      { text: L('Five minutes later GoofyIsHere_ finds something at spawn. Waffles_and_Dogs doesn\'t come back today.',
+                'Cinque minuti dopo GoofyIsHere_ trova qualcosa allo spawn. Waffles_and_Dogs oggi non torna.',
+                'Через пять минут GoofyIsHere_ находит кое-что на спавне. Waffles_and_Dogs сегодня больше не заходит.'),
+        say: [['GoofyIsHere_', 'I JUST FOUND WAFFLESS HEAD IN SPAWN LMAO'], ['ItsSt4rdust', 'he rage quitted 2 min ago'], ['GoofyIsHere_', 'i thought he never joined lmao']] },
+    ] },
+    { id: 'bounty', time: '18:15', title: L('Twenty-five stacks', 'Venticinque stack', 'Двадцать пять стаков'), beats: [
+      { text: L('18:15. Wyzz111 is back, for eighty seconds.', '18:15. Wyzz111 torna, per ottanta secondi.', '18:15. Wyzz111 возвращается — на восемьдесят секунд.'),
+        say: [['Wyzz111', 'what is this base dude'], ['GoofyIsHere_', 'a prison'], ['GoofyIsHere_', 'lmao'], ['Wyzz111', 'u serious']] },
+      { text: L('18:48. LuckyFirstGold puts a bounty on ItsSt4rdust.', '18:48. LuckyFirstGold mette una taglia su ItsSt4rdust.', '18:48. LuckyFirstGold назначает награду за голову ItsSt4rdust.'),
+        say: [['LuckyFirstGold', 'Stardust, I’ve put a lot of valuable things on your head (25 stacks of diamonds)'], ['LuckyFirstGold', 'use /bounty list'], ['ItsSt4rdust', 'yeah I see']] },
+      { text: L('GoofyIsHere_ has something to add.', 'GoofyIsHere_ ha qualcosa da aggiungere.', 'GoofyIsHere_ есть что добавить.'),
+        say: [['GoofyIsHere_', 'nah u blind asf'], ['GoofyIsHere_', 'u cant even see a future'], ['ItsSt4rdust', ':/'], ['GoofyIsHere_', 'yo mb bru it was my fingers not me'], ['GoofyIsHere_', 'they typed too fast']] },
+      { text: L('19:10. Someone is watching ItsSt4rdust. Nobody collects the bounty today.', '19:10. Qualcuno sta guardando ItsSt4rdust. Oggi la taglia non la riscuote nessuno.', '19:10. Кто-то следит за ItsSt4rdust. Сегодня награду никто не забирает.'),
+        say: [['TofuuqMC', 'Stardust i see u :)'], ['ItsSt4rdust', 'where?'], ['ItsSt4rdust', 'up?'], ['ItsSt4rdust', 'brb'], ['GoofyIsHere_', 'YOO WE WERE SPYING ON HIM'], ['GoofyIsHere_', 'NOW HES NOT HERE?!?!+1?!']] },
+    ] },
+    { id: 'wall', time: '19:14', title: L('Thirteen seconds, again', 'Tredici secondi, di nuovo', 'Снова тринадцать секунд'), beats: [
+      { text: L('19:14. MikyTiratore joins for the first time and suffocates in a wall thirteen seconds later, exactly like fragganox yesterday.',
+                '19:14. MikyTiratore entra per la prima volta e soffoca in un muro tredici secondi dopo, proprio come fragganox ieri.',
+                '19:14. MikyTiratore впервые заходит и через тринадцать секунд задыхается в стене — точно как fragganox вчера.'),
+        say: [['MikyTiratore', 'i spawnd in a wall...'], ['TofuuqMC', 'maybe he suffocated in the christmas three?'], ['MikyTiratore', 'idk this is my first time here']] },
+      { text: L('Then MikyTiratore finds out the server speaks Italian too.', 'Poi MikyTiratore scopre che sul server si parla anche italiano.', 'Потом MikyTiratore узнаёт, что на сервере говорят и по-итальянски.'),
+        say: [['MikyTiratore', 'nn so se è normale ma quando sono spawnato sono soffocato dentro qualosa'], ['ukingl_isback', 'si e visto broski'], ['MikyTiratore', 'mannaccia parli italano, e io che mi ero pure impegnato con l\'inglese']] },
+      { text: L('keibongo calls everyone into voice chat. MikyTiratore needs a shower first, then the way to spawn.',
+                'keibongo chiama tutti nel gruppo vocale. MikyTiratore prima deve farsi la doccia, poi trovare lo spawn.',
+                'keibongo зовёт всех в голосовой чат. MikyTiratore сначала нужно в душ, потом — найти спавн.'),
+        say: [['keibongo', 'venite gruppo vc'], ['MikyTiratore', 'tra 10 min, vado a farmi la doccia'], ['MikyTiratore', 'dove spawn'], ['keibongo', 'fai /spawn'], ['MikyTiratore', 'okiiiiiii'], ['MikyTiratore', 'non ti sento se stai parlando'], ['keibongo', 'bruhhhhhhhhhhhhhhhh']] },
+    ] },
+    { id: 'gauntlet', time: '20:00', title: L('The Gauntlet', 'Il Gauntlet', 'Gauntlet'), beats: [
+      { text: L('20:00. The Gauntlet opens: six rounds, from the Midway to the Purge, and nothing anyone carries can be lost. Seven players join in two minutes.',
+                '20:00. Si apre il Gauntlet: sei round, dal Midway alla Purge, e niente di quello che si porta dietro può andare perso. In due minuti entrano sette giocatori.',
+                '20:00. Открывается Gauntlet: шесть раундов, от Midway до Purge, и ничего из того, что при себе, потерять нельзя. За две минуты заходят семь игроков.'),
+        say: [['ItsSt4rdust', 'shido is goin to loose it, can he enter later?']] },
+      { text: L('20:14. Shido93 arrives, twelve minutes after the start, and asks to be let in: eight times with the same sentence, a few more without it.',
+                '20:14. Arriva Shido93, dodici minuti dopo l\'inizio, e chiede di entrare: otto volte con la stessa frase, qualcuna in più senza.',
+                '20:14. Появляется Shido93 — через двенадцать минут после начала — и просит пустить: восемь раз одной и той же фразой и ещё несколько раз без неё.'),
+        say: [['Shido93', 'tp'], ['Shido93', 'pls'], ['Shido93', 'nantag tp i just wanna play for fun'], ['Shido93', 'pls'], ['Shido93', 'im looking stardust stream it looks fun'], ['ItsSt4rdust', 'dai bro tippalo']] },
+      { text: L('Inside, GoofyIsHere_\'s connection gives out nine times in ten minutes.', 'Dentro, la connessione di GoofyIsHere_ salta nove volte in dieci minuti.', 'Внутри соединение GoofyIsHere_ обрывается девять раз за десять минут.') },
+      { text: L('20:23. Excavity wins, with 151 points: six more than second place.', '20:23. Vince Excavity, con 151 punti: sei più del secondo.', '20:23. Побеждает Excavity со 151 очком — на шесть больше, чем у второго места.'),
+        say: [['Excavity', 'GG'], ['ItsSt4rdust', 'gg'], ['keibongo', 'gg']] },
+      { text: L('Then the crates. GoofyIsHere_\'s Epic Crate holds a Starsteel Sword, TofuuqMC\'s five Starsteel Ingots, ukingl_isback\'s a Wifi Portal.',
+                'Poi le casse. Nella Epic Crate di GoofyIsHere_ c\'è una Starsteel Sword, in quella di TofuuqMC cinque Starsteel Ingot, in quella di ukingl_isback un Wifi Portal.',
+                'Потом ящики. В Epic Crate у GoofyIsHere_ — Starsteel Sword, у TofuuqMC — пять Starsteel Ingot, у ukingl_isback — Wifi Portal.') },
+    ] },
+    { id: 'forge', time: '22:30', title: L('Flawless', 'Flawless', 'Flawless'), beats: [
+      { text: L('22:30. The Forge opens. Two minutes later ItsSt4rdust hammers out the first Flawless piece; twenty seconds after that, Excavity the second.',
+                '22:30. Si apre la Forgia. Due minuti dopo ItsSt4rdust martella il primo pezzo Flawless; venti secondi dopo, Excavity il secondo.',
+                '22:30. Открывается Кузница. Через две минуты ItsSt4rdust выковывает первую вещь Flawless, через двадцать секунд Excavity — вторую.') },
+      { text: L('In twelve minutes there are thirteen, eight of them Excavity\'s.', 'In dodici minuti sono tredici, otto di Excavity.', 'За двенадцать минут их уже тринадцать, восемь — у Excavity.') },
+      { text: L('Not everyone has read the guide.', 'Non tutti hanno letto la guida.', 'Гайд читали не все.'),
+        say: [['fragganox', 'is it only me that doesnt know how were supposed to forge thingd'], ['ItsSt4rdust', 'kinda'], ['fragganox', 'wheres the forge'], ['ItsSt4rdust', 'in the guide'], ['ItsSt4rdust', 'u have to craft it'], ['Excavity', 'well im hopping of for a bit, gn!']] },
+      { text: L('ItsSt4rdust keeps going: six more before midnight, the last at 23:58. Nineteen Flawless pieces on the day the Forge opens.',
+                'ItsSt4rdust continua: altri sei prima di mezzanotte, l\'ultimo alle 23:58. Diciannove pezzi Flawless nel giorno in cui apre la Forgia.',
+                'ItsSt4rdust не останавливается: ещё шесть до полуночи, последняя в 23:58. Девятнадцать вещей Flawless в день открытия Кузницы.') },
+    ] },
+    { id: 'bots', time: '23:12', title: L('Advanced AI', 'IA avanzata', 'Продвинутый ИИ'), beats: [
+      { text: L('23:12. fragganox can\'t afford to forge anything. ItsSt4rdust has an offer.', '23:12. fragganox non può permettersi di forgiare niente. ItsSt4rdust ha un\'offerta.', '23:12. fragganox не по карману никакая ковка. У ItsSt4rdust есть предложение.'),
+        say: [['fragganox', 'too broke to forge anything tho'], ['ItsSt4rdust', 'do u want some netherite?'], ['ItsSt4rdust', 'I just want a favor'], ['fragganox', 'my armorisnt maxed out so i probably wouldnt want to waste netherite one it']] },
+      { text: L('23:29. Two of them jump fragganox, who has no enchantments on any tool.', '23:29. In due saltano addosso a fragganox, che non ha un incantesimo su nessun attrezzo.', '23:29. Двое нападают на fragganox, у которого ни одного зачарования на инструментах.'),
+        say: [['fragganox', 'they alr killed me'], ['fragganox', '2v1 i wasnt even geared'], ['fragganox', 'u didnt need to 2v1'], ['ItsSt4rdust', 'be caucius']] },
+      { text: L('fragganox never saw them join.', 'fragganox non li ha mai visti entrare.', 'В чате не было ни строчки о том, что они зашли.'),
+        say: [['fragganox', 'why didnt it show them log off'], ['ItsSt4rdust', 'because the bots dont count as players'], ['fragganox', 'i thought they were players'], ['ItsSt4rdust', 'they are advanced ai'], ['fragganox', 'so they can jump me again'], ['ItsSt4rdust', 'not now but in the future']] },
+      { text: L('23:38. fragganox logs off. ItsSt4rdust goes back to the forge.', '23:38. fragganox esce. ItsSt4rdust torna alla forgia.', '23:38. fragganox выходит. ItsSt4rdust возвращается к кузнице.'),
+        say: [['fragganox', 'byeee'], ['ItsSt4rdust', 'byee']] },
+    ] },
+  ],
+  // name, hours online, deaths and kills of other players (minutes since midnight)
+  players: [
+    ['LuckyFirstGold', 4, [1022.3, 1030], []], ['fragganox', 3.3, [1409.9], []], ['MikyTiratore', 2.7, [1154.8], []], ['GoofyIsHere_', 2.7, [1217.3], []],
+    ['Waffles_and_Dogs', .2, [1036.1], []], ['Excavity', 13.8, [], []], ['ItsSt4rdust', 8.2, [], []], ['ukingl_isback', 6.2, [], []],
+    ['keibongo', 2.2, [], []], ['TofuuqMC', 2.2, [], []], ['Shido93', 1, [], []], ['B_WordSpamming', .4, [], []], ['Wyzz111', 0, [], []],
+  ],
+  countLead: L('The whole day. No player kills another: the six deaths go to the void (twice), a skeleton, a wall, the Gauntlet and a bot.', 'Tutta la giornata. Nessun giocatore ne uccide un altro: le sei morti sono del vuoto (due), di uno scheletro, di un muro, del Gauntlet e di un bot.', 'Весь день. Ни один игрок не убивает другого: шесть смертей — это пустота (дважды), скелет, стена, Gauntlet и бот.'),
+  end: L('Midnight. ItsSt4rdust is still at the forge.', 'Mezzanotte. ItsSt4rdust è ancora alla forgia.', 'Полночь. ItsSt4rdust всё ещё у кузницы.'),
+  source: L('Taken from the server\'s own Chronicle and log, for the whole day. Chat lines are the players\' words; some lines between them are left out. Staff and their tests are left out of the story and the count.', 'Tratto dal Chronicle e dal log del server, per tutta la giornata. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Lo staff e i suoi test sono fuori dal racconto e dal conto.', 'По записям Chronicle и логу самого сервера, за весь день. Реплики — слова игроков, часть строк между ними опущена. Администрация и её тесты не входят ни в рассказ, ни в итог.'),
+};
+const DAYS = [DAY1, DAY2, DAY3, DAY4], LATEST = DAYS[DAYS.length - 1];
 let DAY = LATEST; // the one being read: #/journal is the latest, #/journal/1 the first
 const W_ = {
   scroll: L('Scroll', 'Scorri', 'Листай'),
@@ -596,6 +703,45 @@ const price = (g, x, y, n, a, big) => {
   g.font = `700 ${big ? 15 : 11}px monospace`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = big ? '#ffd04a' : '#fff'; g.fillText(n, x + 2, y + 1); g.restore();
 };
 const say = (g, x, y, s, a = 1, c = '#fff') => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = '700 12px monospace'; g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillText(s, x + 1, y + 1); g.fillStyle = c; g.fillText(s, x, y); g.restore(); };
+
+// day four: honey and bees, a skeleton, a bounty in diamonds, a stone wall, a big top, the anvil, two shapes in the dark
+const anvil = (g, x, y, s = 2, hot = 0) => {
+  const c = '#3a3a44', l = '#70707e', d = '#25252c';
+  box(g, x - 8 * s, y - 3 * s, 16 * s, 3 * s, c); box(g, x - 8 * s, y - 3 * s, 16 * s, 1, l);
+  box(g, x - 4 * s, y - 8 * s, 8 * s, 5 * s, d);
+  box(g, x - 11 * s, y - 13 * s, 22 * s, 5 * s, c); box(g, x - 11 * s, y - 13 * s, 22 * s, 1, l); box(g, x + 11 * s, y - 12 * s, 3 * s, 2 * s, c);
+  if (hot > 0) { glow(g, x, y - 14 * s, 18 * s, '#ff8a2a', .7 * hot); box(g, x - 5 * s, y - 15 * s, 10 * s, 2 * s, rgba('#ffb040', hot)); box(g, x - 5 * s, y - 15 * s, 10 * s, 1, rgba('#fff0b0', hot)); }
+};
+// sparks off a blow, q 0..1 since it landed
+const strike = (g, x, y, q, n = 22) => { if (q >= 1) return; for (let i = 0; i < n; i++) {
+  const a = -Math.PI / 2 + (rnd(i, 8) - .5) * 2.6, r = q * (14 + rnd(i, 9) * 46);
+  box(g, x + Math.cos(a) * r, y + Math.sin(a) * r + q * q * 30, 2, 2, rgba(i % 3 ? '#ffb040' : '#fff0a0', (1 - q).toFixed(2)));
+} };
+const honeyBlock = (g, x, y, s = 10, a = 1) => { if (a <= 0) return; g.save(); g.globalAlpha = a; box(g, x, y, s, s, '#e8941a'); box(g, x + 2, y + 2, s - 4, s - 4, '#f8b43a'); box(g, x, y, s, 1, '#ffd870'); g.restore(); };
+const hive = (g, x, y) => { box(g, x, y, 16, 16, '#c8963c'); box(g, x, y, 16, 3, '#e8c060'); box(g, x, y + 8, 16, 1, '#8a6024'); box(g, x + 5, y + 9, 6, 4, '#2a1a0a'); box(g, x + 6, y + 13, 4, 2, '#f8b43a'); };
+const bee = (g, x, y, t, i) => { box(g, x, y, 3, 2, '#f0c020'); box(g, x + 1, y, 1, 2, '#1a1408'); box(g, x, y - 1 - (Math.sin(t * 30 + i) > 0 ? 1 : 0), 2, 1, 'rgba(230,240,255,.8)'); };
+const skeleton = (g, x, y, a = 1) => {
+  const c = '#cfcfc6', d = '#8a8a84'; g.save(); g.globalAlpha = a; x = Math.round(x);
+  box(g, x - 4, y - 32, 8, 8, c); box(g, x - 3, y - 29, 2, 2, '#1a1a1a'); box(g, x + 1, y - 29, 2, 2, '#1a1a1a'); box(g, x - 2, y - 26, 4, 1, '#4a4a4a');
+  box(g, x - 1, y - 24, 2, 12, d); for (let i = 0; i < 3; i++) box(g, x - 3, y - 22 + i * 3, 6, 1, c);
+  box(g, x - 2, y - 12, 1, 12, c); box(g, x + 1, y - 12, 1, 12, c); box(g, x - 9, y - 21, 7, 1, c);
+  g.strokeStyle = '#8a5a2a'; g.lineWidth = 1; g.beginPath(); g.arc(x - 6, y - 21, 6, Math.PI * .55, Math.PI * 1.45); g.stroke(); g.restore();
+};
+// a tag over somebody's head: an item and a word
+const tag = (g, x, y, item, s, a, c = '#fff') => {
+  if (a <= 0) return; const im = icon(item); g.save(); g.globalAlpha = a; g.font = '700 11px monospace';
+  const w = g.measureText(s).width + 22; box(g, x - w / 2, y - 9, w, 18, 'rgba(10,8,14,.78)');
+  if (im) g.drawImage(im, x - w / 2 + 3, y - 6, 12, 12);
+  g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(s, x - w / 2 + 18, y + 1); g.restore();
+};
+const tent = (g, x, y, w, h, t) => {
+  glow(g, x, y - h * .5, w * .9, '#ffcf7a', .25);
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#e8e2d6' : '#c8302a'; g.beginPath(); g.moveTo(x, y - h); g.lineTo(x - w / 2 + i * w / 8, y); g.lineTo(x - w / 2 + (i + 1) * w / 8, y); g.closePath(); g.fill(); }
+  box(g, x - 1, y - h - 10, 2, 10, '#8a8a8a'); box(g, x + 1, y - h - 10, 8, 5, '#ffd04a');
+  for (let i = 0; i < 9; i++) { const lx = x - w / 2 + 4 + i * (w - 8) / 8, on = .5 + .5 * Math.sin(t * 3 + i); glow(g, lx, y - 2, 6, '#ffe08a', .6 * on); box(g, lx, y - 3, 2, 2, '#fff0b0'); }
+  box(g, x - 7, y - 16, 14, 16, '#1a0a0a');
+};
+Object.assign(skinImg, { Shape1: madeSkin('#0c0c12', '#24242e', '#ff4a3a'), Shape2: madeSkin('#0e0c10', '#2a2430', '#ff4a3a') });
 
 // S: W, H the canvas; wide: text beside the scene, not over it; fx, gy: where the scene's middle and ground are; b: which beat, with fractions
 const SCENES = {
@@ -1054,6 +1200,192 @@ const SCENES = {
     if (mace > 0) { const im = icon('mace'); glow(g, fg + 40, H * .16, 46, '#ff3a3a', .6 * mace); if (im) { g.save(); g.globalAlpha = mace; g.translate(fg + 40, H * .16 + Math.sin(t * 2) * 2); g.rotate(Math.sin(t) * .15); g.drawImage(im, -14, -14, 28, 28); g.restore(); } }
     snow(g, W, H, t, 70);
   },
+  // ── day four ──
+  cover4(g, S, t) {
+    const { W, H, wide, fx } = S, base = H * .94, ax = fx + (wide ? 20 : 0), q = (t * .8) % 1, hit = q < .1 ? 1 - q / .1 : 0;
+    grad(g, W, H, [[0, '#05040a'], [.55, '#170c14'], [.85, '#3a1810'], [1, '#5a2610']]);
+    stars(g, W, H * .55, t);
+    g.drawImage(ridge(S, 'far', { y: H * .78, amp: 22, c: '#140c12', top: '#d8ccd0', seed: 11 }), 0, 0);
+    glow(g, ax, base - 40, wide ? 170 : 130, '#ff7a1a', .35 + .3 * hit, 1.3);
+    anvil(g, ax, base - 6, wide ? 3 : 2.5, .8 + .2 * hit);
+    strike(g, ax, base - 6 - (wide ? 45 : 38), q * 1.4, 30);
+    g.drawImage(ridge(S, 'near', { y: H * .9, amp: 8, c: '#0c080c', top: '#e8e0e8', seed: 5 }), 0, 0);
+    box(g, 0, base - 1, W, H, '#08060a');
+    const all = DAY.players.map(p => p[0]), step = wide ? 24 : 23, n = all.length;
+    for (let i = 0; i < n; i++) {
+      const px = fx + (i - (n - 1) / 2) * step;
+      if (px > -10 && px < W + 10 && Math.abs(px - ax) > 30) put(g, all[i], px, base + (i % 3) * 3 - 2, { view: 'back', dark: .68, rim: '#ffb070', lx: px < ax ? 1 : -1 });
+    }
+    snow(g, W, H, t, 90);
+  },
+  honey(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    if (b < 2.55) { // night: the hives, the bees, the wait
+      grad(g, W, H, [[0, '#04060e'], [.6, '#0e1830'], [1, '#1a2640']]); stars(g, W, gy * .8, t, 90);
+      g.drawImage(ridge(S, 'n', { y: gy - 16, amp: 14, c: '#0a1120', top: '#24344e', seed: 21 }), 0, 0);
+      g.drawImage(S.keep('grass', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .05 + 1) * 1.4) * 2; box(k, x, y, 8, H, '#0a0e16'); box(k, x, y, 8, 2, '#2a4a3a'); } }), 0, 0);
+      const hx = fx + 50, walk = clamp((b - 2) * 2.5);
+      for (const [dx, dy] of [[0, 0], [16, 0], [8, -16]]) hive(g, hx + dx, gy - 16 + dy);
+      glow(g, hx + 16, gy - 20, 40, '#ffc040', .2);
+      for (let i = 0; i < 7; i++) bee(g, hx + 16 + Math.sin(t * (.6 + rnd(i) * .4) + i * 2) * (22 + rnd(i, 2) * 26), gy - 30 + Math.sin(t * (.9 + rnd(i, 3)) + i) * 14, t, i);
+      const ex = hx - 14 - walk * (hx - 14 - (fx - 10));
+      put(g, 'Excavity', ex, gy + 1, { flip: walk > 0 ? 1 : 0, a1: walk > 0 ? -14 : -60 + Math.round(Math.sin(t * 5)) * 12, a2: 8, dark: .5, rim: '#ffc060', lx: walk > 0 ? -1 : 1 });
+      const lx = fx - 58; box(g, lx - 2, gy - 18, 5, 18, '#2a2a30'); box(g, lx - 1, gy - 22, 3, 4, '#ffd070'); glow(g, lx, gy - 20, 26, '#ffc060', .5);
+      put(g, 'ItsSt4rdust', fx - 40, gy + 1, { a1: b > .9 && b < 1.4 ? -40 + Math.round(Math.sin(t * 4)) * 10 : -14, a2: 8, dark: .5, rim: '#ffc060' });
+      const n = b < 1 ? 4 + Math.floor(clamp(b) * 10) : b < 2 ? 14 + (b > 1.6 ? 1 : 0) : 16;
+      for (let i = 0; i < Math.min(n, 16); i++) honeyBlock(g, fx - 26 + (i % 8) * 7, H * .1 + Math.floor(i / 8) * 7, 6);
+      say(g, fx + 40, H * .1 + 10, `${n}/16`, 1, n >= 16 ? '#ffd870' : '#fff');
+      if (b > 2.1) say(g, fx - 25, gy - 46, 'gn', clamp((b - 2.1) * 4), '#c9a6ff');
+      return;
+    }
+    // noon: a base nobody gets to see
+    grad(g, W, H, [[0, '#3a6ab0'], [.6, '#8ab8e0'], [gy / H, '#cfe2f0'], [1, '#cfe2f0']]);
+    drift(g, clouds(S, 'day', { n: 9, seed: 5, y: H * .08, h: H * .25, c: 'rgba(255,255,255,.7)', top: 'rgba(255,255,255,.95)' }), W, t * 2);
+    g.drawImage(ridge(S, 'mid', { y: gy - 8, amp: 8, c: '#3f6e44', top: '#6ea860', seed: 6 }), 0, 0);
+    g.drawImage(S.keep('dirt', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .04) * 1.4) * 2; box(k, x, y, 8, H, '#5a3e28'); box(k, x, y, 8, 3, '#5fa040'); } }), 0, 0);
+    const shake = Math.round(Math.sin(t * 9)) * (b < 3.3 ? 1 : 0);
+    put(g, 'B_WordSpamming', fx - 30, gy + 1, { a1: -40, a2: 8, dark: .28, rim: '#fff2c8' });
+    put(g, 'Excavity', fx + 26 + shake, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .28, rim: '#fff2c8', lx: -1 });
+    say(g, fx + 26, gy - 42, 'no', clamp((b - 2.7) * 4) * (1 - clamp((b - 3.3) * 4)), '#ff7a6a');
+    const sl = clamp((b - 3.3) * 4);
+    if (sl > 0) { g.save(); g.globalAlpha = sl; box(g, fx - 6, H * .14, 14, 14, '#6ac050'); box(g, fx - 3, H * .14 + 3, 8, 8, '#8ae070'); g.strokeStyle = '#ff3a3a'; g.lineWidth = 2; g.beginPath(); g.moveTo(fx - 9, H * .14 - 3); g.lineTo(fx + 11, H * .14 + 17); g.stroke(); g.restore(); }
+  },
+  waffles(g, S, t) {
+    const { W, H, fx, gy, b } = S, wx = fx - 6;
+    grad(g, W, H, [[0, '#1c1a3a'], [.45, '#6a4a6a'], [gy / H, '#e88a5a'], [1, '#e88a5a']]);
+    glow(g, fx - 140, gy - 10, 120, '#ffb070', .5, 1.6);
+    g.drawImage(ridge(S, 'far', { y: gy - 24, amp: 16, c: '#3a2a4a', top: '#8a6a8a', seed: 8 }), 0, 0);
+    g.drawImage(S.keep('grass', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .05 + 2) * 1.4) * 2; box(k, x, y, 8, H, '#2a1e1a'); box(k, x, y, 8, 3, '#4a7a34'); } }), 0, 0);
+    const shot = clamp((b - 1.75) * 3), down = b > 2.05, find = clamp((b - 2.6) * 4);
+    if (b < .9) { const a = clamp(b * 4) * (1 - clamp((b - .7) * 5)); say(g, wx + 70, gy - 60, '800 →', a, '#ffd04a'); }
+    if (!down) put(g, 'Waffles_and_Dogs', wx, gy + 1, { a1: b < .5 ? -150 + Math.round(Math.sin(t * 6)) * 20 : -14, a2: 8, dark: .45, rim: shot > .8 ? '#ff3a3a' : '#ffb070' });
+    else if (b < 2.6) put(g, 'Waffles_and_Dogs', wx, gy + 1, { rot: clamp((b - 2.05) * 6) * 1.5, dark: .55, rim: '#ff3a3a', alpha: 1 - clamp((b - 2.3) * 4) });
+    const hunger = clamp((b - .7) * 4) * (1 - clamp((b - 1.8) * 4));
+    if (hunger > 0) for (let i = 0; i < 10; i++) { const x = wx - 45 + i * 9, y = Math.round(H * .1), full = i < 1, sh = Math.round(Math.sin(t * 20 + i) * (i < 2 ? 1 : 0));
+      g.save(); g.globalAlpha = hunger; box(g, x, y + sh, 7, 6, full ? '#c87a3a' : '#3a2a22'); box(g, x + 5, y + 5 + sh, 3, 3, full ? '#f0e0c0' : '#4a3a32'); g.restore(); }
+    const sk = clamp((b - 1.3) * 4) * (1 - clamp((b - 2.5) * 4));
+    if (sk > 0) skeleton(g, wx + 90, gy + 1, sk);
+    if (b > 1.75 && b < 2.05) { const q = clamp((b - 1.75) / .3), x = wx + 80 - q * 76; box(g, x - 4, gy - 21, 8, 1, '#d8d0c0'); box(g, x - 4, gy - 22, 2, 3, '#ffffff'); }
+    if (b > 2.15 && b < 2.6) say(g, wx, gy - 40, 'brb', clamp((b - 2.15) * 5) * (1 - clamp((b - 2.45) * 6)), '#e8b46a');
+    if (find > 0) {
+      head(g, 'Waffles_and_Dogs', wx - 4, gy - 8, 8, find);
+      put(g, 'GoofyIsHere_', wx + 34, gy + 1, { flip: 1, a1: -60 + Math.round(Math.sin(t * 7)) * 20, a2: 8, dark: .45, rim: '#ffb070', lx: -1, alpha: find });
+      say(g, wx + 34, gy - 44, '!?', find, '#ff9ad2');
+    }
+  },
+  bounty(g, S, t) {
+    const { W, H, fx, gy, b } = S, sx = fx - (S.wide ? 24 : 0), rim = '#ffd9a0';
+    grad(g, W, H, [[0, '#04060e'], [.6, '#0e1830'], [1, '#1a2640']]); stars(g, W, gy * .8, t, 90);
+    const tx = fx + (S.wide ? 52 : -90);
+    tree(g, tx, gy - (S.wide ? 110 : 130), gy + 1, t);
+    g.drawImage(S.keep('snowfield', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .045 + 4) * 1.4) * 2; box(k, x, y, 8, H, '#0c111c'); box(k, x, y, 8, 2, '#dfe8f6'); } }), 0, 0);
+    const wz = 1 - clamp((b - .6) * 4);
+    if (wz > 0) { // a glimpse of the prison, and Wyzz111 in it
+      const cx = fx - 60; g.save(); g.globalAlpha = wz; box(g, cx - 18, gy - 40, 36, 40, '#121218');
+      put(g, 'Wyzz111', cx, gy + 1, { a1: -150 + Math.round(Math.sin(t * 6)) * 20, a2: 8, dark: .5, rim: '#ff9a9a' });
+      for (let x = cx - 16; x <= cx + 16; x += 6) box(g, x, gy - 40, 2, 40, '#8a8a96'); box(g, cx - 18, gy - 42, 36, 2, '#6a6a76'); g.restore();
+    }
+    const gone = b > 3.45, back = clamp((b - .4) * 4);
+    if (!gone) put(g, 'ItsSt4rdust', sx, gy + 1, { view: b > 3.05 ? 'back' : 'side', a1: b > 3.05 ? -20 : -14, a2: 8, dark: .5, rim, alpha: back });
+    else { const q = clamp((b - 3.45) * 3); for (let i = 0; i < 14; i++) box(g, sx + (rnd(i) - .5) * 20, gy - 4 - rnd(i, 2) * 30 - q * 20, 1, 1, rgba('#c9a6ff', (1 - q).toFixed(2))); }
+    tag(g, sx, gy - 54 + Math.sin(t * 2) * 2, 'diamond_block', '×25 stacks', clamp((b - .85) * 4) * (gone ? .5 : 1), '#8ff0ff');
+    if (b > 1.6 && b < 2.6) { const a = clamp((b - 1.7) * 4) * (1 - clamp((b - 2.4) * 5)); put(g, 'GoofyIsHere_', sx - 40, gy + 1, { a1: -50 + Math.round(Math.sin(t * 8)) * 16, a2: 8, dark: .5, rim, alpha: a }); say(g, sx - 40, gy - 44, 'lol', a, '#ff9ad2'); }
+    const spy = clamp((b - 2.6) * 4);
+    if (spy > 0) { // up the tree
+      const y0 = gy - (S.wide ? 92 : 112);
+      for (const [n, dx] of [['TofuuqMC', -8], ['GoofyIsHere_', 10]]) put(g, n, tx + dx, y0, { flip: tx > sx ? 1 : 0, a1: -80, a2: 8, item: 'spyglass', dark: .55, rim, lx: tx > sx ? -1 : 1, alpha: spy });
+      glow(g, tx + (tx > sx ? -14 : 14), y0 - 24, 10, '#c8f0ff', .7 * spy * (.5 + .5 * Math.sin(t * 5)));
+      if (b > 3.05 && !gone) say(g, sx, gy - 34, '?', 1, '#c9a6ff');
+    }
+  },
+  wall(g, S, t) {
+    const { W, H, fx, gy, b } = S, mx = fx - 10;
+    grad(g, W, H, [[0, '#04060e'], [.6, '#0e1830'], [1, '#1a2640']]); stars(g, W, gy * .8, t, 90);
+    g.drawImage(ridge(S, 'n', { y: gy - 20, amp: 14, c: '#0a1120', top: '#dfe8f6', seed: 15 }), 0, 0);
+    g.drawImage(S.keep('snowfield', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .045 + 1) * 1.4) * 2; box(k, x, y, 8, H, '#0c111c'); box(k, x, y, 8, 2, '#dfe8f6'); } }), 0, 0);
+    const stuck = b < .45, pop = clamp((b - .45) * 5);
+    if (stuck) {
+      g.drawImage(S.keep('rock', k => { for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) { const v = 70 + rnd(r * 4 + c, 3) * 40; box(k, mx - 16 + c * 8, gy - 48 + r * 8, 8, 8, `rgb(${v},${v},${v + 6})`); } }), 0, 0);
+      put(g, 'MikyTiratore', mx, gy + 1, { a1: -150 + Math.round(Math.sin(t * 10)) * 20, a2: 8, dark: .5, rim: Math.sin(t * 12) > 0 ? '#ff3a3a' : '#ffd9a0', alpha: .55 });
+      say(g, mx, gy - 56, '13 s', 1, '#ff7a6a');
+    } else {
+      if (pop < 1) for (let i = 0; i < 18; i++) box(g, mx + (rnd(i) - .5) * 60 * pop, gy - 24 - rnd(i, 2) * 30 * Math.sin(pop * Math.PI), 3, 3, i % 2 ? '#6a6a72' : '#8a8a94');
+      put(g, 'MikyTiratore', mx, gy + 1, { flip: b > 1.4 ? 0 : 1, a1: b > 1 && b < 1.6 ? -60 + Math.round(Math.sin(t * 6)) * 14 : -14, a2: 8, dark: .5, rim: '#ffd9a0', lx: b > 1.4 ? 1 : -1, alpha: pop });
+    }
+    const it = clamp((b - .8) * 4);
+    if (it > 0) { const x = mx - 18, y = Math.round(H * .1); g.save(); g.globalAlpha = it; box(g, x, y, 12, 18, '#1f9a4a'); box(g, x + 12, y, 12, 18, '#f2f2ee'); box(g, x + 24, y, 12, 18, '#d8342c'); g.restore(); }
+    const uk = clamp((b - .9) * 4) * (1 - clamp((b - 1.7) * 4));
+    if (uk > 0) put(g, 'ukingl_isback', mx - 46, gy + 1, { a1: -40, a2: 8, dark: .5, rim: '#ffd9a0', alpha: uk });
+    const kb = clamp((b - 1.6) * 4);
+    if (kb > 0) {
+      put(g, 'keibongo', mx + 44, gy + 1, { flip: 1, a1: -60, a2: 8, dark: .5, rim: '#ffd9a0', lx: -1, alpha: kb });
+      for (let i = 0; i < 3; i++) { const q = (t * .7 + i / 3) % 1; g.strokeStyle = rgba('#5fe08d', ((1 - q) * .7 * kb).toFixed(2)); g.lineWidth = 1; g.beginPath(); g.arc(mx + 44, gy - 24, 6 + q * 26, 0, TAU); g.stroke(); }
+    }
+  },
+  gauntlet(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#ffd9a0', cx = fx + 10;
+    grad(g, W, H, [[0, '#06040e'], [.6, '#1a1030'], [1, '#2a1a3a']]); stars(g, W, gy * .7, t, 80);
+    for (let i = 0; i < 4; i++) { const a = Math.sin(t * .7 + i * 1.6) * .5; g.save(); g.globalCompositeOperation = 'lighter'; g.translate(cx - 60 + i * 40, gy); g.rotate(a); const f = g.createLinearGradient(0, 0, 0, -gy); f.addColorStop(0, 'rgba(255,230,160,.22)'); f.addColorStop(1, 'rgba(255,230,160,0)'); g.fillStyle = f; g.fillRect(-6, -gy, 12, gy); g.restore(); }
+    g.drawImage(S.keep('ground', k => { for (let x = -8; x < W + 8; x += 8) { box(k, x, gy, 8, H, '#1a1208'); box(k, x, gy, 8, 2, '#8a6a3a'); } }), 0, 0);
+    tent(g, cx, gy, S.wide ? 120 : 100, S.wide ? 70 : 60, t);
+    const names = ['ukingl_isback', 'GoofyIsHere_', 'Excavity', 'ItsSt4rdust', 'TofuuqMC', 'keibongo', 'MikyTiratore'], won = b > 2.6, cr = clamp((b - 3.6) * 4);
+    names.forEach((n, i) => {
+      const x = cx + (i - 3) * 19 + (i > 2 ? 4 : -4), goofy = n === 'GoofyIsHere_' && b > 1.6 && b < 2.6;
+      if (won && n === 'Excavity') return;
+      put(g, n, x, gy + 10, { view: 'front', a1: won ? -150 + Math.round(Math.sin(t * 6 + i)) * 20 : 0, dark: .5, rim, alpha: goofy ? (Math.sin(t * 9) > .2 ? 1 : .15) : 1, size: .85 });
+    });
+    if (won) { // the podium
+      const px = cx, py = gy - 20; box(g, px - 12, py, 24, 20, '#c8a040'); box(g, px - 12, py, 24, 1, '#ffe08a'); say(g, px, py + 14, '1', 1, '#3a2a08');
+      glow(g, px, py - 24, 40, '#ffe06a', .5); put(g, 'Excavity', px, py + 1, { view: 'front', a1: -170, a2: 170, dark: .35, rim: '#ffe08a' });
+      say(g, px, py - 46, '151', 1, '#ffe08a');
+    }
+    if (b > .8 && b < 2.2) { // outside, asking
+      const a = clamp((b - .8) * 4) * (1 - clamp((b - 1.9) * 4)), sx = cx + (S.wide ? 72 : 64);
+      put(g, 'Shido93', sx, gy + 1, { flip: sx > cx ? 1 : 0, a1: -150 + Math.round(Math.sin(t * 8)) * 20, a2: 8, dark: .5, rim, lx: sx > cx ? -1 : 1, alpha: a });
+      for (let i = 0; i < 4; i++) { const q = (t * .35 + i / 4) % 1; say(g, sx + (i % 2 ? 10 : -10), gy - 40 - q * 50, i % 2 ? 'pls' : 'tp', a * Math.sin(q * Math.PI), '#ff5a52'); }
+    }
+    if (cr > 0) [['starsteel_sword', -36], ['starsteel_ingot', 0], ['ender_eye', 36]].forEach(([k, dx], i) => {
+      const x = cx + dx, y = Math.round(H * .12); g.save(); g.globalAlpha = cr; glow(g, x, y + 6, 18, '#c9a6ff', .6);
+      const im = icon('chest'); if (im) g.drawImage(im, x - 8, y + 8, 16, 16);
+      const it = icon(k); if (it) g.drawImage(it, x - 7, y - 10 + Math.sin(t * 2 + i) * 2, 14, 14); g.restore();
+    });
+  },
+  forge(g, S, t) {
+    const { W, H, fx, gy, b } = S, ax = fx + 4, rim = '#ffb070';
+    g.drawImage(S.keep('smithy', (k, w, h) => {
+      for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) { const v = .35 + rnd(x + y * 3.3, 6) * .4; box(k, x, y, 8, 8, `rgb(${Math.round(60 * v)},${Math.round(40 * v)},${Math.round(34 * v)})`); }
+      for (let x = -8; x < w + 8; x += 8) { box(k, x, gy, 8, h, '#140c0a'); box(k, x, gy, 8, 1, '#5a3424'); }
+    }), 0, 0);
+    const q = (t * .9) % 1, side = Math.floor(t * .9) % 2, hit = q < .12 ? 1 - q / .12 : 0, exc = 1 - clamp((b - 2.55) * 4);
+    glow(g, ax, gy - 30, 120, '#ff7a1a', .35 + .3 * hit, 1.3);
+    anvil(g, ax, gy + 1, 2, .7 + .3 * hit);
+    const swing = s => (s === side ? (q < .12 ? -40 : q < .6 ? -40 - (q - .12) * 250 : -160) : -30);
+    put(g, 'ItsSt4rdust', ax - 34, gy + 1, { a1: swing(0), a2: 8, item: 'diamond_pickaxe', ia: 0, dark: .45, rim });
+    if (exc > 0) put(g, 'Excavity', ax + 34, gy + 1, { flip: 1, a1: swing(1), a2: 8, item: 'diamond_pickaxe', ia: 0, dark: .45, rim, lx: -1, alpha: exc });
+    if (exc > 0 || side === 0) strike(g, ax, gy - 30, q * 1.3);
+    const fr = clamp((b - 1.6) * 4) * (1 - clamp((b - 2.5) * 4));
+    if (fr > 0) { put(g, 'fragganox', ax - 80, gy + 1, { a1: -14, a2: 8, dark: .5, rim, alpha: fr }); say(g, ax - 80, gy - 44, '?', fr, '#9cf29c'); }
+    const n = b < .9 ? (b < .3 ? 1 : 2) : b < 2.6 ? 13 : 13 + Math.min(6, Math.floor((b - 2.6) * 8));
+    tag(g, ax, Math.round(H * .1) + 6, 'anvil', `Flawless ×${n}`, 1, '#ffd04a');
+    sparksUp(g, W, H, t, 26, ['#ff7a1a', '#ffb04a'], { v: .9 });
+  },
+  bots(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#9ab4ff', fgx = fx;
+    grad(g, W, H, [[0, '#020308'], [.6, '#080e1c'], [1, '#101828']]); stars(g, W, gy * .8, t, 70);
+    g.drawImage(ridge(S, 'n', { y: gy - 14, amp: 12, c: '#060a14', top: '#c8d4e6', seed: 31 }), 0, 0);
+    g.drawImage(S.keep('snowfield', k => { for (let x = -8; x < W + 8; x += 8) { const y = gy + Math.round(Math.sin(x * .045 + 3) * 1.4) * 2; box(k, x, y, 8, H, '#0a0e18'); box(k, x, y, 8, 2, '#c8d4e6'); } }), 0, 0);
+    const st = 1 - clamp((b - .55) * 4) + clamp((b - 1.4) * 4), come = clamp((b - .6) * 3), dead = b > 1.15 && b < 1.5, left = clamp((b - 2.6) * 4);
+    if (st > 0) put(g, 'ItsSt4rdust', fgx - (b < 1 ? 36 : 30), gy + 1, { a1: b < .5 ? -40 : -14, a2: 8, dark: .55, rim, alpha: clamp(st) * (1 - clamp((b - 3.2) * 3)) });
+    if (b < .55) tag(g, fgx - 36, gy - 54, 'netherite_ingot', '?', clamp(b * 4) * (1 - clamp((b - .4) * 6)), '#fff');
+    if (come > 0 && b < 2.6) for (const [n, d] of [['Shape1', 1], ['Shape2', -1]]) {
+      const x = fgx + d * (90 - 70 * come), hitting = b > .95 && b < 1.15 && (t * 4 + d) % 1 < .3;
+      put(g, n, x, gy + 1, { flip: d > 0 ? 1 : 0, a1: hitting ? -120 : -50, a2: 12, l1: -10, l2: 10, item: 'diamond_sword', dark: .2, lx: d > 0 ? -1 : 1, alpha: come * (1 - clamp((b - 1.5) * 4)) });
+    }
+    if (!dead && left < 1) put(g, 'fragganox', fgx, gy + 1, { a1: b > 1.5 && b < 2.6 ? -60 + Math.round(Math.sin(t * 7)) * 14 : -14, a2: 8, dark: .5, rim: b > .95 && b < 1.15 ? '#ff3a3a' : rim, alpha: 1 - left });
+    if (dead) { const q = clamp((b - 1.15) * 3); for (let i = 0; i < 18; i++) box(g, fgx + (rnd(i) - .5) * 40 * q, gy - 10 - rnd(i, 2) * 30 * Math.sin(q * Math.PI), 2, 2, rgba('#9cf29c', (1 - q).toFixed(2))); }
+    if (b > 1.6 && b < 2.6) say(g, fgx, gy - 44, 'AI?', clamp((b - 1.7) * 4) * (1 - clamp((b - 2.4) * 5)), '#9cf29c');
+    if (b > 2.9) { const a = clamp((b - 2.9) * 3), x = W - 30; glow(g, x, gy - 20, 70, '#ff7a1a', .5 * a); }
+  },
 };
 
 // ── Running it ───────────────────────────────────────────────────────────────
@@ -1105,7 +1437,7 @@ export function mountJournal(root, { loadSkin, reduceMotion }) {
   root.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) document.getElementById(b.dataset.go)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); });
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: innerWidth < 900 ? '-48% 0px -5% 0px' : '-22% 0px -22% 0px' });
   root.querySelectorAll('.jr-txt').forEach(x => io.observe(x));
-  ['mace', 'golden_apple', 'diamond_sword', 'iron_sword', 'starsteel_sword', 'diamond_pickaxe', 'totem_of_undying', 'netherite_ingot', 'blaze_rod', 'combat_potion', 'diamond_chestplate', ...VAULTS.map(v => `gems/${v[0]}`)].forEach(icon);
+  ['mace', 'golden_apple', 'diamond_sword', 'iron_sword', 'starsteel_sword', 'diamond_pickaxe', 'totem_of_undying', 'netherite_ingot', 'blaze_rod', 'combat_potion', 'diamond_chestplate', 'anvil', 'diamond_block', 'spyglass', 'chest', 'starsteel_ingot', 'ender_eye', 'netherite_ingot', ...VAULTS.map(v => `gems/${v[0]}`)].forEach(icon);
   DAY.players.forEach(async ([n]) => {
     const skin = await loadSkin(n);
     if (!skin || !live) return;
