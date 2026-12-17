@@ -22,11 +22,19 @@ export const SITE = {
   // Sunday; 16 Dec: -4.5, so all the rest land at 18:00 Italian time - delay 1.5). Only used while the server doesn't publish its
   // own clock (items.json), which already has it.
   delay:    1.5,
-  updated:  '2026-12-11',
+  updated:  '2026-12-17',
 };
 
 // ── News (newest first) ─────────────────────────────────────────────────────
 export const NEWS = [
+  {
+    date: '2026-12-17',
+    title: L('The final battle: Saturday 2 January', 'La battaglia finale: sabato 2 gennaio', 'Финальная битва: суббота, 2 января'),
+    body: L(
+      'Season 3 goes on through Christmas. It ends on <b>Saturday 2 January at 18:00</b> (Italian time, CET) with one last battle, everyone on the server together. Set aside the evening. It\'s on the <a href="#/rules">timeline</a>.',
+      'La Stagione 3 continua per tutte le feste di Natale. Finisce <b>sabato 2 gennaio alle 18:00</b> (ora italiana) con un\'ultima battaglia, tutto il server insieme. Tenetevi libera la serata. La trovate nel <a href="#/rules">calendario</a>.',
+      'Сезон 3 продолжится и на Рождество. Он закончится <b>в субботу, 2 января, в 18:00</b> по итальянскому времени (CET, 20:00 по Москве) последней битвой — весь сервер вместе. Освободите вечер. Дата есть в <a href="#/rules">графике сезона</a>.'),
+  },
   {
     date: '2026-12-11',
     title: L('Season 3 starts Saturday at 16:30', 'La Stagione 3 parte sabato alle 16:30', 'Сезон 3 стартует в субботу в 16:30'),
@@ -149,6 +157,11 @@ export const SEASON = [
             'Briar, Anchor, Chrono, Gambit — ключи нужно активировать, и все видят, как ты это делаешь.') },
   { at: 216, ids: ['???'], icon: '▓', name: L('???', '???', '???'), glitch: true,
     text: L('Not every portal is what it looks like.', 'Non tutti i portali sono quello che sembrano.', 'Не каждый портал — то, чем кажется.') },
+  // Saturday 2 January 2027, 18:00 Italian time (504 h + the 1.5 h delay after the 16:30 start).
+  { at: 504, ids: ['finale'], tex: 'end_crystal', icon: '⚔️', name: L('The final battle', 'La battaglia finale', 'Финальная битва'),
+    text: L('Saturday 2 January, 18:00 Italian time: the season ends in one last fight, everyone on the server together. Be there.',
+            'Sabato 2 gennaio, alle 18:00 ora italiana: la stagione finisce con un\'ultima battaglia, tutto il server insieme. Non mancate.',
+            'Суббота, 2 января, 18:00 по итальянскому времени (20:00 по Москве): сезон закончится последней битвой — весь сервер вместе. Будьте там.') },
 ];
 
 // ── Gems (Season 3) ─────────────────────────────────────────────────────────
