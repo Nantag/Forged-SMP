@@ -624,9 +624,9 @@ const DAY5 = {
                 'Alle 21:11 Shido93 ha già bruciato tre totem contro nantag. keibongo lascia Excavity con ItsSt4rdust e viene a dare una mano. Alle 21:15 salta il quarto totem, e Shido93 muore in una buca scavata con le proprie mani. nantag riscuote la taglia: una di quelle di Aresbello10.',
                 'К 21:11 у Shido93 позади три тотема, сожжённых в бою с nantag. keibongo оставляет Excavity с ItsSt4rdust и идёт на помощь. В 21:15 уходит четвёртый тотем, и Shido93 погибает в собственноручно вырытой яме. nantag забирает награду — одну из тех, что назначает Aresbello10.'),
         say: [['nantag', 'gg'], ['keibongo', 'gg'], ['Shido93', 'gg']] },
-      { text: L('21:17, the second round. keibongo goes back to ItsSt4rdust, and at 21:22 Excavity finishes it with a crossbow.',
-                '21:17, il secondo round. keibongo torna su ItsSt4rdust, e alle 21:22 Excavity chiude con una balestra.',
-                '21:17, второй раунд. keibongo возвращается к ItsSt4rdust, и в 21:22 Excavity заканчивает дело арбалетом.'),
+      { text: L('21:17, the second round. keibongo goes back to ItsSt4rdust, and at 21:22 Excavity finishes it with a TNT minecart.',
+                '21:17, il secondo round. keibongo torna su ItsSt4rdust, e alle 21:22 Excavity chiude con un carrello di TNT.',
+                '21:17, второй раунд. keibongo возвращается к ItsSt4rdust, и в 21:22 Excavity заканчивает дело вагонеткой с динамитом.'),
         say: [['Excavity', 'gg']] },
       { text: L('They keep sparring until 21:36. A few more totems go, and nobody else dies.',
                 'Continuano ad allenarsi fino alle 21:36. Salta qualche altro totem, e non muore più nessuno.',
@@ -1911,14 +1911,15 @@ const SCENES = {
     const ex = cx + 34;
     if (!r2) { // ItsSt4rdust against keibongo and Excavity, then Excavity alone
       put(g, 'ItsSt4rdust', ex, gy + 1, { a1: -110 + Math.round(Math.sin(t * 9 + 4)) * 30, a2: 8, item: 'starsteel_sword', ia: -30, dark: .45, rim });
-      put(g, 'Excavity', ex + 28, gy + 1, { flip: 1, a1: -90, a2: 8, item: 'bow', ia: 0, dark: .45, rim, lx: -1 });
+      put(g, 'Excavity', ex + 28, gy + 1, { flip: 1, a1: -90, a2: 8, dark: .45, rim, lx: -1 });
       if (b < 5.6) put(g, 'keibongo', ex + 52, gy + 1, { flip: 1, a1: -110 + Math.round(Math.sin(t * 9 + 5)) * 30, a2: 8, item: 'tramonto', ia: -30, dark: .45, rim, lx: -1 });
       return;
     }
     const f = clamp((b - 7.2) * 3);
     if (!xDead) put(g, 'ItsSt4rdust', ex, gy + 1, { a1: -110 + Math.round(Math.sin(t * 9 + 4)) * 30, a2: 8, item: 'starsteel_sword', ia: -30, dark: .45, rim: f > 0 ? '#ff3a3a' : rim });
     put(g, 'keibongo', ex - 26, gy + 1, { a1: -110 + Math.round(Math.sin(t * 9 + 5)) * 30, a2: 8, item: 'tramonto', ia: -30, dark: .45, rim });
-    put(g, 'Excavity', ex + 40, gy + 1, { flip: 1, a1: -90, a2: 8, item: 'bow', ia: 0, dark: .45, rim, lx: -1 });
+    put(g, 'Excavity', ex + 40, gy + 1, { flip: 1, a1: -90, a2: 8, dark: .45, rim, lx: -1 });
+    if (b > 6.9 && b < 7.15) { const q = clamp((b - 6.9) * 4), mx = ex + 34 - q * 30; box(g, mx - 8, gy - 9, 16, 7, '#5a5a64'); box(g, mx - 8, gy - 9, 16, 1, '#9a9aa4'); box(g, mx - 6, gy - 15, 12, 6, '#d8342c'); box(g, mx - 6, gy - 13, 12, 2, '#f2f2ee'); box(g, mx - 6, gy - 2, 3, 3, '#2a2a30'); box(g, mx + 3, gy - 2, 3, 3, '#2a2a30'); }
     if (b > 7.1 && b < 7.6) { const q = clamp((b - 7.1) * 3); glow(g, ex, gy - 26, 40 * q + 6, '#ffb040', .8 * (1 - q)); for (let i = 0; i < 16; i++) { const a = rnd(i) * TAU; box(g, ex + Math.cos(a) * q * 30, gy - 26 + Math.sin(a) * q * 30, 2, 2, i % 2 ? '#ff5a52' : '#ffe08a'); } }
   },
 };
