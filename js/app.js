@@ -4,11 +4,11 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
   BREWS, REAGENTS, BREW_STEPS,
-} from './data.js?v=20261217c';
-import { initFx, mountFx, sparks } from './fx.js?v=20261217c';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261217c';
-import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261217c';
-import { SUPREME_PAGE, supremePage, mountSupreme, initSupreme, supremeRoll, supremeShelf, supremeCard } from './supreme.js?v=20261217c';
+} from './data.js?v=20261218a';
+import { initFx, mountFx, sparks } from './fx.js?v=20261218a';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261218a';
+import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261218a';
+import { SUPREME_PAGE, supremePage, mountSupreme, initSupreme, supremeRoll, supremeShelf, supremeCard } from './supreme.js?v=20261218a';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
