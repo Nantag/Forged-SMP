@@ -725,9 +725,6 @@ const DAY6 = {
       { text: L('19:28. Then it stops, and something goes quiet for a while. It is not the first time.',
                 '19:28. Poi si ferma, e qualcosa resta in silenzio per un po\'. Non è la prima volta.',
                 '19:28. Потом всё кончается, и что-то надолго затихает. Уже не в первый раз.') },
-      { text: L('Whatever LuckyFirstGold carries is 78% of the way there now. Nobody says where "there" is.',
-                'Qualunque cosa LuckyFirstGold si porti dietro, adesso è al 78% del cammino. Nessuno dice verso dove.',
-                'Что бы LuckyFirstGold ни носил с собой, теперь это на 78% пути. Куда — никто не говорит.') },
       { text: L('Back at 18:56, in the web, LuckyFirstGold swore it was not him. Maybe it wasn\'t.',
                 'Alle 18:56, nella ragnatela, LuckyFirstGold giurava di non essere stato lui. Forse non lo era.',
                 'В 18:56, у паутины, LuckyFirstGold клялся, что это был не он. Может, и правда не он.'),
@@ -2230,10 +2227,7 @@ const SCENES = {
     } else put(g, 'LuckyFirstGold', lx, gy + 1, { a1: quiet ? -10 : -14, a2: 8, dark: .65, rim: quiet ? '#6a3a44' : '#a03040' });
     if (quiet) {
       for (let i = 0; i < 3; i++) say(g, lx + 14 + i * 7, gy - 46 - i * 9 - (t * 6 % 9), 'z', clamp((b - 2.7) * 3) * .6, '#8a5a66');
-      if (b > 3.5) { const p = .78 * clamp((b - 3.5) * 1.5), w = Math.min(160, W * .5), x0 = Math.round(fx - w / 2), y0 = Math.round(H * .16);
-        box(g, x0 - 1, y0 - 1, w + 2, 8, '#2a0a10'); box(g, x0, y0, w, 6, '#0a0306'); box(g, x0, y0, Math.round(w * p), 6, '#b0101e'); box(g, x0, y0, Math.round(w * p), 1, '#ff5a64');
-        say(g, fx, y0 + 22, Math.round(p * 100) + '%', 1, '#ff5a64'); }
-      if (b > 4.5) web(g, lx + 44, gy - 18, 18, clamp((b - 4.5) * 3) * .8);
+      if (b > 3.5) web(g, lx + 44, gy - 18, 18, clamp((b - 3.5) * 3) * .8);
     }
   },
   caduto(g, S, t) {
