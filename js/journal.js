@@ -712,6 +712,27 @@ const DAY6 = {
                 '20:35 и 21:01. Shido93 обрушивается с неба с Fallen Angel — дважды. Семь смертей. А потом Shido93 зовёт.'),
         say: [['Shido93', 'mystic'], ['Shido93', 'come get your loot']] },
     ] },
+    { id: 'second', time: '19:24', title: L('That was not me', 'Non sono stato io', 'Это был не я'), beats: [
+      { text: L('19:24. LuckyFirstGold, somewhere far from spawn, and it is getting dark.',
+                '19:24. LuckyFirstGold, da qualche parte lontano dallo spawn, e si fa buio.',
+                '19:24. LuckyFirstGold где-то далеко от спавна, и темнеет.') },
+      { text: L('19:26. LuckyFirstGold says something. Not in chat, and not to anyone online.',
+                '19:26. LuckyFirstGold dice qualcosa. Non in chat, e non a qualcuno online.',
+                '19:26. LuckyFirstGold что-то произносит. Не в чат и никому из тех, кто в игре.') },
+      { text: L('For the next two minutes LuckyFirstGold moves faster than the server can follow. The server\'s log fills with complaints.',
+                'Per i due minuti successivi LuckyFirstGold si muove più veloce di quanto il server riesca a seguire. Il log del server si riempie di proteste.',
+                'Следующие две минуты LuckyFirstGold движется быстрее, чем сервер успевает следить. Лог сервера забивается жалобами.') },
+      { text: L('19:28. Then it stops, and something goes quiet for a while. It is not the first time.',
+                '19:28. Poi si ferma, e qualcosa resta in silenzio per un po\'. Non è la prima volta.',
+                '19:28. Потом всё кончается, и что-то надолго затихает. Уже не в первый раз.') },
+      { text: L('Whatever LuckyFirstGold carries is 78% of the way there now. Nobody says where "there" is.',
+                'Qualunque cosa LuckyFirstGold si porti dietro, adesso è al 78% del cammino. Nessuno dice verso dove.',
+                'Что бы LuckyFirstGold ни носил с собой, теперь это на 78% пути. Куда — никто не говорит.') },
+      { text: L('Back at 18:56, in the web, LuckyFirstGold swore it was not him. Maybe it wasn\'t.',
+                'Alle 18:56, nella ragnatela, LuckyFirstGold giurava di non essere stato lui. Forse non lo era.',
+                'В 18:56, у паутины, LuckyFirstGold клялся, что это был не он. Может, и правда не он.'),
+        say: [['LuckyFirstGold', 'That was not me'], ['LuckyFirstGold', 'I swear']] },
+    ] },
     { id: 'caduto', time: '19:42', title: L('Caduto', 'Caduto', 'Caduto'), beats: [
       { text: L('19:42. MikyTiratore, a creeper.', '19:42. MikyTiratore, un creeper.', '19:42. MikyTiratore — крипер.') },
       { text: L('20:10 and 20:11, two zombies. 20:25, two more, thirty seconds apart. 20:28, an iron golem.',
@@ -2192,6 +2213,28 @@ const SCENES = {
     if (k === 3) { zombie(g, mx + 40, gy + 1); tag(g, mx, gy - 56, 'ender_pearl', '-50%', 1, '#e87ae8'); }
     if (k === 4) { creeper(g, mx + 36, gy + 1, 1); const q = (t * .5) % 1; if (q < .5) { const x = W * .9 - q * W * .9, y = H * .05 + q * gy * 1.2; for (let i = 0; i < 12; i++) box(g, x + i * 3, y - i * 2, 3, 3, rgba('#ffb060', (1 - i / 12).toFixed(2))); glow(g, x, y, 14, '#ff8a2a', .8); } }
     if (k >= 5) { const q = (t * .7) % 1, y = gy - 140 + Math.min(1, q * 2) * 140; put(g, 'Shido93', mx + 30, y + 1, { flip: 1, a1: -170, a2: -150, item: 'mace', ia: 20, dark: .3, rim, lx: -1 }); if (q > .5 && q < .62) burst(g, mx + 20, gy - 10, (q - .5) * 8); say(g, mx + 30, Math.round(H * .2), 'come get your loot', clamp((b - 5) * 3), '#ff5a52'); }
+  },
+  second(g, S, t) {
+    const { W, H, fx, gy, b } = S, lx = fx - 10;
+    grad(g, W, H, [[0, '#030205'], [.6, '#0e070c'], [1, '#1c0a10']]); stars(g, W, gy * .6, t, 50);
+    g.drawImage(ridge(S, 'sr', { y: gy - 10, amp: 10, c: '#0a0508', top: '#2a1018', seed: 41 }), 0, 0);
+    g.drawImage(ground(S, 'sg', '#2a2a24', '#0c0a0c', 7), 0, 0);
+    const fast = b > .8 && b < 2.6, quiet = b >= 2.6;
+    if (b > .7 && b < 1.4) { const q = clamp((b - .7) * 2); glow(g, lx, gy - 30, 30 + 40 * q, '#c0101a', .5 * q); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + t, r = 14 + q * 18; box(g, lx + Math.cos(a) * r, gy - 30 + Math.sin(a) * r * .6, 2, 2, '#1a0006'); } }
+    if (fast) {
+      const x = lx + Math.sin(t * 3.1) * W * .32, y = gy - Math.abs(Math.sin(t * 2.3)) * 40;
+      for (let k = 6; k >= 1; k--) put(g, 'LuckyFirstGold', x - Math.cos(t * 3.1) * k * 9, y + 1, { a1: -90, a2: 30, lean: 25, dark: .7, rim: '#ff2a3a', alpha: .12 * (7 - k) / 6 });
+      put(g, 'LuckyFirstGold', x, y + 1, { a1: -90, a2: 30, lean: 25, dark: .6, rim: '#ff2a3a' });
+      glow(g, x, y - 26, 40, '#ff1a2a', .45);
+      for (let i = 0; i < 20; i++) box(g, (rnd(i, 3) * W + t * 140 * (1 + rnd(i))) % W, rnd(i, 4) * gy, 6 + rnd(i, 5) * 10, 1, 'rgba(255,40,60,.35)');
+    } else put(g, 'LuckyFirstGold', lx, gy + 1, { a1: quiet ? -10 : -14, a2: 8, dark: .65, rim: quiet ? '#6a3a44' : '#a03040' });
+    if (quiet) {
+      for (let i = 0; i < 3; i++) say(g, lx + 14 + i * 7, gy - 46 - i * 9 - (t * 6 % 9), 'z', clamp((b - 2.7) * 3) * .6, '#8a5a66');
+      if (b > 3.5) { const p = .78 * clamp((b - 3.5) * 1.5), w = Math.min(160, W * .5), x0 = Math.round(fx - w / 2), y0 = Math.round(H * .16);
+        box(g, x0 - 1, y0 - 1, w + 2, 8, '#2a0a10'); box(g, x0, y0, w, 6, '#0a0306'); box(g, x0, y0, Math.round(w * p), 6, '#b0101e'); box(g, x0, y0, Math.round(w * p), 1, '#ff5a64');
+        say(g, fx, y0 + 22, Math.round(p * 100) + '%', 1, '#ff5a64'); }
+      if (b > 4.5) web(g, lx + 44, gy - 18, 18, clamp((b - 4.5) * 3) * .8);
+    }
   },
   caduto(g, S, t) {
     const { W, H, fx, gy, b } = S, mx = fx - 10, rim = '#ffe0c0';
