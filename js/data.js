@@ -158,10 +158,10 @@ export const SEASON = [
   { at: 216, ids: ['???'], icon: '▓', name: L('???', '???', '???'), glitch: true,
     text: L('Not every portal is what it looks like.', 'Non tutti i portali sono quello che sembrano.', 'Не каждый портал — то, чем кажется.') },
   // Saturday 2 January 2027, 18:00 Italian time (504 h + the 1.5 h delay after the 16:30 start).
-  { at: 504, ids: ['finale'], tex: 'end_crystal', icon: '⚔️', name: L('The final battle', 'La battaglia finale', 'Финальная битва'),
-    text: L('Saturday 2 January, 18:00 Italian time: the season ends in one last fight, everyone on the server together. Be there.',
-            'Sabato 2 gennaio, alle 18:00 ora italiana: la stagione finisce con un\'ultima battaglia, tutto il server insieme. Non mancate.',
-            'Суббота, 2 января, 18:00 по итальянскому времени (20:00 по Москве): сезон закончится последней битвой — весь сервер вместе. Будьте там.') },
+  { at: 504, ids: ['finale'], tex: 'end_crystal', icon: '⚔️', name: L('The End · The final battle', 'L\'End · La battaglia finale', 'Энд · Финальная битва'),
+    text: L('Saturday 2 January, 18:00 Italian time: the End opens, and the season ends in one last fight, everyone on the server together. Be there.',
+            'Sabato 2 gennaio, alle 18:00 ora italiana: si apre l\'End, e la stagione finisce con un\'ultima battaglia, tutto il server insieme. Non mancate.',
+            'Суббота, 2 января, 18:00 по итальянскому времени (20:00 по Москве): открывается Энд, и сезон заканчивается последней битвой — весь сервер вместе. Будьте там.') },
 ];
 
 // ── Events (#/rules/events): dated server events, with a live countdown on the rules page ──────────────────────
@@ -169,9 +169,9 @@ export const EVENTS = [
   { at: '2027-01-02T18:00:00+01:00', hours: 3, tex: 'end_crystal',
     name: L('The final battle', 'La battaglia finale', 'Финальная битва'),
     when: L('Saturday 2 January, 18:00 Italian time (CET)', 'Sabato 2 gennaio, ore 18:00 (ora italiana)', 'Суббота, 2 января, 18:00 по итальянскому времени (20:00 по Москве)'),
-    text: L('Season 3 ends with one last fight, everyone on the server together. Nobody signs up and nobody sits it out.',
-            'La Stagione 3 finisce con un\'ultima battaglia, tutto il server insieme. Non ci si iscrive e nessuno resta fuori.',
-            'Сезон 3 закончится последней битвой — весь сервер вместе. Записываться не нужно, и в стороне не останется никто.'),
+    text: L('Season 3 ends with one last fight, everyone on the server together. Nobody signs up and nobody sits it out. The End opens the same moment.',
+            'La Stagione 3 finisce con un\'ultima battaglia, tutto il server insieme. Non ci si iscrive e nessuno resta fuori. Nello stesso momento si apre l\'End.',
+            'Сезон 3 закончится последней битвой — весь сервер вместе. Записываться не нужно, и в стороне не останется никто. В тот же момент откроется Энд.'),
     tips: L([
       'Be online a few minutes before 18:00: it starts for everyone at once.',
       'Bring your best gear, potions and food. Stock up in the days before.',
@@ -804,8 +804,10 @@ export const FAQ = [
 export const DIMENSIONS = [
   { key: 'nether', id: 'nether', tex: 'netherrack', icon: '🔥', name: L('The Nether', 'Il Nether', 'Незер'), opensAfterHours: 2,
     text: L('Opens two hours into the season, when the border grows to 2,500 blocks each way.', 'Si apre due ore dopo l\'inizio della stagione, quando il confine si allarga a 2.500 blocchi in ogni direzione.', 'Открывается через два часа после начала сезона, когда граница расширяется до 2500 блоков в каждую сторону.') },
-  { key: 'end', tex: 'ender_eye', icon: '🌌', name: L('The End', 'L\'End', 'Энд'), closed: true,
-    text: L('Closed for now.', 'Chiuso, per ora.', 'Пока закрыт.') },
+  { key: 'end', id: 'finale', tex: 'ender_eye', icon: '🌌', name: L('The End', 'L\'End', 'Энд'), opensAt: '2027-01-02T18:00:00+01:00',
+    text: L('Opens with the final battle: Saturday 2 January, 18:00 Italian time. Its portals work from then on.',
+            'Si apre con la battaglia finale: sabato 2 gennaio, alle 18:00 ora italiana. Da lì i suoi portali funzionano.',
+            'Откроется вместе с финальной битвой: суббота, 2 января, 18:00 по итальянскому времени (20:00 по Москве). С этого момента порталы работают.') },
 ];
 
 export const MECHANICS = [
