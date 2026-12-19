@@ -1678,3 +1678,16 @@ body.tr-on .footer, body.tr-on .nav-discord { display: none; }
 .brew-steps p { margin: 0; font-size: .9rem; color: var(--text2); }
 .brew-steps p b { color: var(--text); }
 @media (max-width: 480px) { .brew-row { gap: .3rem; } .brew-it { width: auto; flex: 1; min-width: 0; } .brew-it span { overflow-wrap: anywhere; } }
+
+/* Events (rules page) */
+.event-card { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--ember) 55%, var(--line)); box-shadow: 0 0 24px color-mix(in srgb, var(--ember) 18%, transparent); }
+.event-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--ember) 16%, transparent), transparent 60%); pointer-events: none; }
+.ev-top { display: flex; gap: .9rem; align-items: center; }
+.ev-top h3 { margin: 0; }
+.ev-when { margin: .15rem 0 0; font: 600 .85rem var(--mono); color: var(--ember2); }
+.ev-state { font: 600 1.05rem var(--mono); margin: .8rem 0 .4rem; }
+.ev-cd b { color: var(--ember2); }
+.ev-live { color: #ff5a5a; animation: evPulse 1.2s infinite; }
+.ev-over { color: var(--text2); }
+.ev-tips { margin: .4rem 0 0; padding-left: 1.2rem; color: var(--text2); }
+@keyframes evPulse { 50% { opacity: .45; } }

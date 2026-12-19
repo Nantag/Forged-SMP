@@ -3,12 +3,12 @@ import {
   RIFT_KINDS, RIFT_TIERS, RIFT_ROOMS, RIFT_CHALLENGES, GEM_KEY_FRAMES, GEM_VAULTS,
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
-  BREWS, REAGENTS, BREW_STEPS,
-} from './data.js?v=20261218c';
-import { initFx, mountFx, sparks } from './fx.js?v=20261218c';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261218c';
-import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261218c';
-import { SUPREME_PAGE, supremePage, mountSupreme, initSupreme, supremeRoll, supremeShelf, supremeCard } from './supreme.js?v=20261218c';
+  BREWS, REAGENTS, BREW_STEPS, EVENTS,
+} from './data.js?v=20261219a';
+import { initFx, mountFx, sparks } from './fx.js?v=20261219a';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261219a';
+import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261219a';
+import { SUPREME_PAGE, supremePage, mountSupreme, initSupreme, supremeRoll, supremeShelf, supremeCard } from './supreme.js?v=20261219a';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -176,6 +176,8 @@ const U = {
   calStar: L('During a Starfall, star-touched meteors fall too: forging on them is free.', 'Durante una Starfall cadono anche meteore toccate dalle stelle: forgiarci sopra è gratis.', 'Во время Starfall падают и звёздные метеориты: ковать на них бесплатно.'),
   open: L('Open', 'Aperto', 'Открыто'), opensIn: L('Opens in', 'Si apre tra', 'Откроется через'), closed: L('Closed', 'Chiuso', 'Закрыто'),
   afterStart: L('{t} after the season starts', '{t} dopo l\'inizio della stagione', 'через {t} после начала сезона'),
+  eventsT: L('Events', 'Eventi', 'Ивенты'),
+  eventsLead: L('Server-wide events on a set date. Times are Italian time (CET).', 'Eventi per tutto il server, a una data precisa. Gli orari sono in ora italiana.', 'Ивенты для всего сервера в назначенный день. Время указано итальянское (CET, Москва +2 ч).'),
   seasonT: L('The season', 'La stagione', 'Сезон'),
   seasonLead: L('Season 3 doesn\'t hand you everything on day one. It opens up a piece at a time — each step arrives with a title on screen, and the in-game guide (/guide) gets its page.',
                'La Stagione 3 non ti dà tutto il primo giorno. Si apre un pezzo alla volta — ogni novità viene annunciata sullo schermo, e nella guida in gioco (/guide) compare la sua pagina.',
@@ -1145,10 +1147,19 @@ const stepState = s => {
   const when = at + stepHours(s.at) * 3600000;
   return when <= Date.now() ? `<span class="dim-open">● ${u('open')}</span>` : `${u('opensIn')} <b>${countdown(when - Date.now())}</b>`;
 };
+// An event's countdown: days to go, "happening now" for its hours, then over.
+function eventState(e) {
+  const at = Date.parse(e.at), now = Date.now();
+  if (now < at) return `<span class="ev-cd">⏳ ${esc(t(L('Starts in', 'Inizia tra', 'До начала')))} <b>${countdown(at - now)}</b></span>`;
+  if (now < at + (e.hours || 3) * 3600e3) return `<span class="ev-live">● ${esc(t(L('Happening now', 'In corso', 'Идёт прямо сейчас')))}</span>`;
+  return `<span class="ev-over">✓ ${esc(t(L('Over', 'Concluso', 'Завершено')))}</span>`;
+}
+
 function tickCountdowns() {
   const tick = () => {
     document.querySelectorAll('[data-dim]').forEach(el => { el.innerHTML = dimState(DIMENSIONS.find(d => d.key === el.dataset.dim)); });
     document.querySelectorAll('[data-step]').forEach(el => { el.innerHTML = stepState(SEASON[+el.dataset.step]); });
+    document.querySelectorAll('[data-event]').forEach(el => { el.innerHTML = eventState(EVENTS[+el.dataset.event]); });
     document.querySelectorAll('[data-launch]').forEach(el => {
       const left = launchAt() - Date.now();
       if (left <= 0) el.closest('.since').innerHTML = seasonLine(); else el.textContent = countdown(left);
@@ -1161,7 +1172,17 @@ function tickCountdowns() {
 
 PAGES.rules = () => `
   ${head(u('rules'), u('rulesLead'))}
-  ${jumpNav([['season', u('seasonT')], ['dimensions', u('dimensions')], ['mechanics', u('mechanics')], ['game', u('gameRules')], ['discord', u('discordRules')]], 'rules')}
+  ${jumpNav([['events', u('eventsT')], ['season', u('seasonT')], ['dimensions', u('dimensions')], ['mechanics', u('mechanics')], ['game', u('gameRules')], ['discord', u('discordRules')]], 'rules')}
+
+  ${section(u('eventsT'), `
+    <p>${u('eventsLead')}</p>
+    ${EVENTS.map((e, i) => `
+      <div class="card event-card">
+        <div class="ev-top">${mcSlot(e.tex, 40)}<div><h3>${esc(t(e.name))}</h3><p class="ev-when">${esc(t(e.when))}</p></div></div>
+        <p class="ev-state" data-event="${i}">${eventState(e)}</p>
+        <p>${esc(t(e.text))}</p>
+        <ul class="ev-tips">${t(e.tips).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>`).join('')}`, 'events')}
 
   ${section(u('seasonT'), `
     <p>${u('seasonLead')}</p>

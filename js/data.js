@@ -22,7 +22,7 @@ export const SITE = {
   // Sunday; 16 Dec: -4.5, so all the rest land at 18:00 Italian time - delay 1.5). Only used while the server doesn't publish its
   // own clock (items.json), which already has it.
   delay:    1.5,
-  updated:  '2026-12-17',
+  updated:  '2026-12-19',
 };
 
 // ── News (newest first) ─────────────────────────────────────────────────────
@@ -31,7 +31,7 @@ export const NEWS = [
     date: '2026-12-17',
     title: L('The final battle: Saturday 2 January', 'La battaglia finale: sabato 2 gennaio', 'Финальная битва: суббота, 2 января'),
     body: L(
-      'Season 3 goes on through Christmas. It ends on <b>Saturday 2 January at 18:00</b> (Italian time, CET) with one last battle, everyone on the server together. Set aside the evening. It\'s on the <a href="#/rules">timeline</a>.',
+      'Season 3 goes on through Christmas. It ends on <b>Saturday 2 January at 18:00</b> (Italian time, CET) with one last battle, everyone on the server together. Set aside the evening. It\'s on the <a href="#/rules/events">rules page</a>.',
       'La Stagione 3 continua per tutte le feste di Natale. Finisce <b>sabato 2 gennaio alle 18:00</b> (ora italiana) con un\'ultima battaglia, tutto il server insieme. Tenetevi libera la serata. La trovate nel <a href="#/rules">calendario</a>.',
       'Сезон 3 продолжится и на Рождество. Он закончится <b>в субботу, 2 января, в 18:00</b> по итальянскому времени (CET, 20:00 по Москве) последней битвой — весь сервер вместе. Освободите вечер. Дата есть в <a href="#/rules">графике сезона</a>.'),
   },
@@ -162,6 +162,32 @@ export const SEASON = [
     text: L('Saturday 2 January, 18:00 Italian time: the season ends in one last fight, everyone on the server together. Be there.',
             'Sabato 2 gennaio, alle 18:00 ora italiana: la stagione finisce con un\'ultima battaglia, tutto il server insieme. Non mancate.',
             'Суббота, 2 января, 18:00 по итальянскому времени (20:00 по Москве): сезон закончится последней битвой — весь сервер вместе. Будьте там.') },
+];
+
+// ── Events (#/rules/events): dated server events, with a live countdown on the rules page ──────────────────────
+export const EVENTS = [
+  { at: '2027-01-02T18:00:00+01:00', hours: 3, tex: 'end_crystal',
+    name: L('The final battle', 'La battaglia finale', 'Финальная битва'),
+    when: L('Saturday 2 January, 18:00 Italian time (CET)', 'Sabato 2 gennaio, ore 18:00 (ora italiana)', 'Суббота, 2 января, 18:00 по итальянскому времени (20:00 по Москве)'),
+    text: L('Season 3 ends with one last fight, everyone on the server together. Nobody signs up and nobody sits it out.',
+            'La Stagione 3 finisce con un\'ultima battaglia, tutto il server insieme. Non ci si iscrive e nessuno resta fuori.',
+            'Сезон 3 закончится последней битвой — весь сервер вместе. Записываться не нужно, и в стороне не останется никто.'),
+    tips: L([
+      'Be online a few minutes before 18:00: it starts for everyone at once.',
+      'Bring your best gear, potions and food. Stock up in the days before.',
+      'Join the Discord voice channel if you can: you\'ll want to hear what\'s going on.',
+      'The usual rules still apply during the battle.',
+    ], [
+      'Entrate qualche minuto prima delle 18:00: parte per tutti nello stesso momento.',
+      'Portate il vostro equipaggiamento migliore, pozioni e cibo. Preparatevi nei giorni prima.',
+      'Se potete, entrate nel canale vocale del Discord: vorrete sentire cosa succede.',
+      'Durante la battaglia valgono le solite regole.',
+    ], [
+      'Будьте онлайн за несколько минут до 18:00 (20:00 по Москве): начнётся для всех одновременно.',
+      'Возьмите лучшее снаряжение, зелья и еду. Запаситесь заранее.',
+      'По возможности зайдите в голосовой канал Discord — вам захочется слышать, что происходит.',
+      'Во время битвы действуют обычные правила.',
+    ]) },
 ];
 
 // ── Gems (Season 3) ─────────────────────────────────────────────────────────

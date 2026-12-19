@@ -3,7 +3,7 @@
 // To find it: #/supreme, or type "supreme" (or "omega") anywhere on the site.
 // Its texture is the resource pack's own (honoredone supreme_gem.png): 32 frames of 128 px, one a tick, blended
 // into each other as the game does ("interpolate": true).
-import { sparks } from './fx.js?v=20261218c';
+import { sparks } from './fx.js?v=20261219a';
 
 const L = (en, it, ru) => ({ en, it, ru });
 export const SUPREME_PAGE = 'supreme';
