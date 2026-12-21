@@ -10,7 +10,7 @@ const COLOR = {
   R3pl4yk: '#f08a63', Excavity: '#9fb2cc', LuckyFirstGold: '#ffe08a', shigan00: '#86e6c4', skubimurfi: '#e3b0f2',
   B_WordSpamming: '#8fd0ff', BestPabloYT: '#ffb38a', Fenrift: '#a6b8ff', '2bd7': '#c8d08a',
   Wyzz111: '#ff7fa8', fragganox: '#9cf29c', BQWN: '#d8c08a', Waffles_and_Dogs: '#e8b46a', MikyTiratore: '#6ad0a0',
-  MMysticat: '#e87ae8', CrafterRa: '#f0b860',
+  MMysticat: '#e87ae8', CrafterRa: '#f0b860', Pape_2244: '#40c8ff',
 };
 
 // A beat is one stop of the text. say: chat lines; at: the mace's clock, in seconds left.
@@ -893,7 +893,232 @@ const DAY7 = {
   end: L('22:06. MikyTiratore: "yo guys do u have strings?"', '22:06. MikyTiratore: "yo guys do u have strings?"', '22:06. MikyTiratore: "yo guys do u have strings?"'),
   source: L('Taken from the server\'s own Chronicle and log, for the whole day. Chat lines are the players\' words; some lines between them are left out. Staff and their tests are left out of the story, and staff out of the count. Deaths inside events don\'t count.', 'Tratto dal Chronicle e dal log del server, per tutta la giornata. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Lo staff e i suoi test sono fuori dal racconto, e lo staff è fuori dal conto. Le morti dentro gli eventi non contano.', 'По записям Chronicle и логу самого сервера, за весь день. Реплики — слова игроков, часть строк между ними опущена. Администрация и её тесты не входят в рассказ, а сама администрация — в итог. Смерти внутри ивентов не считаются.'),
 };
-const DAYS = [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7], LATEST = DAYS[DAYS.length - 1];
+const DAY8 = {
+  id: 8, cover: 'cover8', from: 0, to: 1440, ticks: [[0, '00:00'], [360, '06:00'], [720, '12:00'], [1080, '18:00'], [1440, '24:00']],
+  title: L('Day eight', 'Giorno otto', 'День восьмой'),
+  date: L('Season 3, Saturday 19 December 2026', 'Stagione 3, sabato 19 dicembre 2026', 'Сезон 3, суббота, 19 декабря 2026'),
+  lead: L('A head for a base, a destroyer of multiverses nobody turns up for, and a vote about a bug. In the evening The Overgrowth opens, Morwen falls, and Aresbello10 remembers a promise.', 'Una testa in cambio di una base, un distruttore di multiversi per cui non si presenta nessuno, e una votazione su un bug. In serata si apre The Overgrowth, Morwen cade, e Aresbello10 si ricorda di una promessa.', 'Голова в обмен на базу, разрушитель мультивселенных, к которому никто не выходит, и голосование из-за бага. Вечером открывается The Overgrowth, Morwen падает, а Aresbello10 вспоминает об обещании.'),
+  askSub: L('Day eight: a head, a vote, a vault grown over, and a promise.', 'Giorno otto: una testa, una votazione, un caveau ricoperto di rovi, e una promessa.', 'День восьмой: голова, голосование, заросшее хранилище и обещание.'),
+  chapters: [
+    { id: 'early', time: '10:06', title: L('Everything has its time', 'Ogni cosa ha il suo tempo', 'Всему своё время'), beats: [
+      { text: L('10:06. Aresbello10 expected more company this early. nantag has a question from the first day.', '10:06. Aresbello10 si aspettava più gente a quest\'ora. nantag ha una domanda che viene dal primo giorno.', '10:06. Aresbello10 ждал(а) больше народу в такую рань. У nantag есть вопрос ещё с первого дня.'),
+        say: [['Aresbello10', 'i thought more people would be online rn'], ['nantag', 'non dovevi tipo uccidermi te?'], ['Aresbello10', 'ogni cosa ha il suo tempo'], ['nantag', 'someday somehow peggio di parrot']] },
+      { text: L('11:03. MikyTiratore is building a new base, and Aresbello10 is moving house. At 11:08, a line no player wrote: "The ground is warm this morning. It has never been warm."',
+                '11:03. MikyTiratore si sta facendo una base nuova, e Aresbello10 sta traslocando. Alle 11:08, una riga che nessun giocatore ha scritto: "The ground is warm this morning. It has never been warm."',
+                '11:03. MikyTiratore строит новую базу, а Aresbello10 переезжает. В 11:08 — строка, которую не писал ни один игрок: "The ground is warm this morning. It has never been warm."'),
+        say: [['MikyTiratore', 'STO FACENDO BASE NUOVA'], ['Aresbello10', 'ti porto veloce alla mia base così mi aiuti a trasferire roba'], ['MikyTiratore', 'lesc-gooooooo']] },
+      { text: L('11:38. The villagers at Aresbello10\'s base have reset themselves, and the one that matters won\'t offer Fortune.', '11:38. I villager alla base di Aresbello10 si sono resettati da soli, e quello che conta non vuole dare Fortuna.', '11:38. Жители у базы Aresbello10 сбросились сами, а тот, что нужен, не даёт Удачу.'),
+        say: [['Aresbello10', 'bro si sono resettati da soli'], ['MikyTiratore', 'nuuuuuuuuuuuuuuuuu'], ['Aresbello10', 'voglio fare fortuna sul piccone veloce'], ['Aresbello10', 'non mi vuole dare fortune']] },
+      { text: L('12:02. They meet at spawn, with a horse and nowhere to put it. At 12:09 MikyTiratore has to go.', '12:02. Si ritrovano allo spawn, con un cavallo e nessun posto dove metterlo. Alle 12:09 MikyTiratore deve andare.', '12:02. Встреча на спавне — с лошадью, которую некуда деть. В 12:09 MikyTiratore пора уходить.'),
+        say: [['Aresbello10', 'dove metto il cavallo ora che ci penso'], ['MikyTiratore', 'devo andareeeeeeeeeeeeeeeeeeee']] },
+    ] },
+    { id: 'gimme', time: '13:17', title: L('Gimme ur head', 'Dammi la tua testa', 'Отдай голову'), beats: [
+      { text: L('13:17. TofuuqMC dies, and everything goes with it.', '13:17. TofuuqMC muore, e se ne va tutto.', '13:17. TofuuqMC погибает, и вместе с этим пропадает всё.'),
+        say: [['TofuuqMC', 'tf'], ['TofuuqMC', 'my stuff are gone now so ig thats cool'], ['TofuuqMC', 'bro do you have free starsteel'], ['Waffles_and_Dogs', 'no srry']] },
+      { text: L('13:22. Waffles_and_Dogs asks for a moment to flex. At 13:23 Waffles_and_Dogs kills TofuuqMC with a diamond sword.', '13:22. Waffles_and_Dogs chiede un momento per vantarsi. Alle 13:23 Waffles_and_Dogs uccide TofuuqMC con una spada di diamante.', '13:22. Waffles_and_Dogs просит минутку, чтобы похвастаться. В 13:23 Waffles_and_Dogs убивает TofuuqMC алмазным мечом.'),
+        say: [['Waffles_and_Dogs', 'ok so cn i have a moment to flex'], ['TofuuqMC', 'ok'], ['TofuuqMC', 'im at spawn'], ['Waffles_and_Dogs', 'wheres ur head?'], ['TofuuqMC', 'YOUR SO STUPID']] },
+      { text: L('13:28. Then a threat. Waffles_and_Dogs names a place. It\'s the wrong one.', '13:28. Poi una minaccia. Waffles_and_Dogs dice un posto. È quello sbagliato.', '13:28. Потом угроза. Waffles_and_Dogs называет место. Не то.'),
+        say: [['Waffles_and_Dogs', 'TOFUU GIMME UR HEAD'], ['Waffles_and_Dogs', 'or im gonna leak ur base'], ['TofuuqMC', 'ok where is my base?'], ['TofuuqMC', 'thats the prison for Wyzz dumbass']] },
+      { text: L('TofuuqMC and Wyzz111 are not a duo any more.', 'TofuuqMC e Wyzz111 non sono più un duo.', 'TofuuqMC и Wyzz111 больше не дуэт.'),
+        say: [['Waffles_and_Dogs', 'u and wyzz are duos'], ['TofuuqMC', 'we abandoned that base'], ['Waffles_and_Dogs', 'did u backstab him??'], ['TofuuqMC', 'Nah he was just stupid and leaked our base'], ['TofuuqMC', 'to SHido and stardust'], ['TofuuqMC', 'so we lowk abandoned him']] },
+    ] },
+    { id: 'coal', time: '13:31', title: L('Coal for the naughty', 'Carbone per i cattivi', 'Уголь для непослушных'), beats: [
+      { text: L('13:31. TofuuqMC has read this journal, and answers Aresbello10 a day late.', '13:31. TofuuqMC ha letto questo diario, e risponde ad Aresbello10 con un giorno di ritardo.', '13:31. TofuuqMC читает эту хронику и отвечает Aresbello10 с опозданием на день.'),
+        say: [['TofuuqMC', 'Ares btw i checked the journal and you said you wanted to team? i was afk when you asked me that'], ['Aresbello10', 'because (i think) we aren\'t really good at PvP'], ['TofuuqMC', 'well i am kinda in a team already'], ['Aresbello10', 'so we form a coalition against the greater powers']] },
+      { text: L('13:34. Aresbello10 has a stack of coal blocks, and a use for them.', '13:34. Aresbello10 ha uno stack di blocchi di carbone, e sa cosa farne.', '13:34. У Aresbello10 есть стак угольных блоков — и понятно, для чего.'),
+        say: [['Aresbello10', 'i have a stack of blocks of coal guys'], ['Aresbello10', 'for all the naughty people on the server'], ['Aresbello10', 'you will all get coal']] },
+      { text: L('13:36. Aresbello10\'s sulfur cube is gone. At 13:47, in broad daylight, a line no player wrote: "The stars were one short tonight."', '13:36. Il cubo di zolfo di Aresbello10 è sparito. Alle 13:47, in pieno giorno, una riga che nessun giocatore ha scritto: "The stars were one short tonight."', '13:36. Серный куб Aresbello10 исчез. В 13:47, средь бела дня, строка, которую не писал ни один игрок: "The stars were one short tonight."'),
+        say: [['Aresbello10', 'NOOOO'], ['Aresbello10', 'my sulfur cube disappeared']] },
+    ] },
+    { id: 'nobody', time: '15:49', title: L('Nobody?', 'Nessuno?', 'Никого?'), beats: [
+      { text: L('15:49. TofuuqMC kills GoofyIsHere_, a teammate, with a diamond spear.', '15:49. TofuuqMC uccide GoofyIsHere_, del suo stesso team, con una lancia di diamante.', '15:49. TofuuqMC убивает GoofyIsHere_, союзника по команде, алмазным копьём.') },
+      { text: L('15:57. The sky announces Neutrax, Destroyer of Multiverses. He has ended ten thousand realities, and in twenty seconds he ends this one. Nobody steps into the tear. He waits: "...Hello? Is anyone going to... no? Nobody?" Then: "Fine. FINE. I have other multiverses to destroy, you know."',
+                '15:57. Il cielo annuncia Neutrax, Distruttore di Multiversi. Ha posto fine a diecimila realtà, e tra venti secondi pone fine a questa. Nessuno entra nello squarcio. Lui aspetta: "...Hello? Is anyone going to... no? Nobody?" Poi: "Fine. FINE. I have other multiverses to destroy, you know."',
+                '15:57. Небо возвещает: идёт Neutrax, Разрушитель Мультивселенных. Он покончил с десятью тысячами реальностей, и через двадцать секунд покончит с этой. В разрыв никто не входит. Он ждёт: "...Hello? Is anyone going to... no? Nobody?" А потом: "Fine. FINE. I have other multiverses to destroy, you know."') },
+      { text: L('15:58. He tries again, and this time keibongo steps in. Neutrax falls in three hits. His entrance lasted 1:06; the fight, five seconds.', '15:58. Ci riprova, e stavolta keibongo entra. Neutrax cade in tre colpi. La sua entrata è durata 1:06; lo scontro, cinque secondi.', '15:58. Он пробует снова, и на этот раз keibongo входит. Neutrax падает с трёх ударов. Его появление длилось 1:06, бой — пять секунд.') },
+      { text: L('16:01. Bob wants to play. keibongo, TofuuqMC and GoofyIsHere_ go. Nobody beats Bob. The longest anyone lasts is 1:26.', '16:01. Bob vuole giocare. Vanno keibongo, TofuuqMC e GoofyIsHere_. Nessuno batte Bob. Chi resiste di più arriva a 1:26.', '16:01. Bob хочет поиграть. Идут keibongo, TofuuqMC и GoofyIsHere_. Боба никто не побеждает. Дольше всех продержались 1:26.'),
+        say: [['keibongo', 'miky join bobbbb'], ['MikyTiratore', 'i cant hear']] },
+      { text: L('16:13. In the Nether, GoofyIsHere_ kills Waffles_and_Dogs with a starsteel sword.', '16:13. Nel Nether, GoofyIsHere_ uccide Waffles_and_Dogs con una spada di starsteel.', '16:13. В Незере GoofyIsHere_ убивает Waffles_and_Dogs мечом из звёздной стали.'),
+        say: [['Waffles_and_Dogs', 'BRO GET OUT'], ['Waffles_and_Dogs', 'fuxk u'], ['GoofyIsHere_', 'L']] },
+    ] },
+    { id: 'vote', time: '16:46', title: L('Vote', 'Votate', 'Голосуем'), beats: [
+      { text: L('16:46. Pape_2244 joins the season for the first time. Four minutes later, an enderman.', '16:46. Pape_2244 entra nella stagione per la prima volta. Quattro minuti dopo, un enderman.', '16:46. Pape_2244 впервые заходит в сезон. Через четыре минуты — эндермен.'),
+        say: [['Pape_2244', 'non sapevo i fossero italiani']] },
+      { text: L('16:56. Down in the Underworld, nantag falls out of the world. The Tempest Gem and the Lumen Gem go into the void too. nantag says it nine times.', '16:56. Giù nell\'Underworld, nantag cade fuori dal mondo. Nel vuoto finiscono anche la Gemma Tempest e la Gemma Lumen. nantag lo scrive nove volte.', '16:56. Внизу, в Подземном мире, nantag выпадает за пределы мира. В пустоту уходят и Самоцвет Бури, и Самоцвет Света. nantag пишет это девять раз.'),
+        say: [['nantag', 'guys i died in a bug, yes i get my stuff back no i don\'tà'], ['keibongo', 'bug'], ['nantag', 'GUYS VOTE'], ['nantag', 'here in chat just say yes or no, i died bya bug']] },
+      { text: L('The votes come in.', 'Arrivano i voti.', 'Голоса поступают.'),
+        say: [['LuckyFirstGold', 'yes'], ['GoofyIsHere_', 'yes'], ['MikyTiratore', 'yea, if its a bug yea'], ['Pape_2244', 'i dont have any proof so idk'], ['Pape_2244', 'why there are people dying in chat constantly']] },
+      { text: L('They aren\'t people. The Underworld is full of bots, and keibongo and nantag are fighting them. MikyTiratore would like them gone.', 'Non sono persone. L\'Underworld è pieno di bot, e keibongo e nantag li stanno combattendo. MikyTiratore li vorrebbe via.', 'Это не люди. Подземный мир полон ботов, и keibongo с nantag с ними сражаются. MikyTiratore хочет, чтобы их убрали.'),
+        say: [['MikyTiratore', 'nantag puoi togliere sti bot? (immagino lo siano'], ['keibongo', 'no, perche dovrebbe'], ['MikyTiratore', 'danno fastidio']] },
+    ] },
+    { id: 'overgrowth', time: '18:00', title: L('The Overgrowth', 'The Overgrowth', 'The Overgrowth'), beats: [
+      { text: L('18:00. The Mythic gem vaults unlock. A minute later a Mythic key starts to attune: the key to The Overgrowth. At 18:21 it is ready, and at 18:22: "Somewhere below, something turned over in its sleep."',
+                '18:00. Si sbloccano i caveau delle gemme mitiche. Un minuto dopo una chiave mitica comincia a sintonizzarsi: la chiave di The Overgrowth. Alle 18:21 è pronta, e alle 18:22: "Somewhere below, something turned over in its sleep."',
+                '18:00. Открываются мифические хранилища самоцветов. Через минуту начинает настраиваться мифический ключ — ключ к The Overgrowth. В 18:21 он готов, а в 18:22: "Somewhere below, something turned over in its sleep."') },
+      { text: L('18:48. keibongo and nantag open The Overgrowth. Four Thornwoven guards: one for keibongo, three for nantag.', '18:48. keibongo e nantag aprono The Overgrowth. Quattro guardie Thornwoven: una per keibongo, tre per nantag.', '18:48. keibongo и nantag открывают The Overgrowth. Четыре стража Thornwoven: один достаётся keibongo, три — nantag.') },
+      { text: L('Then Morwen. Two of nantag\'s totems go, and three of keibongo\'s.', 'Poi Morwen. Saltano due totem di nantag, e tre di keibongo.', 'Потом Morwen. Сгорают два тотема nantag и три — keibongo.') },
+      { text: L('18:59. MMysticat wanders in.', '18:59. MMysticat entra per caso.', '18:59. MMysticat забредает внутрь.'),
+        say: [['MMysticat', 'what is happening'], ['MMysticat', 'genuinely what is happening'], ['keibongo', 'its a boss'], ['nantag', 'bossfight'], ['MMysticat', 'aaaaaa'], ['keibongo', 'just leave']] },
+      { text: L('19:05. Morwen kills MMysticat. A minute later keibongo kills Morwen, and nantag takes the Briar Gem.', '19:05. Morwen uccide MMysticat. Un minuto dopo keibongo uccide Morwen, e nantag prende la Gemma Briar.', '19:05. Morwen убивает MMysticat. Через минуту keibongo убивает Morwen, а nantag забирает Терновый самоцвет.'),
+        say: [['Pape_2244', 'gg'], ['keibongo', 'take what u whant from the chests misti']] },
+    ] },
+    { id: 'asleep', time: '19:14', title: L('Hate is sleeping', 'Hate dorme', 'Hate спит'), beats: [
+      { text: L('19:14. LuckyFirstGold kills MMysticat with a golden apple. Eleven minutes later a zombie does it again, and the connection does the rest.', '19:14. LuckyFirstGold uccide MMysticat con una mela d\'oro. Undici minuti dopo ci pensa uno zombie, e la connessione fa il resto.', '19:14. LuckyFirstGold убивает MMysticat золотым яблоком. Через одиннадцать минут то же самое делает зомби, а интернет довершает дело.'),
+        say: [['MMysticat', 'my internet so bad it reseted me to my old items or smth']] },
+      { text: L('20:17. In the Underworld, LuckyFirstGold and a sword called HATE kill five at once.', '20:17. Nell\'Underworld, LuckyFirstGold e una spada chiamata HATE ne uccidono cinque in un colpo.', '20:17. В Подземном мире LuckyFirstGold и меч по имени HATE убивают пятерых разом.'),
+        say: [['LuckyFirstGold', 'I LOST MY SWORD'], ['LuckyFirstGold', 'keibongo Can you kill all of them?']] },
+      { text: L('20:19. Up in the overworld, a creeper blows up Aresbello10. Eighteen seconds later, another one.', '20:19. Su nell\'overworld, un creeper fa esplodere Aresbello10. Diciotto secondi dopo, un altro.', '20:19. Наверху, в обычном мире, крипер взрывает Aresbello10. Через восемнадцать секунд — ещё один.') },
+      { text: L('20:22. It is not going well downstairs.', '20:22. Di sotto non va bene.', '20:22. Внизу дела плохи.'),
+        say: [['LuckyFirstGold', 'We are cooked'], ['LuckyFirstGold', 'MY WHOLE ARMOR IS COOKED'], ['LuckyFirstGold', 'And Hate is sleeping rn'], ['LuckyFirstGold', 'I lost all my powers'], ['keibongo', 'its alr i got a keeper key'], ['LuckyFirstGold', 'What is it even for?'], ['keibongo', 'to open the dorts in the fortres']] },
+    ] },
+    { id: 'promise', time: '21:28', title: L('A promise', 'Una promessa', 'Обещание'), beats: [
+      { text: L('21:28. Pape_2244 and MikyTiratore open a vault together. 21:29: "The wells taste of iron."', '21:28. Pape_2244 e MikyTiratore aprono insieme un caveau. 21:29: "The wells taste of iron."', '21:28. Pape_2244 и MikyTiratore вместе открывают хранилище. 21:29: "The wells taste of iron."') },
+      { text: L('22:00. Down in the Underworld, keibongo reaches twenty in a row. At 22:11 a bot kills MikyTiratore. At 22:15 keibongo kills Pape_2244.', '22:00. Giù nell\'Underworld, keibongo arriva a venti di fila. Alle 22:11 un bot uccide MikyTiratore. Alle 22:15 keibongo uccide Pape_2244.', '22:00. Внизу, в Подземном мире, keibongo доходит до двадцати подряд. В 22:11 бот убивает MikyTiratore. В 22:15 keibongo убивает Pape_2244.'),
+        say: [['MikyTiratore', 'sono morto'], ['Aresbello10', 'ma ti ha ucciso il bro'], ['Pape_2244', 'i bot']] },
+      { text: L('22:23. At the forge, Pape_2244 hammers out Flawless piece after Flawless piece: eight before midnight. Aresbello10, three.', '22:23. Alla forgia, Pape_2244 tira fuori un pezzo Impeccabile dopo l\'altro: otto prima di mezzanotte. Aresbello10, tre.', '22:23. У кузни Pape_2244 выковывает один Безупречный предмет за другим: восемь до полуночи. Aresbello10 — три.'),
+        say: [['Aresbello10', 'ma quindi quanta roba avete ricevuto da tutto questo'], ['MikyTiratore', '-2146'], ['MikyTiratore', 'siamo andati in negativo e basta']] },
+      { text: L('23:03. The wifi throws Aresbello10 out of a rift.', '23:03. Il wifi butta Aresbello10 fuori da una rift.', '23:03. Wi-Fi выкидывает Aresbello10 из разлома.'),
+        say: [['Aresbello10', 'wifi disconected and kicked me out of the rift'], ['Aresbello10', 'i was doing good']] },
+      { text: L('23:11. Before logging off, a message for someone.', '23:11. Prima di uscire, un messaggio per qualcuno.', '23:11. Перед выходом — сообщение кое-кому.'),
+        say: [['Aresbello10', 'Nantag, I know you can see this: I didn\'t forhet my promise, soon I will strike'], ['Aresbello10', 'where it hurts more'], ['Pape_2244', '?']] },
+    ] },
+  ],
+  cast: ['Wyzz111'], // in a scene, not in the count
+  // name, hours online, deaths and kills of other players (minutes since midnight)
+  players: [
+    ['TofuuqMC', 2.8, [797.6, 803.7], [949.5]], ['GoofyIsHere_', 3.3, [949.5], [973.1]], ['Waffles_and_Dogs', 1.7, [973.1], [803.7]],
+    ['Aresbello10', 5.3, [1219.6, 1219.9], []], ['Pape_2244', 4, [1010.5, 1335.6], []], ['MMysticat', .6, [1155, 1165.2], []],
+    ['keibongo', 6, [], [1335.6]], ['LuckyFirstGold', .9, [], [1155]], ['MikyTiratore', 5.4, [1331.5], []], ['nantag', 3.7, [1016.7], []],
+    ['BQWN', .2, [1433.8], []], ['fragganox', .7, [], []],
+  ],
+  countLead: L('The whole day. Thirteen deaths, five at another player\'s hand, and nobody kills twice.', 'Tutta la giornata. Tredici morti, cinque per mano di un altro giocatore, e nessuno uccide due volte.', 'Весь день. Тринадцать смертей, пять — от рук другого игрока, и никто не убивает дважды.'),
+  end: L('23:53. BQWN, alone on the server, is killed by a zombie.', '23:53. BQWN, da solo sul server, viene ucciso da uno zombie.', '23:53. BQWN, один на сервере, погибает от зомби.'),
+  source: L('Taken from the server\'s own Chronicle, for the whole day; most of the day\'s log is gone, so the hours are worked out from when each player was active. Chat lines are the players\' words; some lines between them are left out. Staff and their tests are left out of the story, and staff out of the count. Deaths inside events and vaults don\'t count.', 'Tratto dal Chronicle del server, per tutta la giornata; quasi tutto il log del giorno non c\'è più, quindi le ore sono ricavate da quando ciascuno era attivo. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Lo staff e i suoi test sono fuori dal racconto, e lo staff è fuori dal conto. Le morti dentro eventi e caveau non contano.', 'По записям Chronicle самого сервера, за весь день; лог за этот день почти не сохранился, поэтому часы посчитаны по тому, когда каждый игрок был активен. Реплики — слова игроков, часть строк между ними опущена. Администрация и её тесты не входят в рассказ, а сама администрация — в итог. Смерти внутри ивентов и хранилищ не считаются.'),
+};
+const DAY9 = {
+  id: 9, cover: 'cover9', from: 0, to: 1440, ticks: [[0, '00:00'], [360, '06:00'], [720, '12:00'], [1080, '18:00'], [1440, '24:00']],
+  title: L('Day nine', 'Giorno nove', 'День девятый'),
+  date: L('Season 3, Sunday 20 December 2026', 'Stagione 3, domenica 20 dicembre 2026', 'Сезон 3, воскресенье, 20 декабря 2026'),
+  lead: L('Fifty in a row in the Underworld, a lever that isn\'t there, and a kelp deal that ends in a chase. Then Hate wakes up: fragganox dies seven times in twenty-three minutes, and LuckyFirstGold shows a final form.', 'Cinquanta di fila nell\'Underworld, una leva che non c\'è più, e uno scambio di alghe che finisce in un inseguimento. Poi Hate si sveglia: fragganox muore sette volte in ventitré minuti, e LuckyFirstGold mostra una forma finale.', 'Пятьдесят подряд в Подземном мире, рычаг, которого больше нет, и сделка с ламинарией, которая заканчивается погоней. Потом Hate просыпается: fragganox погибает семь раз за двадцать три минуты, а LuckyFirstGold показывает последнюю форму.'),
+  askSub: L('Day nine: fifty in a row, seven deaths in twenty-three minutes, and a final form.', 'Giorno nove: cinquanta di fila, sette morti in ventitré minuti, e una forma finale.', 'День девятый: пятьдесят подряд, семь смертей за двадцать три минуты и последняя форма.'),
+  chapters: [
+    { id: 'nothing', time: '10:04', title: L('Crafting nothing', 'Craftare il nulla', 'Скрафтить пустоту'), beats: [
+      { text: L('10:04. MikyTiratore blows up, by MikyTiratore\'s own hand. 10:14: "The wells taste of iron."', '10:04. MikyTiratore salta in aria, per mano di MikyTiratore stesso. 10:14: "The wells taste of iron."', '10:04. MikyTiratore взрывается — от собственной руки. 10:14: "The wells taste of iron."') },
+      { text: L('10:17. An experiment.', '10:17. Un esperimento.', '10:17. Эксперимент.'),
+        say: [['MikyTiratore', 'si è aggiunta una testa lol7'], ['MikyTiratore', 'ho cartato il nulla per vedere se cambiava qualcosa, a quanto pare no hahhaha'], ['keibongo', 'nruhhhhh']] },
+      { text: L('10:31. keibongo is wanted in the voice group.', '10:31. keibongo è richiesto nel gruppo vocale.', '10:31. keibongo ждут в голосовом чате.'),
+        say: [['MikyTiratore', 'entra nel groppo'], ['MikyTiratore', '!'], ['MikyTiratore', '!t'], ['MikyTiratore', '!tt']] },
+      { text: L('10:42. In the Underworld, a bot called DocUndead20 kills MikyTiratore. Six minutes later keibongo finds DocUndead20. It\'s keibongo\'s thirtieth in a row.', '10:42. Nell\'Underworld, un bot chiamato DocUndead20 uccide MikyTiratore. Sei minuti dopo keibongo trova DocUndead20. È il trentesimo di fila per keibongo.', '10:42. В Подземном мире бот по имени DocUndead20 убивает MikyTiratore. Через шесть минут keibongo находит DocUndead20. Это тридцатое убийство keibongo подряд.') },
+    ] },
+    { id: 'peace', time: '11:42', title: L('Eternal peace', 'Pace eterna', 'Вечный покой'), beats: [
+      { text: L('11:42. BQWN falls from a high place.', '11:42. BQWN cade da molto in alto.', '11:42. BQWN падает с высоты.'),
+        say: [['BQWN', 'wth my pc is lagging so bad i gotta fix ts brb'], ['Aresbello10', 'poor'], ['Aresbello10', 'peasant']] },
+      { text: L('11:55. fragganox wants to know who has a gem.', '11:55. fragganox vuole sapere chi ha una gemma.', '11:55. fragganox хочет знать, у кого есть самоцвет.'),
+        say: [['fragganox', 'who has a gem rn'], ['keibongo', 'i do'], ['Aresbello10', 'I'], ['Aresbello10', 'do'], ['Aresbello10', 'bot'], ['Aresbello10', 'not'], ['fragganox', 'so only keibongo']] },
+      { text: L('12:05. A line no player wrote: "For a moment every animal stopped and looked the same way."', '12:05. Una riga che nessun giocatore ha scritto: "For a moment every animal stopped and looked the same way."', '12:05. Строка, которую не писал ни один игрок: "For a moment every animal stopped and looked the same way."'),
+        say: [['BQWN', 'wtf'], ['BQWN', 'i am doom'], ['Aresbello10', 'I am death'], ['Aresbello10', 'destroyer of worlds'], ['BQWN', 'i was jk i wanna be the eternal peace']] },
+      { text: L('12:21. GoofyIsHere_ kills BQWN at spawn. At 12:23, again.', '12:21. GoofyIsHere_ uccide BQWN allo spawn. Alle 12:23, di nuovo.', '12:21. GoofyIsHere_ убивает BQWN на спавне. В 12:23 — ещё раз.'),
+        say: [['BQWN', 'GET OUT'], ['BQWN', 'sad'], ['BQWN', 'WAIT'], ['BQWN', 'I STILL HAVE MY GEAR'], ['Aresbello10', 'cheater'], ['BQWN', 'WHY R U AT SPAWN']] },
+    ] },
+    { id: 'fifty', time: '12:45', title: L('Fifty', 'Cinquanta', 'Пятьдесят'), beats: [
+      { text: L('12:45. keibongo goes back down to the Underworld, and doesn\'t stop. Pape_2244, down there too, falls out of the world at 12:55.', '12:45. keibongo torna giù nell\'Underworld, e non si ferma più. Pape_2244, anche lui laggiù, cade fuori dal mondo alle 12:55.', '12:45. keibongo снова спускается в Подземный мир — и не останавливается. Pape_2244, тоже там, в 12:55 выпадает за пределы мира.') },
+      { text: L('13:19. Up top, fragganox notices.', '13:19. Di sopra, fragganox se ne accorge.', '13:19. Наверху fragganox это замечает.'),
+        say: [['fragganox', 'y so many bots']] },
+      { text: L('13:28. Fifty in a row, a fair number with the Rime Gem.', '13:28. Cinquanta di fila, parecchi con la Gemma Rime.', '13:28. Пятьдесят подряд, немало из них — Инеевым самоцветом.') },
+      { text: L('13:47: "Somewhere below, something turned over in its sleep." Ten minutes later fragganox asks why raids aren\'t working, and then whether there\'s an event on.', '13:47: "Somewhere below, something turned over in its sleep." Dieci minuti dopo fragganox chiede perché i raid non funzionano, e poi se c\'è un evento in corso.', '13:47: "Somewhere below, something turned over in its sleep." Через десять минут fragganox спрашивает, почему не работают рейды, а потом — не идёт ли какой-нибудь ивент.'),
+        say: [['fragganox', 'why arent raids working'], ['fragganox', 'is there an event going on pls???'], ['keibongo', 'no'], ['MikyTiratore', 'no']] },
+    ] },
+    { id: 'kelp', time: '14:24', title: L('Stop following', 'Smettila di seguirmi', 'Хватит ходить за мной'), beats: [
+      { text: L('14:24. MikyTiratore needs kelp, and offers an ender pearl for sixteen.', '14:24. A MikyTiratore servono alghe, e offre una perla di ender per sedici.', '14:24. MikyTiratore нужна ламинария — одна жемчужина Края за шестнадцать штук.'),
+        say: [['MikyTiratore', 'yo fragganox do u have kelp?'], ['MikyTiratore', 'i can pay u with 1 pearl for 16'], ['fragganox', 'ok im down']] },
+      { text: L('14:35. fragganox gives it away instead.', '14:35. fragganox gliele regala.', '14:35. В итоге fragganox отдаёт её даром.'),
+        say: [['fragganox', 'just take i dont need the rest'], ['MikyTiratore', 'thank u'], ['fragganox', 'np']] },
+      { text: L('14:37. Then MikyTiratore runs.', '14:37. Poi MikyTiratore scappa.', '14:37. А потом MikyTiratore убегает.'),
+        say: [['fragganox', 'yo y u running'], ['MikyTiratore', 'im scared'], ['fragganox', 'if i wanted to jump u i would have'], ['MikyTiratore', 'bro let me leave'], ['fragganox', 'im the one who commands here'], ['Aresbello10', 'criny ahh statement'], ['MikyTiratore', 'stop following please']] },
+      { text: L('14:42. MikyTiratore gets away through a stasis chamber.', '14:42. MikyTiratore se ne va con una stasi.', '14:42. MikyTiratore уходит через стазис.'),
+        say: [['fragganox', 'wow u stasis out'], ['fragganox', 'ill find u one day']] },
+    ] },
+    { id: 'prisoners', time: '15:09', title: L('Prisoners', 'Prigionieri', 'Пленники'), beats: [
+      { text: L('15:09. The Underworld\'s lever is gone.', '15:09. La leva dell\'Underworld non c\'è più.', '15:09. Рычага Подземного мира больше нет.'),
+        say: [['keibongo', 'ehm admin'], ['keibongo', 'la leva dell underworld non ce piu'], ['Aresbello10', 'it seems, that we are fated to remain prisoners in this forsaken world']] },
+      { text: L('LuckyFirstGold has seen this before.', 'LuckyFirstGold l\'ha già visto succedere.', 'LuckyFirstGold такое уже видел(а).'),
+        say: [['LuckyFirstGold', 'This has happened before'], ['LuckyFirstGold', 'Underworld restores Bedrock itself'], ['LuckyFirstGold', 'idk']] },
+      { text: L('15:28. Two of LuckyFirstGold\'s totems go. Then, a little history.', '15:28. Saltano due totem di LuckyFirstGold. Poi, un po\' di storia.', '15:28. Сгорают два тотема LuckyFirstGold. А потом — немного истории.'),
+        say: [['LuckyFirstGold', 'You said something happened to you there? If so, it wasn’t entirely my doing, Hate. He used to own the entire underworld'], ['LuckyFirstGold', 'But something called The Anomaly conquered the underworld']] },
+      { text: L('15:34, once more: "Somewhere below, something turned over in its sleep."', '15:34, ancora una volta: "Somewhere below, something turned over in its sleep."', '15:34, ещё раз: "Somewhere below, something turned over in its sleep."') },
+    ] },
+    { id: 'mutation', time: '15:45', title: L('Why the mutation', 'Perché la mutazione', 'Откуда мутация'), beats: [
+      { text: L('15:45. fragganox is looking for MikyTiratore, and finds Aresbello10.', '15:45. fragganox cerca MikyTiratore, e trova Aresbello10.', '15:45. fragganox ищет MikyTiratore, а находит Aresbello10.'),
+        say: [['fragganox', 'he called a whole grp to treaten me'], ['fragganox', 'so u tell me where he is or u die'], ['Aresbello10', 'well, i think u kinda scared him to do it']] },
+      { text: L('fragganox wants a fight. Aresbello10 doesn\'t, and offers a head instead.', 'fragganox vuole combattere. Aresbello10 no, e offre una testa.', 'fragganox хочет драки. Aresbello10 — нет, и предлагает вместо этого голову.'),
+        say: [['fragganox', 'well im looking for a fight'], ['Aresbello10', 'i swear I\'m not that good'], ['fragganox', 'ill give loot back i promise'], ['Aresbello10', 'dont worry I always keep my promises'], ['fragganox', 'sry for the uneccesary fight ive been craving a fight and also need clips']] },
+      { text: L('16:17. Somebody else arrives.', '16:17. Arriva qualcun altro.', '16:17. Появляется кое-кто ещё.'),
+        say: [['LuckyFirstGold', 'Hi'], ['fragganox', 'why the mutatuon'], ['LuckyFirstGold', 'Aresbello10 Can you leave?'], ['Aresbello10', 'he scary i know'], ['LuckyFirstGold', 'hey fragganox'], ['fragganox', 'ur not ganna kill me right'], ['LuckyFirstGold', 'uhhhhh']] },
+      { text: L('16:18. LuckyFirstGold kills fragganox with a blade called Wrath.', '16:18. LuckyFirstGold uccide fragganox con una lama chiamata Wrath.', '16:18. LuckyFirstGold убивает fragganox клинком по имени Wrath.'),
+        say: [['MikyTiratore', 'LESGOOOOOOOOOOOOOOO'], ['fragganox', 'no killing armorless players'], ['LuckyFirstGold', 'ok']] },
+      { text: L('16:25. Again, with a blade called =).', '16:25. Di nuovo, con una lama chiamata =).', '16:25. Снова — клинком по имени =).'),
+        say: [['fragganox', 'that shld not be allowed'], ['LuckyFirstGold', 'Hate killed you btw'], ['LuckyFirstGold', 'I was afk bro']] },
+      { text: L('Then two zombies, LuckyFirstGold again, another zombie, and LuckyFirstGold once more at 16:41. Seven deaths in twenty-three minutes, and the things on the ground despawn.', 'Poi due zombie, di nuovo LuckyFirstGold, un altro zombie, e ancora LuckyFirstGold alle 16:41. Sette morti in ventitré minuti, e la roba a terra sparisce.', 'Потом два зомби, снова LuckyFirstGold, ещё один зомби и опять LuckyFirstGold в 16:41. Семь смертей за двадцать три минуты, и вещи на земле исчезают.'),
+        say: [['LuckyFirstGold', 'fragganox take your loot PLS :sob:'], ['LuckyFirstGold', 'IT\'S GONE BRO'], ['fragganox', 'cause i kept lagging and dying'], ['LuckyFirstGold', 'Hate chill out']] },
+    ] },
+    { id: 'finalform', time: '16:42', title: L('My final form', 'La mia forma finale', 'Моя последняя форма'), beats: [
+      { text: L('16:42. nantag wants to know what Hate can do. A minute later one of LuckyFirstGold\'s totems goes, against nantag.', '16:42. nantag vuole sapere cosa sa fare Hate. Un minuto dopo salta un totem di LuckyFirstGold, contro nantag.', '16:42. nantag хочет знать, на что способен Hate. Через минуту сгорает тотем LuckyFirstGold — в бою с nantag.'),
+        say: [['nantag', 'btw LuckyFirstGold can u tell me how much dmg it does'], ['LuckyFirstGold', '2 hearts'], ['LuckyFirstGold', 'I got 1 tapped'], ['nantag', 'Lucky can you demostrate ur last form']] },
+      { text: L('17:13. ItsSt4rdust hammers out seven Flawless pieces in ten minutes.', '17:13. ItsSt4rdust tira fuori sette pezzi Impeccabili in dieci minuti.', '17:13. ItsSt4rdust выковывает семь Безупречных предметов за десять минут.'),
+        say: [['GoofyIsHere_', 'u genuinly forging infinite stuff'], ['Waffles_and_Dogs', 'bob the forger'], ['Waffles_and_Dogs', 'im getting every one of my enemies\' head']] },
+      { text: L('17:42. Waffles_and_Dogs spots LuckyFirstGold.', '17:42. Waffles_and_Dogs avvista LuckyFirstGold.', '17:42. Waffles_and_Dogs замечает LuckyFirstGold.'),
+        say: [['Waffles_and_Dogs', 'LUCKY I SEE U LOL'], ['LuckyFirstGold', 'I was afk'], ['Waffles_and_Dogs', 'hes not lucky anymore'], ['Waffles_and_Dogs', 'hes unlucky'], ['Waffles_and_Dogs', 'unlucky that hate got him']] },
+      { text: L('17:47. In the same second, ItsSt4rdust kills GoofyIsHere_ and LuckyFirstGold kills Waffles_and_Dogs.', '17:47. Nello stesso secondo, ItsSt4rdust uccide GoofyIsHere_ e LuckyFirstGold uccide Waffles_and_Dogs.', '17:47. В одну и ту же секунду ItsSt4rdust убивает GoofyIsHere_, а LuckyFirstGold — Waffles_and_Dogs.'),
+        say: [['ItsSt4rdust', 'why no drops?'], ['Waffles_and_Dogs', 'MY STUFF']] },
+      { text: L('17:57. LuckyFirstGold against ItsSt4rdust. Three of LuckyFirstGold\'s totems go.', '17:57. LuckyFirstGold contro ItsSt4rdust. Saltano tre totem di LuckyFirstGold.', '17:57. LuckyFirstGold против ItsSt4rdust. Сгорают три тотема LuckyFirstGold.'),
+        say: [['LuckyFirstGold', 'i have some problems'], ['LuckyFirstGold', 'Let\'s fight']] },
+      { text: L('18:08. LuckyFirstGold kills Waffles_and_Dogs again, and then ItsSt4rdust, bare-handed. A streak of fifteen.', '18:08. LuckyFirstGold uccide di nuovo Waffles_and_Dogs, e poi ItsSt4rdust, a mani nude. Una serie di quindici.', '18:08. LuckyFirstGold снова убивает Waffles_and_Dogs, а затем ItsSt4rdust — голыми руками. Серия из пятнадцати.'),
+        say: [['MikyTiratore', 'SHEEESH BRO'], ['LuckyFirstGold', 'GG'], ['GoofyIsHere_', 'did i miss smt'], ['LuckyFirstGold', 'This was my final form']] },
+    ] },
+    { id: 'trident', time: '18:12', title: L('Who has my trident', 'Chi ha il mio tridente', 'У кого мой трезубец'), beats: [
+      { text: L('18:12. Counting the losses.', '18:12. Si contano le perdite.', '18:12. Подсчёт потерь.'),
+        say: [['GoofyIsHere_', 'fuxk i lost half of my stuff'], ['GoofyIsHere_', 'ill give u ur chestplate if i get my trident'], ['Waffles_and_Dogs', 'i dont have it'], ['Waffles_and_Dogs', 'I DIED']] },
+      { text: L('18:26. Waffles_and_Dogs asks, seventeen times in two minutes.', '18:26. Waffles_and_Dogs lo chiede diciassette volte in due minuti.', '18:26. Waffles_and_Dogs спрашивает семнадцать раз за две минуты.'),
+        say: [['Waffles_and_Dogs', 'WHO HAS MY TRIDENT'], ['Waffles_and_Dogs', '?!'], ['Waffles_and_Dogs', '?!'], ['Waffles_and_Dogs', 'WHO HAS MY TRIDENT']] },
+      { text: L('19:20. Waffles_and_Dogs explains it to ItsSt4rdust.', '19:20. Waffles_and_Dogs lo spiega a ItsSt4rdust.', '19:20. Waffles_and_Dogs объясняет всё ItsSt4rdust.'),
+        say: [['Waffles_and_Dogs', 'lucky killed me'], ['Waffles_and_Dogs', 'and the only dude who wanted to give me stuff was killed by stardst'], ['ItsSt4rdust', 'whait he was going to give your stuff back?'], ['ItsSt4rdust', 'I was avenging u'], ['Waffles_and_Dogs', 'well i get the revenge but now both of us are missing stuff:sob:']] },
+      { text: L('19:46. A deal after all: a gem for a chestplate, boots thrown in. At 20:06 the trident turns up.', '19:46. Alla fine un accordo: una gemma per una corazza, stivali in omaggio. Alle 20:06 salta fuori il tridente.', '19:46. Сделка всё-таки состоялась: самоцвет за нагрудник, ботинки в придачу. В 20:06 трезубец находится.'),
+        say: [['GoofyIsHere_', 'gimme my gem'], ['Waffles_and_Dogs', 'chestplate first pls'], ['GoofyIsHere_', 'take boots too'], ['Waffles_and_Dogs', 'good business lmao'], ['GoofyIsHere_', 'ok i found it']] },
+    ] },
+    { id: 'onlyheads', time: '20:38', title: L('Only heads', 'Solo teste', 'Одни головы'), beats: [
+      { text: L('20:38. keibongo offers TofuuqMC a 1v1 at spawn, totem included.', '20:38. keibongo offre a TofuuqMC un 1v1 allo spawn, totem compreso.', '20:38. keibongo предлагает TofuuqMC дуэль на спавне, тотем в комплекте.'),
+        say: [['keibongo', 'toofu 1v1 to pop at spawn? i can give u the totem'], ['TofuuqMC', 'nah'], ['TofuuqMC', 'i love lagging']] },
+      { text: L('20:54. keibongo pops one of GoofyIsHere_\'s totems. At 20:59 MikyTiratore, fighting keibongo, is impaled on a stalagmite. Thirty-two seconds later, a skeleton.', '20:54. keibongo fa saltare un totem a GoofyIsHere_. Alle 20:59 MikyTiratore, combattendo contro keibongo, finisce infilzato su una stalagmite. Trentadue secondi dopo, uno scheletro.', '20:54. keibongo сжигает тотем GoofyIsHere_. В 20:59 MikyTiratore в бою с keibongo насаживается на сталагмит. Через тридцать две секунды — скелет.') },
+      { text: L('21:33. TofuuqMC would like to buy a MikyTiratore head.', '21:33. TofuuqMC vorrebbe comprare una testa di MikyTiratore.', '21:33. TofuuqMC хочет купить голову MikyTiratore.'),
+        say: [['TofuuqMC', 'stardust how many Miky heads do you have?'], ['MikyTiratore', 'HEY ITS PERSONAL STUFF'], ['ItsSt4rdust', 'less than yours'], ['TofuuqMC', 'bc i dont wanna kill him'], ['MikyTiratore', 'thank u <3']] },
+      { text: L('21:42. Then TofuuqMC wants a trident, and offers everything.', '21:42. Poi TofuuqMC vuole un tridente, e offre di tutto.', '21:42. Потом TofuuqMC хочет трезубец и предлагает за него что угодно.'),
+        say: [['TofuuqMC', 'maybe like a god apple and a stack of normal gaps?'], ['TofuuqMC', 'echo shards?'], ['TofuuqMC', 'Waffles head'], ['TofuuqMC', 'Wyzz head'], ['TofuuqMC', 'Keibongo head'], ['ItsSt4rdust', 'no sorry'], ['MikyTiratore', 'why do u guys talk only about heds???'], ['ItsSt4rdust', 'then no trident for u'], ['TofuuqMC', 'noooooooooooooooooooooooooooooooooooo']] },
+      { text: L('21:54. DaveTheGex is back, with news.', '21:54. Torna DaveTheGex, con delle novità.', '21:54. DaveTheGex возвращается — с новостями.'),
+        say: [['DaveTheGex', 'sup gang'], ['DaveTheGex', 'Ik I said I wouldn\'t come back'], ['DaveTheGex', 'the divorce is hitting and the court ruled I give him the fortune gem'], ['DaveTheGex', 'I hope I don\'t see you ever again MEGAN'], ['ItsSt4rdust', 'bruh'], ['TofuuqMC', 'what did bro just say']] },
+    ] },
+    { id: 'shriek', time: '22:22', title: L('I couldn\'t see', 'Non vedevo niente', 'Ничего не было видно'), beats: [
+      { text: L('22:22: "The ground is warm this morning. It has never been warm." It is ten at night.', '22:22: "The ground is warm this morning. It has never been warm." Sono le dieci di sera.', '22:22: "The ground is warm this morning. It has never been warm." На часах десять вечера.') },
+      { text: L('22:40. One of TofuuqMC\'s totems goes, and TofuuqMC is proud of it, and of a build.', '22:40. Salta un totem di TofuuqMC, e TofuuqMC ne va fiero, e anche di una costruzione.', '22:40. Сгорает тотем TofuuqMC, и TofuuqMC этим гордится — а ещё одной постройкой.'),
+        say: [['TofuuqMC', 'i clutched'], ['ItsSt4rdust', 'ofc'], ['TofuuqMC', 'bro ts fire'], ['TofuuqMC', 'the build'], ['ItsSt4rdust', 'the nantag stuf?']] },
+      { text: L('22:45. ItsSt4rdust has a plan, and says it out loud.', '22:45. ItsSt4rdust ha un piano, e lo dice ad alta voce.', '22:45. У ItsSt4rdust есть план, и он озвучен вслух.'),
+        say: [['ItsSt4rdust', 'I need to kill nantag and keibongo to craft my weapon'], ['ItsSt4rdust', 'yeah, I need alba and tramonto toghether to craft eclissi'], ['ItsSt4rdust', 'I\'ll probably kill nantag free']] },
+      { text: L('22:54. Deep down, a warden\'s shriek kills TofuuqMC. ItsSt4rdust digs a staircase to get the things back. At 23:02, the shriek again. At 23:04, a zombie.', '22:54. Molto in basso, l\'urlo di un warden uccide TofuuqMC. ItsSt4rdust scava una scala per recuperare la roba. Alle 23:02, di nuovo l\'urlo. Alle 23:04, uno zombie.', '22:54. Глубоко внизу крик вардена убивает TofuuqMC. ItsSt4rdust копает лестницу, чтобы достать вещи. В 23:02 — снова крик. В 23:04 — зомби.'),
+        say: [['TofuuqMC', 'i coulndt see shi'], ['ItsSt4rdust', 'I \'ll save it in a chest'], ['ItsSt4rdust', 'I\'m making a staircase']] },
+    ] },
+  ],
+  cast: ['Wyzz111'], // in a scene, not in the count
+  // name, hours online, deaths and kills of other players (minutes since midnight)
+  players: [
+    ['fragganox', 5.5, [978.5, 985.1, 988.5, 990.5, 993.5, 994.2, 1001.5], []], ['LuckyFirstGold', 3.7, [], [978.5, 985.1, 993.5, 1001.5, 1067.9, 1088.1, 1088.8]],
+    ['MikyTiratore', 7.7, [604.4, 642.5, 1259.2, 1259.8], []], ['BQWN', 1.1, [702.4, 741.5, 743.6], []], ['TofuuqMC', 4, [1374.8, 1382.7, 1384.3], []],
+    ['GoofyIsHere_', 3.2, [1067.7], [741.5, 743.6]], ['ItsSt4rdust', 5.4, [1088.8], [1067.7]], ['Waffles_and_Dogs', 1.8, [1067.9, 1088.1], []],
+    ['keibongo', 7.9, [], [1259.2]], ['Pape_2244', 2.8, [775.1], []], ['Aresbello10', 5.7, [], []], ['nantag', 1.4, [], []], ['DaveTheGex', .1, [], []],
+  ],
+  countLead: L('The whole day. Twenty-two deaths, eleven at another player\'s hand, seven of them LuckyFirstGold\'s. fragganox dies seven times, four of them to LuckyFirstGold.', 'Tutta la giornata. Ventidue morti, undici per mano di un altro giocatore, sette di queste di LuckyFirstGold. fragganox muore sette volte, quattro per mano di LuckyFirstGold.', 'Весь день. Двадцать две смерти, одиннадцать — от рук другого игрока, семь из них на счету LuckyFirstGold. fragganox погибает семь раз, четыре — от LuckyFirstGold.'),
+  end: L('23:15. TofuuqMC: "can i get a sword?" "any sword"', '23:15. TofuuqMC: "can i get a sword?" "any sword"', '23:15. TofuuqMC: "can i get a sword?" "any sword"'),
+  source: L('Taken from the server\'s own Chronicle and log, for the whole day; the log only covers the evening, so the hours before it are worked out from when each player was active. Chat lines are the players\' words; some lines between them are left out. Staff and their tests are left out of the story, and staff out of the count. Deaths inside events don\'t count.', 'Tratto dal Chronicle e dal log del server, per tutta la giornata; il log copre solo la sera, quindi le ore prima sono ricavate da quando ciascuno era attivo. Le righe di chat sono parole dei giocatori; alcune in mezzo sono state tolte. Lo staff e i suoi test sono fuori dal racconto, e lo staff è fuori dal conto. Le morti dentro gli eventi non contano.', 'По записям Chronicle и логу самого сервера, за весь день; лог покрывает только вечер, поэтому часы до него посчитаны по тому, когда каждый игрок был активен. Реплики — слова игроков, часть строк между ними опущена. Администрация и её тесты не входят в рассказ, а сама администрация — в итог. Смерти внутри ивентов не считаются.'),
+};
+const DAYS = [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7, DAY8, DAY9], LATEST = DAYS[DAYS.length - 1];
 let DAY = LATEST; // the one being read: #/journal is the latest, #/journal/1 the first
 const W_ = {
   scroll: L('Scroll', 'Scorri', 'Листай'),
@@ -1245,8 +1470,539 @@ const skulls = (g, x, y, n, a = 1) => { g.save(); g.globalAlpha = a; for (let i 
 const ground = (S, id, top, fill, seed = 1) => S.keep(id, k => { for (let x = -8; x < S.W + 8; x += 8) { const y = S.gy + Math.round(Math.sin(x * .05 + seed) * 1.4) * 2; box(k, x, y, 8, S.H, fill); box(k, x, y, 8, 2, top); } });
 Object.assign(skinImg, { Crimson: madeSkin('#2a0608', '#d02a2a', '#ffb0a0') });
 
+// days eight and nine: the Underworld and its bots, a vault grown over, a villager, the deep dark
+Object.assign(skinImg, {
+  Neutrax: madeSkin('#0e0618', '#5a1ab0', '#ff6aff'), Morwen: madeSkin('#14200e', '#4a7a2a', '#d8ff6a'),
+  Thorn: madeSkin('#1a2410', '#6a8a3a', '#c8ff8a'), Bot: madeSkin('#16161c', '#4a4a58', '#ff3a3a'),
+});
+// the Underworld: dark stone, a red haze, bedrock underfoot, embers going up
+const underworld = (g, S, t) => {
+  const { W, H } = S;
+  grad(g, W, H, [[0, '#0a0608'], [.55, '#24100e'], [1, '#3a1610']]);
+  g.drawImage(ridge(S, 'uwr', { y: H * .62, amp: 18, c: '#120a0a', top: '#3a1a16', seed: 31 }), 0, 0);
+  g.drawImage(S.keep('uwg', k => { for (let x = -8; x < S.W + 8; x += 8) {
+    const y = S.gy + Math.round(Math.sin(x * .07 + 2) * 1.2) * 2;
+    box(k, x, y, 8, S.H, '#1c1a1e'); box(k, x, y, 8, 2, '#4a4650'); if (rnd(x, 3) > .6) box(k, x + 2, y + 4, 3, 3, '#0a0a0c');
+  } }), 0, 0);
+  sparksUp(g, W, H, t, 16, ['#ff5a2a', '#c02a1a', '#ffa060']);
+};
+// a vault grown over: leaves on the walls, thorns along the floor
+const leafWall = S => S.keep('leaf', (k, w, h) => {
+  for (let y = 0; y < h; y += 6) for (let x = 0; x < w; x += 6) { const v = rnd(x * 1.3 + y * 7.1, 4); box(k, x, y, 6, 6, v > .7 ? '#24401a' : v > .35 ? '#1a3012' : '#10200c'); }
+  for (let x = -8; x < w + 8; x += 8) { box(k, x, S.gy, 8, h, '#1a140c'); box(k, x, S.gy, 8, 2, '#3a5a22'); }
+});
+const thorns = (g, x0, x1, y, t) => { for (let x = x0; x < x1; x += 5) {
+  const h = 3 + Math.round(rnd(x, 6) * 6 + Math.sin(t * 1.5 + x * .2)); box(g, x, y - h, 2, h, '#2a4a1a'); box(g, x + 2, y - h + 2, 2, 1, '#8aaa4a');
+} };
+// the deep dark: sculk underfoot, its veins pulsing
+const sculk = (g, S, t) => {
+  const { W, H } = S;
+  grad(g, W, H, [[0, '#020407'], [1, '#06121a']]);
+  g.drawImage(S.keep('sk', k => { for (let x = -8; x < S.W + 8; x += 8) { box(k, x, S.gy, 8, S.H, '#061a22'); box(k, x, S.gy, 8, 2, '#0e3040'); } }), 0, 0);
+  for (let i = 0; i < 14; i++) { const x = rnd(i, 8) * W, on = .5 + .5 * Math.sin(t * 2 + i * 1.3); box(g, x, S.gy + 2 + rnd(i, 9) * 8, 3, 1, rgba('#3ae0f0', (.3 + .6 * on).toFixed(2))); glow(g, x, S.gy + 4, 10, '#2ad0e0', .25 * on); }
+};
+const villager = (g, x, y, a = 1) => {
+  if (a <= 0) return; g.save(); g.globalAlpha = a; x = Math.round(x);
+  box(g, x - 4, y - 32, 8, 9, '#b88a6a'); box(g, x - 1, y - 27, 2, 4, '#a0785a'); box(g, x - 3, y - 29, 2, 1, '#2a4a2a'); box(g, x + 1, y - 29, 2, 1, '#2a4a2a');
+  box(g, x - 4, y - 23, 8, 23, '#6a4a2a'); box(g, x - 5, y - 20, 10, 4, '#5a3a20'); g.restore();
+};
+const sunny = (g, S, t, id, seed) => {
+  const { W, H, gy } = S;
+  grad(g, W, H, [[0, '#4a80c0'], [.6, '#9ac4e8'], [gy / H, '#d8ecf6'], [1, '#d8ecf6']]);
+  drift(g, clouds(S, 'c' + id, { n: 7, seed, y: H * .08, h: H * .22, c: 'rgba(255,255,255,.7)', top: 'rgba(255,255,255,.95)' }), W, t * 2);
+};
+
 // S: W, H the canvas; wide: text beside the scene, not over it; fx, gy: where the scene's middle and ground are; b: which beat, with fractions
 const SCENES = {
+  // ── Day nine ──
+  cover9(g, S, t) {
+    const { W, H, wide, fx } = S, gy = Math.round(H * .8), lx = fx + (wide ? 40 : 0);
+    grad(g, W, H, [[0, '#060305'], [.55, '#1c0a0c'], [.85, '#3a1210'], [1, '#4a1810']]);
+    g.drawImage(ridge(S, 'far9', { y: H * .7, amp: 22, c: '#140808', top: '#3a1616', seed: 41 }), 0, 0);
+    g.drawImage(ground(S, 'g9c', '#4a4650', '#1c1a1e', 9), 0, 0);
+    glow(g, lx, gy - 30, 80, '#c0101a', .35 + .1 * Math.sin(t * 3));
+    put(g, 'LuckyFirstGold', lx + 12 + Math.sin(t * 1.1) * 4, gy + 1, { a1: -20, a2: 8, dark: .95, rim: '#ff2a3a', alpha: .45, size: 1.4 });
+    put(g, 'LuckyFirstGold', lx, gy + 1, { a1: -80, a2: 8, item: 'riftborn_sword', ia: -80, dark: .55, rim: '#ff4a4a' });
+    skulls(g, lx, Math.round(H * .1), 7);
+    say(g, lx, gy - 52, '=)', .7 + .3 * Math.sin(t * 2), '#ff6a6a');
+    sparksUp(g, W, H, t, 26, ['#ff4a2a', '#c0101a', '#ffa060']);
+  },
+  nothing(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    if (b >= 3) { // the Underworld: a bot, and keibongo after it
+      underworld(g, S, t);
+      const q = clamp((b - 3.3) * 2);
+      put(g, 'Bot', fx + 30, gy + 1, { flip: 1, a1: -80, a2: 8, item: 'netherite_ingot', dark: .5, rim: '#ff3a3a', lx: -1, alpha: 1 - clamp((q - .7) * 4) });
+      if (q < .4) put(g, 'MikyTiratore', fx - 10, gy + 1, { rot: q * 4, dark: .5, rim: '#ff6a6a', alpha: 1 - q * 2 });
+      if (q > .4) { put(g, 'keibongo', fx - 30 + q * 30, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'starsteel_sword', ia: -80, dark: .45, rim: '#9fffc0' }); tag(g, fx, Math.round(H * .14), 'starsteel_sword', '30', clamp((q - .6) * 4), '#5fe08d'); }
+      return;
+    }
+    sunny(g, S, t, '9n', 3);
+    g.drawImage(ground(S, 'g9n', '#5fa040', '#5a3e28', 6), 0, 0);
+    const mx = fx - 20;
+    if (b < 1) { const q = (t * .5) % 1; if (q < .4) put(g, 'MikyTiratore', mx, gy + 1, { a1: -14, a2: 8, dark: .3, rim: '#c0ffe0' }); else burst(g, mx, gy - 26, (q - .4) / .6); box(g, mx + 20, gy - 8, 8, 8, '#d02a2a'); box(g, mx + 20, gy - 8, 8, 2, '#f0f0f0'); say(g, fx, Math.round(H * .14), 'The wells taste of iron.', clamp((b - .5) * 4), '#ff9a8a'); return; }
+    put(g, 'MikyTiratore', mx, gy + 1, { a1: -60, a2: 8, dark: .3, rim: '#c0ffe0' });
+    put(g, 'keibongo', fx + 40, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .3, rim: '#c0ffe0', lx: -1 });
+    if (b < 2) { // a crafting table, and nothing on it
+      box(g, mx + 14, gy - 12, 12, 12, '#8a5a2a'); box(g, mx + 14, gy - 12, 12, 2, '#b07a3a');
+      head(g, 'MikyTiratore', mx + 30, gy - 44, 8, clamp((b - 1.2) * 4)); head(g, 'MikyTiratore', mx + 40, gy - 44, 8, clamp((b - 1.4) * 4));
+      say(g, fx, Math.round(H * .14), 'il nulla', clamp((b - 1.5) * 4), '#6ad0a0');
+    } else for (let i = 0; i < 3; i++) say(g, mx, gy - 46 - i * 12, '!' + 't'.repeat(i), clamp((b - 2 - i * .2) * 4), '#6ad0a0');
+  },
+  peace(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    sunny(g, S, t, '9p', 12);
+    g.drawImage(ground(S, 'g9p', '#8a9a8a', '#3a3a44', 7), 0, 0);
+    const bx = fx + 20;
+    if (b < 1) { const q = (t * .6) % 1; put(g, 'BQWN', bx, gy + 1 - (1 - q) * 80, { a1: -160, a2: -150, dark: .3, rim, alpha: 1 - q * .6 }); put(g, 'Aresbello10', fx - 60, gy + 1, { a1: -14, a2: 8, dark: .3, rim }); say(g, fx - 60, gy - 46, 'peasant', clamp((b - .5) * 4), '#7db4ff'); return; }
+    if (b < 2) { put(g, 'fragganox', fx - 50, gy + 1, { a1: -60, a2: 8, dark: .3, rim }); put(g, 'keibongo', fx + 40, gy + 1, { flip: 1, a1: -150, a2: 8, dark: .3, rim, lx: -1 }); gem(g, 'rime', fx + 40, gy - 72, 14, t); say(g, fx - 50, gy - 46, 'who has a gem', clamp((b - 1.1) * 4), '#9cf29c'); return; }
+    if (b < 3) { // every animal looks the same way
+      g.save(); g.globalAlpha = .35; box(g, 0, 0, W, H, '#1a0a14'); g.restore();
+      for (let i = 0; i < 5; i++) { const x = 30 + i * (W - 60) / 4; box(g, x - 7, gy - 10, 14, 8, i % 2 ? '#f0f0f0' : '#8a5a3a'); box(g, x + 5, gy - 14, 6, 6, i % 2 ? '#e0e0e0' : '#7a4a2a'); box(g, x + 9, gy - 12, 1, 1, '#ff2a2a'); }
+      say(g, fx, Math.round(H * .14), 'every animal looked the same way', clamp((b - 2) * 4), '#ff9a8a');
+      put(g, 'BQWN', fx - 40, gy + 1, { a1: -14, a2: 8, dark: .4, rim }); put(g, 'Aresbello10', fx + 30, gy + 1, { flip: 1, a1: -150, a2: -150, dark: .4, rim: '#ff9a8a', lx: -1 });
+      say(g, fx + 30, gy - 46, 'I am death', clamp((b - 2.5) * 4), '#7db4ff');
+      return;
+    }
+    const k = (t * .5) % 1;
+    put(g, 'GoofyIsHere_', fx - 30, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'starsteel_sword', ia: -80, dark: .3, rim });
+    if (k < .6) put(g, 'BQWN', fx + 20, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .3, rim, lx: -1 }); else burst(g, fx + 20, gy - 26, (k - .6) / .4);
+    say(g, fx + 20, gy - 46, 'GET OUT', clamp((b - 3) * 4) * (1 - clamp((b - 3.5) * 4)), '#d8c08a');
+    say(g, fx + 20, gy - 46, 'WHY R U AT SPAWN', clamp((b - 3.5) * 4), '#d8c08a');
+  },
+  fifty(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    if (b >= 1 && b < 2) { // up top
+      sunny(g, S, t, '9f', 21); g.drawImage(ground(S, 'g9f', '#5fa040', '#5a3e28', 8), 0, 0);
+      put(g, 'fragganox', fx, gy + 1, { a1: -14, a2: 8, dark: .3, rim: '#fff0c0' });
+      say(g, fx, gy - 46, 'y so many bots', clamp((b - 1.2) * 4), '#9cf29c');
+      return;
+    }
+    underworld(g, S, t);
+    const n = b < 1 ? 6 : 4;
+    for (let i = 0; i < n; i++) { const x = fx + 30 + i * 22, q = (t * .7 + i / n) % 1; if (q < .7) put(g, 'Bot', x, gy + 1, { flip: 1, a1: -80, a2: 8, dark: .5, rim: '#ff3a3a', lx: -1 }); else burst(g, x, gy - 26, (q - .7) / .3); }
+    put(g, 'keibongo', fx - 20, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'starsteel_sword', ia: -80, dark: .45, rim: '#9fffc0' });
+    if (b >= 2) { gem(g, 'rime', fx - 20, gy - 74, 16, t); tag(g, fx, Math.round(H * .14), 'starsteel_sword', b < 3 ? '50' : '58', clamp((b - 2.1) * 4), '#5fe08d'); }
+    if (b >= 3) say(g, fx, Math.round(H * .24), 'Somewhere below, something turned over in its sleep.', clamp((b - 3) * 4), '#ff9a8a');
+  },
+  kelp(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    sunny(g, S, t, '9k', 30);
+    g.drawImage(ground(S, 'g9k', '#8a9a8a', '#3a3a44', 4), 0, 0);
+    if (b < 2) {
+      put(g, 'MikyTiratore', fx - 40, gy + 1, { a1: -60, a2: 8, item: 'ender_pearl', dark: .3, rim });
+      put(g, 'fragganox', fx + 30, gy + 1, { flip: 1, a1: -60, a2: 8, dark: .3, rim, lx: -1 });
+      for (let i = 0; i < 4; i++) box(g, fx - 6 + i * 4, gy - 30 - Math.sin(t * 3 + i) * 2, 2, 8, '#2a8a3a');
+      say(g, fx, Math.round(H * .14), b < 1 ? '1 pearl for 16' : 'just take', clamp((b % 1 - .2) * 4), '#9cf29c');
+      return;
+    }
+    const run = (t * 30) % 60;
+    if (b < 3) {
+      put(g, 'MikyTiratore', fx + 20 + run, gy + 1, { a1: 40 * Math.sin(t * 12), a2: -40 * Math.sin(t * 12), l1: 30 * Math.sin(t * 12), l2: -30 * Math.sin(t * 12), dark: .3, rim });
+      put(g, 'fragganox', fx - 40 + run, gy + 1, { a1: -80, a2: 8, l1: 30 * Math.sin(t * 12 + 1), l2: -30 * Math.sin(t * 12 + 1), dark: .3, rim });
+      say(g, fx, Math.round(H * .14), 'stop following please', clamp((b - 2.4) * 4), '#6ad0a0');
+      return;
+    }
+    put(g, 'fragganox', fx - 20, gy + 1, { a1: -14, a2: 8, dark: .3, rim });
+    const q = clamp((b - 3) * 2); glow(g, fx + 40, gy - 30, 30, '#c88aff', .6 * (1 - q)); put(g, 'MikyTiratore', fx + 40, gy + 1, { flip: 1, dark: .3, rim: '#c88aff', alpha: 1 - q });
+    say(g, fx - 20, gy - 46, 'ill find u one day', clamp((b - 3.4) * 4), '#9cf29c');
+  },
+  prisoners(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    underworld(g, S, t);
+    if (b < 1) {
+      box(g, fx + 40, gy - 30, 12, 30, '#2a2a30'); box(g, fx + 40, gy - 30, 12, 2, '#5a5a66'); // where the lever was
+      g.save(); g.globalAlpha = .6 + .4 * Math.sin(t * 4); box(g, fx + 44, gy - 22, 4, 6, '#ff3a3a'); g.restore();
+      put(g, 'keibongo', fx - 10, gy + 1, { a1: -80, a2: 8, dark: .45, rim: '#9fffc0' }); put(g, 'Aresbello10', fx - 50, gy + 1, { a1: -14, a2: 8, dark: .5, rim: '#ffb0a0' });
+      say(g, fx - 30, Math.round(H * .14), 'prisoners in this forsaken world', clamp((b - .4) * 4), '#7db4ff');
+      return;
+    }
+    put(g, 'LuckyFirstGold', fx, gy + 1, { a1: -14, a2: 8, dark: .5, rim: '#ffe08a' });
+    if (b >= 2 && b < 3) { burst(g, fx, gy - 26, (t * .8) % 1); }
+    if (b >= 2) { // something that used to own all of this
+      const a = clamp((b - 2.2) * 2), lag = Math.sin(t * 1.3) * 4;
+      put(g, 'LuckyFirstGold', fx + 50 + lag, gy + 1, { flip: 1, a1: -20, a2: 8, dark: .95, rim: '#ff2a3a', lx: -1, alpha: .5 * a, size: 1.6 });
+      glow(g, fx + 50, gy - 40, 50, '#8a0010', .35 * a);
+      say(g, fx + 50, Math.round(H * .14), b < 3 ? 'Hate' : 'Somewhere below...', clamp((b - 2.4) * 4), '#ff6a6a');
+    } else say(g, fx, gy - 46, 'This has happened before', clamp((b - 1.2) * 4), '#ffe08a');
+  },
+  mutation(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    if (b < 2) {
+      sunny(g, S, t, '9m', 8); g.drawImage(ground(S, 'g9m', '#8a9a8a', '#3a3a44', 5), 0, 0);
+      put(g, 'fragganox', fx - 30, gy + 1, { a1: -90, a2: 8, item: 'starsteel_sword', ia: -80, dark: .3, rim });
+      put(g, 'Aresbello10', fx + 30, gy + 1, { flip: 1, a1: b < 1 ? -14 : -60, a2: 8, item: b < 1 ? null : 'totem_of_undying', dark: .3, rim, lx: -1 });
+      say(g, fx - 30, gy - 46, b < 1 ? 'or u die' : 'looking for a fight', clamp((b % 1 - .2) * 4), '#9cf29c');
+      return;
+    }
+    // the light goes red, and LuckyFirstGold is not alone in there
+    grad(g, W, H, [[0, '#1a0608'], [.6, '#3a1214'], [gy / H, '#6a2a24'], [1, '#6a2a24']]);
+    g.drawImage(ground(S, 'g9r', '#5a4a4a', '#2a1e1e', 5), 0, 0);
+    const lx = fx + 40, lag = Math.sin(t * 1.3) * 3;
+    put(g, 'LuckyFirstGold', lx + 8 + lag, gy + 1, { flip: 1, a1: -20, a2: 8, dark: .95, rim: '#ff2a3a', lx: -1, alpha: .4, size: 1.3 });
+    glow(g, lx, gy - 28, 40, '#c0101a', .3);
+    if (b < 3) {
+      put(g, 'LuckyFirstGold', lx, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .5, rim: '#ff6a6a', lx: -1 });
+      put(g, 'fragganox', fx - 30, gy + 1, { a1: -14, a2: 8, dark: .4, rim });
+      say(g, fx - 30, gy - 46, 'why the mutatuon', clamp((b - 2.1) * 4) * (1 - clamp((b - 2.6) * 4)), '#9cf29c');
+      say(g, lx, gy - 52, 'uhhhhh', clamp((b - 2.6) * 4), '#ffe08a');
+      return;
+    }
+    // fragganox, again and again
+    const deaths = b < 4 ? 1 : b < 5 ? 2 : 7, q = (t * .7) % 1;
+    put(g, 'LuckyFirstGold', lx, gy + 1, { flip: 1, a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'riftborn_sword', ia: -80, dark: .5, rim: '#ff6a6a', lx: -1 });
+    if (b >= 5 && q > .5) zombie(g, fx - 60, gy + 1, 1);
+    if (q < .55) put(g, 'fragganox', fx - 20, gy + 1, { a1: -14, a2: 8, dark: .3, rim, alpha: q < .1 ? q * 10 : 1 }); else burst(g, fx - 20, gy - 26, (q - .55) / .45);
+    skulls(g, fx - 20, Math.round(H * .1), deaths);
+    say(g, lx, gy - 52, b < 4 ? 'Wrath' : '=)', clamp((b - 3.1) * 4), '#ff6a6a');
+    if (b >= 5) say(g, fx, Math.round(H * .24), 'Hate chill out', clamp((b - 5.4) * 4), '#ffe08a');
+  },
+  finalform(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    if (b >= 1 && b < 2) { // the forge, and ItsSt4rdust at it
+      grad(g, W, H, [[0, '#1a1010'], [.6, '#3a2018'], [1, '#5a2a18']]);
+      g.drawImage(ground(S, 'g9a', '#5a4a40', '#2a1e18', 3), 0, 0);
+      const q = (t * 2) % 1; anvil(g, fx + 10, gy, 2, 1);
+      put(g, 'ItsSt4rdust', fx - 30, gy + 1, { a1: -130 + q * 90, a2: 8, item: 'mace', ia: -60, dark: .4, rim: '#ffb060' });
+      strike(g, fx + 10, gy - 28, q);
+      tag(g, fx + 10, Math.round(H * .14), 'netherite_chestplate', 'Flawless ×' + Math.min(7, 1 + Math.floor((b - 1) * 8)), clamp((b - 1.05) * 4), '#ffd04a');
+      return;
+    }
+    grad(g, W, H, [[0, '#2a1a3a'], [.55, '#6a3a5a'], [gy / H, '#c87a5a'], [1, '#c87a5a']]);
+    g.drawImage(ground(S, 'g9z', '#6a6a7a', '#2a2a34', 9), 0, 0);
+    const lx = fx + 40;
+    glow(g, lx, gy - 28, 46, '#c0101a', .25 + .1 * Math.sin(t * 4));
+    put(g, 'LuckyFirstGold', lx + 8 + Math.sin(t) * 3, gy + 1, { flip: 1, a1: -20, a2: 8, dark: .95, rim: '#ff2a3a', lx: -1, alpha: .35, size: 1.3 });
+    if (b < 1) {
+      put(g, 'LuckyFirstGold', lx, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .45, rim: '#ffe08a', lx: -1 });
+      put(g, 'nantag', fx - 30, gy + 1, { a1: -90, a2: 8, item: 'alba', ia: -80, dark: .4, rim });
+      if (b > .5) burst(g, lx, gy - 30, (t * .8) % 1);
+      say(g, lx, gy - 52, '2 hearts', clamp((b - .2) * 4), '#ffe08a');
+      return;
+    }
+    if (b < 3) {
+      put(g, 'LuckyFirstGold', lx, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .45, rim: '#ffe08a', lx: -1 });
+      put(g, 'Waffles_and_Dogs', fx - 40, gy + 1, { a1: -80, a2: 8, dark: .35, rim: '#ffd8a0' });
+      say(g, fx - 40, gy - 46, 'LUCKY I SEE U', clamp((b - 2.1) * 4) * (1 - clamp((b - 2.5) * 4)), '#e8b46a');
+      say(g, fx - 40, gy - 46, 'hes unlucky', clamp((b - 2.5) * 4), '#e8b46a');
+      return;
+    }
+    if (b < 4) { // the same second, twice
+      const q = clamp((b - 3.1) * 2);
+      put(g, 'ItsSt4rdust', fx - 70, gy + 1, { a1: -100, a2: 8, item: 'diamond_sword', ia: -80, dark: .35, rim: '#c9a6ff' });
+      put(g, 'LuckyFirstGold', lx, gy + 1, { flip: 1, a1: -100, a2: 8, item: 'riftborn_sword', ia: -80, dark: .45, rim: '#ff6a6a', lx: -1 });
+      if (q < .5) { put(g, 'GoofyIsHere_', fx - 40, gy + 1, { flip: 1, dark: .3, rim, lx: -1 }); put(g, 'Waffles_and_Dogs', fx + 10, gy + 1, { dark: .3, rim }); }
+      else { burst(g, fx - 40, gy - 26, (q - .5) * 2); burst(g, fx + 10, gy - 26, (q - .5) * 2); }
+      say(g, fx - 70, gy - 46, 'why no drops?', clamp((b - 3.6) * 4), '#c9a6ff');
+      return;
+    }
+    // LuckyFirstGold against ItsSt4rdust: totems going, and then the end of it
+    const q = (t * .6) % 1, end = b >= 5;
+    put(g, 'ItsSt4rdust', fx - 30, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'diamond_sword', ia: -80, dark: .35, rim: '#c9a6ff', alpha: end ? 1 - clamp((b - 5.2) * 3) : 1 });
+    put(g, 'LuckyFirstGold', lx, gy + 1, { flip: 1, a1: -100 + Math.round(Math.sin(t * 9 + 1)) * 30, a2: 8, dark: .45, rim: '#ff6a6a', lx: -1 });
+    if (!end) { burst(g, lx, gy - 30, q); skulls(g, lx, Math.round(H * .1), 0); tag(g, lx, Math.round(H * .12), 'totem_of_undying', '×' + (1 + Math.floor(clamp((b - 4) * 3, 0, .99) * 3)), clamp((b - 4.1) * 4), '#ffe06a'); }
+    else { burst(g, fx - 30, gy - 26, clamp((b - 5) * 2)); say(g, lx, gy - 52, 'This was my final form', clamp((b - 5.4) * 4), '#ffe08a'); tag(g, fx, Math.round(H * .12), 'riftborn_sword', '15', clamp((b - 5.2) * 4), '#ff6a6a'); }
+  },
+  trident(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#ffd8a0';
+    grad(g, W, H, [[0, '#1a1438'], [.55, '#6a3a5a'], [gy / H, '#d88a5a'], [1, '#d88a5a']]);
+    g.drawImage(ground(S, 'g9t', '#5a7a40', '#4a3a28', 13), 0, 0);
+    const wx = fx + 30, gx = fx - 40;
+    put(g, 'Waffles_and_Dogs', wx, gy + 1, { flip: 1, a1: b >= 1 && b < 2 ? -150 + Math.round(Math.sin(t * 10)) * 20 : -14, a2: b >= 1 && b < 2 ? -150 : 8, dark: .35, rim, lx: -1 });
+    if (b < 1) { put(g, 'GoofyIsHere_', gx, gy + 1, { a1: -60, a2: 8, item: 'diamond_chestplate', dark: .35, rim }); say(g, wx, gy - 46, 'I DIED', clamp((b - .6) * 4), '#e8b46a'); return; }
+    if (b < 2) { for (let i = 0; i < Math.min(17, Math.floor((b - 1) * 20) + 1); i++) say(g, 20 + rnd(i, 3) * (W - 40), 20 + rnd(i, 4) * (gy - 70), i % 3 ? '?!' : 'WHO HAS MY TRIDENT', .85, '#e8b46a'); return; }
+    if (b < 3) { put(g, 'ItsSt4rdust', gx, gy + 1, { a1: -60, a2: 8, dark: .35, rim: '#c9a6ff' }); say(g, gx, gy - 46, 'I was avenging u', clamp((b - 2.4) * 4), '#c9a6ff'); return; }
+    put(g, 'GoofyIsHere_', gx, gy + 1, { a1: -60, a2: 8, dark: .35, rim });
+    const q = clamp((b - 3.1) * 2);
+    gem(g, 'fortune', wx - 30 + (1 - q) * 0 - q * 0, gy - 40 - q * 10, 14, t, 1 - clamp((b - 3.5) * 3));
+    const im = icon('diamond_chestplate'); if (im) { g.save(); g.globalAlpha = q; g.drawImage(im, gx + 14 + (1 - q) * 40, gy - 50, 16, 16); g.restore(); }
+    say(g, wx, gy - 46, 'good business', clamp((b - 3.5) * 4), '#e8b46a');
+  },
+  onlyheads(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#c8d0ff';
+    grad(g, W, H, [[0, '#04050e'], [.6, '#101838'], [1, '#1c2448']]); stars(g, W, gy * .7, t, 90);
+    g.drawImage(ground(S, 'g9h', '#6a6a7a', '#2a2a34', 15), 0, 0);
+    if (b < 2) {
+      put(g, 'keibongo', fx - 30, gy + 1, { a1: -60, a2: 8, item: 'totem_of_undying', dark: .45, rim });
+      if (b < 1) { put(g, 'TofuuqMC', fx + 30, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .45, rim, lx: -1 }); say(g, fx + 30, gy - 46, 'i love lagging', clamp((b - .5) * 4), '#f1e6cf'); return; }
+      const q = clamp((b - 1.1) * 2);
+      if (q < .5) put(g, 'GoofyIsHere_', fx + 30, gy + 1, { flip: 1, a1: -100, a2: 8, dark: .45, rim, lx: -1 }); else put(g, 'MikyTiratore', fx + 30, gy + 1, { flip: 1, rot: clamp((q - .6) * 4) * 1.5, dark: .45, rim: '#ff6a6a', lx: -1 });
+      if (q < .5) burst(g, fx + 30, gy - 30, (t * .8) % 1); else for (let i = 0; i < 4; i++) box(g, fx + 20 + i * 6, gy - 6 - (i % 2) * 6, 4, 6 + (i % 2) * 6, '#7a6a5a');
+      return;
+    }
+    if (b < 4) { // trading heads
+      put(g, 'TofuuqMC', fx - 30, gy + 1, { a1: -60, a2: 8, dark: .45, rim });
+      put(g, 'ItsSt4rdust', fx + 40, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .45, rim, lx: -1 });
+      const names = b < 3 ? ['MikyTiratore', 'MikyTiratore', 'MikyTiratore'] : ['Waffles_and_Dogs', 'Wyzz111', 'keibongo'];
+      names.forEach((n, i) => head(g, n, fx - 46 + i * 14, gy - 62 - Math.round(Math.sin(t * 2 + i) * 2), 10, clamp((b % 1 - i * .15) * 4)));
+      if (b >= 3) say(g, fx + 40, gy - 46, 'no sorry', clamp((b - 3.6) * 4), '#c9a6ff');
+      return;
+    }
+    put(g, 'DaveTheGex', fx, gy + 1, { a1: -60, a2: 8, dark: .45, rim });
+    gem(g, 'fortune', fx + 40, gy - 50, 14, t, 1 - clamp((b - 4.4) * 3));
+    say(g, fx, Math.round(H * .14), 'MEGAN', clamp((b - 4.5) * 4), '#d9a873');
+  },
+  shriek(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#9ad0f0';
+    if (b < 3) {
+      grad(g, W, H, [[0, '#04050e'], [.6, '#101838'], [1, '#1c2448']]); stars(g, W, gy * .7, t, 90);
+      g.drawImage(ground(S, 'g9w', '#3a2a24', '#0a0808', 17), 0, 0);
+      if (b < 1) { glow(g, fx, gy + 6, 90, '#ff4a1a', .3 + .1 * Math.sin(t * 3)); say(g, fx, Math.round(H * .14), 'The ground is warm this morning.', clamp(b * 4), '#ff9a8a'); box(g, W * .8 - 8, H * .12 - 8, 16, 16, '#e8e8f0'); return; }
+      put(g, 'TofuuqMC', fx - 30, gy + 1, { a1: b < 2 ? -150 : -14, a2: 8, dark: .45, rim });
+      put(g, 'ItsSt4rdust', fx + 30, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .45, rim, lx: -1 });
+      if (b < 2) { burst(g, fx - 30, gy - 30, (t * .7) % 1); say(g, fx - 30, gy - 46, 'i clutched', clamp((b - 1.3) * 4), '#f1e6cf'); }
+      else { const im = [icon('alba'), icon('tramonto')]; im.forEach((m, i) => { if (m) { g.save(); g.globalAlpha = clamp((b - 2.2 - i * .2) * 4); g.drawImage(m, fx + 14 + i * 20, gy - 72, 16, 16); g.restore(); } }); say(g, fx + 30, gy - 80, 'eclissi', clamp((b - 2.6) * 4), '#c9a6ff'); }
+      return;
+    }
+    sculk(g, S, t);
+    warden(g, fx + 50, gy + 1, 1, t);
+    const q = (t * .5) % 1;
+    for (let i = 0; i < 4; i++) { const r = ((q + i / 4) % 1) * 90; g.save(); g.globalAlpha = (1 - r / 90) * .7; g.strokeStyle = '#5af0f0'; g.lineWidth = 2; g.beginPath(); g.arc(fx + 50, gy - 22, r, Math.PI * .7, Math.PI * 1.3); g.stroke(); g.restore(); }
+    if (q < .5) put(g, 'TofuuqMC', fx - 20, gy + 1, { a1: -14, a2: 8, dark: .7, rim: '#3ae0f0' }); else burst(g, fx - 20, gy - 26, (q - .5) * 2);
+    for (let i = 0; i < 6; i++) box(g, fx - 90 + i * 8, gy - i * 8, 8, 8 + i * 8, '#2a3a40'); // a staircase, dug
+    put(g, 'ItsSt4rdust', fx - 86 + Math.min(5, Math.floor((b - 3) * 6)) * 8, gy + 1 - Math.min(5, Math.floor((b - 3) * 6)) * 8, { a1: -100, a2: 8, item: 'diamond_pickaxe', ia: -80, dark: .6, rim: '#3ae0f0' });
+  },
+  // ── Day eight ──
+  cover8(g, S, t) {
+    const { W, H, wide, fx } = S, gy = Math.round(H * .8), px = fx + (wide ? 30 : 0);
+    grad(g, W, H, [[0, '#060a10'], [.5, '#1a2a30'], [.82, '#3a4a2a'], [1, '#4a5a24']]);
+    stars(g, W, H * .6, t);
+    g.drawImage(ridge(S, 'far8', { y: H * .72, amp: 20, c: '#0c140c', top: '#2a4020', seed: 33 }), 0, 0);
+    pillar(g, px, 0, gy - 8, 14, '#7aff5a', .55 + .2 * Math.sin(t * 2));
+    glow(g, px, gy - 10, 80, '#5aff3a', .35);
+    g.drawImage(ground(S, 'g8c', '#2a4a1a', '#120c08', 19), 0, 0);
+    box(g, px - 24, gy - 4, 48, 8, '#0a0806'); // the breach
+    thorns(g, px - 70, px + 70, gy, t);
+    gem(g, 'briar', px, H * .34 + Math.sin(t * 1.4) * 3, 22, t);
+    sparksUp(g, W, H, t, 26, ['#9aff6a', '#4ad02a', '#e0ffa0']);
+  },
+  early(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    sunny(g, S, t, '8e', 4);
+    g.drawImage(ground(S, 'g8e', '#5fa040', '#5a3e28', 2), 0, 0);
+    if (b < 1) {
+      put(g, 'Aresbello10', fx, gy + 1, { a1: -14, a2: 8, dark: .25, rim });
+      say(g, fx, gy - 46, 'ogni cosa ha il suo tempo', clamp((b - .4) * 4), '#7db4ff');
+      return;
+    }
+    if (b < 2) {
+      glow(g, fx, gy + 4, 120, '#ff6a1a', .25 * clamp((b - 1.3) * 3));
+      put(g, 'MikyTiratore', fx - 30, gy + 1, { a1: -60, a2: 8, dark: .25, rim }); put(g, 'Aresbello10', fx + 30, gy + 1, { flip: 1, a1: -60, a2: 8, item: 'bundle', dark: .25, rim, lx: -1 });
+      say(g, fx, Math.round(H * .14), 'The ground is warm this morning.', clamp((b - 1.4) * 4), '#ff9a8a');
+      return;
+    }
+    if (b < 3) {
+      for (let i = 0; i < 3; i++) villager(g, fx - 20 + i * 24, gy + 1);
+      put(g, 'Aresbello10', fx - 60, gy + 1, { a1: -80, a2: 8, item: 'emerald', dark: .25, rim });
+      tag(g, fx + 4, Math.round(H * .14), 'writable_book', 'Fortune ✗', clamp((b - 2.3) * 4), '#ff8a8a');
+      return;
+    }
+    // a horse at spawn, and MikyTiratore going
+    const hx = fx + 30; box(g, hx - 14, gy - 16, 28, 10, '#8a5a32'); box(g, hx + 10, gy - 24, 8, 12, '#8a5a32'); box(g, hx + 14, gy - 26, 6, 4, '#6a4024'); for (const d of [-12, -6, 4, 10]) box(g, hx + d, gy - 6, 3, 6, '#6a4024');
+    put(g, 'Aresbello10', hx - 4, gy - 10, { a1: -30, a2: 8, l1: -60, l2: 60, dark: .25, rim });
+    put(g, 'MikyTiratore', fx - 40, gy + 1, { a1: -150, a2: 8, dark: .25, rim, alpha: 1 - clamp((b - 3.5) * 3) });
+    say(g, fx - 40, gy - 46, 'devo andareeee', clamp((b - 3.3) * 4), '#6ad0a0');
+  },
+  gimme(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0', tx = fx + 30, wx = fx - 40;
+    sunny(g, S, t, '8g', 14);
+    g.drawImage(ground(S, 'g8g', '#8a9a8a', '#3a3a44', 3), 0, 0);
+    if (b < 1) { const q = clamp(b * 2); if (q < .5) put(g, 'TofuuqMC', tx, gy + 1, { flip: 1, dark: .3, rim, lx: -1 }); else burst(g, tx, gy - 26, (q - .5) * 2); say(g, tx, gy - 46, 'my stuff are gone', clamp((b - .6) * 4), '#f1e6cf'); return; }
+    put(g, 'Waffles_and_Dogs', wx, gy + 1, { a1: b < 2 ? -100 + Math.round(Math.sin(t * 9)) * 30 : -60, a2: 8, item: b < 2 ? 'diamond_sword' : null, ia: -80, dark: .3, rim: '#ffd8a0' });
+    if (b < 2) { const q = clamp((b - 1.3) * 2); if (q < .5) put(g, 'TofuuqMC', tx, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .3, rim, lx: -1 }); else burst(g, tx, gy - 26, (q - .5) * 2); say(g, tx, gy - 46, 'YOUR SO STUPID', clamp((b - 1.7) * 4), '#f1e6cf'); return; }
+    put(g, 'TofuuqMC', tx, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .3, rim, lx: -1 });
+    if (b < 3) { head(g, 'TofuuqMC', wx - 6, gy - 66, 12, .5 + .5 * Math.sin(t * 3)); say(g, wx, gy - 46, 'GIMME UR HEAD', clamp((b - 2.1) * 4), '#e8b46a'); return; }
+    // a prison, for somebody who used to be in the team
+    const px = fx - 110; for (let i = 0; i < 5; i++) box(g, px + i * 6, gy - 40, 2, 40, '#5a5a66'); box(g, px - 2, gy - 42, 30, 3, '#5a5a66');
+    head(g, 'Wyzz111', px + 9, gy - 30, 10, clamp((b - 3.2) * 4));
+    say(g, tx, gy - 46, 'we lowk abandoned him', clamp((b - 3.5) * 4), '#f1e6cf');
+  },
+  coal(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    sunny(g, S, t, '8k', 23);
+    g.drawImage(ground(S, 'g8k', '#5fa040', '#5a3e28', 9), 0, 0);
+    put(g, 'Aresbello10', fx - 20, gy + 1, { a1: b >= 1 && b < 2 ? -150 : -14, a2: 8, dark: .25, rim });
+    if (b < 1) { put(g, 'TofuuqMC', fx + 40, gy + 1, { flip: 1, a1: -60, a2: 8, item: 'writable_book', dark: .25, rim, lx: -1 }); say(g, fx - 20, gy - 46, 'a coalition', clamp((b - .5) * 4), '#7db4ff'); return; }
+    if (b < 2) { for (let i = 0; i < 9; i++) { const q = ((t * .6 + i / 9) % 1); box(g, fx - 24 + Math.sin(i * 2.1) * 30 * q, gy - 70 + q * 70 - Math.sin(q * Math.PI) * 30, 6, 6, '#1a1a1e'); } say(g, fx - 20, gy - 52, 'you will all get coal', clamp((b - 1.3) * 4), '#7db4ff'); return; }
+    const a = 1 - clamp((b - 2) * 2); g.save(); g.globalAlpha = a; box(g, fx + 20, gy - 10, 10, 10, '#e8d03a'); box(g, fx + 20, gy - 10, 10, 2, '#fff07a'); g.restore();
+    say(g, fx - 20, gy - 46, 'NOOOO', clamp((b - 2.2) * 4) * (1 - clamp((b - 2.6) * 4)), '#7db4ff');
+    say(g, fx, Math.round(H * .14), 'The stars were one short tonight.', clamp((b - 2.6) * 4), '#ff9a8a');
+  },
+  nobody(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    if (b >= 3 && b < 4) { // Bob, and nobody ever beats him
+      grad(g, W, H, [[0, '#8ad0ff'], [.6, '#c8ecff'], [gy / H, '#f0fff0'], [1, '#f0fff0']]);
+      g.drawImage(ground(S, 'g8b', '#7ae070', '#a08060', 2), 0, 0);
+      const bx = fx + 50 + Math.sin(t * 2) * 6, hop = Math.abs(Math.sin(t * 5)) * 4;
+      put(g, 'Bob', bx, gy + 1 - hop, { flip: 1, a1: -150 + Math.round(Math.sin(t * 8)) * 20, a2: 8, dark: .1, rim: '#ffffff', lx: -1 });
+      ['keibongo', 'TofuuqMC', 'GoofyIsHere_'].forEach((n, i) => { const gone = (t * .6 + i / 3) % 1 > .8; put(g, n, fx - 70 + i * 30, gy + 1, { a1: gone ? -170 : -14, a2: 8, dark: .2, rim, alpha: gone ? .3 : 1 }); if (gone) burst(g, fx - 70 + i * 30, gy - 30, ((t * .6 + i / 3) % 1 - .8) * 5); });
+      tag(g, fx, Math.round(H * .14), 'clock', '1:26', clamp((b - 3.3) * 4), '#ff9ad2');
+      return;
+    }
+    if (b < 1 || b >= 4) {
+      const nether = b >= 4;
+      grad(g, W, H, nether ? [[0, '#2a0808'], [1, '#5a1a10']] : [[0, '#4a80c0'], [.6, '#9ac4e8'], [gy / H, '#d8ecf6'], [1, '#d8ecf6']]);
+      g.drawImage(nether ? ground(S, 'g8n', '#7a2a2a', '#3a0a0a', 4) : ground(S, 'g8s', '#8a9a8a', '#3a3a44', 6), 0, 0);
+      const [k, v] = nether ? ['GoofyIsHere_', 'Waffles_and_Dogs'] : ['TofuuqMC', 'GoofyIsHere_'], q = (t * .5) % 1;
+      put(g, k, fx - 30, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: nether ? 'starsteel_sword' : 'diamond_sword', ia: -80, dark: nether ? .45 : .3, rim });
+      if (q < .6) put(g, v, fx + 30, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .3, rim, lx: -1 }); else burst(g, fx + 30, gy - 26, (q - .6) / .4);
+      if (nether) say(g, fx - 30, gy - 46, 'L', clamp((b - 4.4) * 4), '#ff9ad2');
+      return;
+    }
+    // a tear over spawn, and a god waiting in it
+    grad(g, W, H, [[0, '#0a0614'], [.6, '#24123a'], [1, '#3a2048']]); stars(g, W, gy * .7, t, 70);
+    g.drawImage(ground(S, 'g8t', '#6a6a7a', '#2a2a34', 6), 0, 0);
+    const tx = fx, ty = H * .3, open = b < 2 ? 1 - clamp((b - 1.85) * 6) : 1;
+    glow(g, tx, ty, 110 * open, '#b04aff', .5 * open);
+    for (let i = 0; i < 18; i++) { const w = (2 + (9 - Math.abs(i - 9)) * 1.6) * open; box(g, tx - w / 2 + Math.sin(i * 1.3 + t * 4) * 3, ty - 54 + i * 6, w, 6, i % 2 ? '#e0b0ff' : '#ff6aff'); }
+    if (b < 2) {
+      put(g, 'Neutrax', tx, ty + 40, { view: 'front', a1: b > 1.5 ? 20 : -150, a2: b > 1.5 ? -20 : 150, dark: .2, rim: '#ff6aff', size: 1.5, alpha: open });
+      say(g, tx, Math.round(H * .08), b < 1.5 ? '...Nobody?' : 'Fine. FINE.', clamp((b - 1.1) * 4), '#ff9aff');
+      return;
+    }
+    const q = clamp((b - 2.2) * 2);
+    put(g, 'keibongo', fx - 40 + q * 30, gy + 1 - q * 20, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'tramonto', ia: -80, dark: .4, rim: '#d8a0ff' });
+    if (q < .8) put(g, 'Neutrax', tx + 20, gy - 10, { flip: 1, view: 'side', a1: -90, a2: 8, dark: .2, rim: '#ff6aff', lx: -1, size: 1.4, rot: q > .5 ? (q - .5) * 4 : 0 });
+    else burst(g, tx + 20, gy - 40, (q - .8) * 5);
+    tag(g, fx, Math.round(H * .08), 'clock', '0:05', clamp((b - 2.6) * 4), '#ff9aff');
+  },
+  vote(g, S, t) {
+    const { W, H, fx, gy, b } = S, rim = '#fff0c0';
+    if (b < 1) {
+      grad(g, W, H, [[0, '#1a1438'], [.55, '#4a3a6a'], [gy / H, '#8a7aa8'], [1, '#8a7aa8']]);
+      g.drawImage(ground(S, 'g8v', '#5fa040', '#5a3e28', 10), 0, 0);
+      const q = clamp((b - .2) * 2);
+      put(g, 'Pape_2244', fx - 20, gy + 1, { a1: -14, a2: 8, dark: .35, rim, rot: q > .7 ? (q - .7) * 5 : 0 });
+      enderman(g, fx + 30, gy + 1, clamp(b * 3));
+      return;
+    }
+    underworld(g, S, t);
+    if (b < 2) { // a hole in the bedrock, and two gems going down it
+      box(g, fx - 16, gy, 32, S.H, '#000000');
+      const q = (t * .4) % 1;
+      put(g, 'nantag', fx, gy + 1 + q * 80, { a1: -160, a2: -150, dark: .5, rim: '#ff9a4a', alpha: 1 - q });
+      gem(g, 'tempest', fx - 10, gy - 10 + q * 70, 12, t, 1 - q); gem(g, 'lumen', fx + 10, gy - 4 + q * 70, 12, t, 1 - q);
+      say(g, fx, Math.round(H * .14), 'GUYS VOTE', clamp((b - 1.3) * 4), '#ff9a4a');
+      return;
+    }
+    if (b < 3) {
+      const v = [['LuckyFirstGold', 'yes'], ['GoofyIsHere_', 'yes'], ['MikyTiratore', 'yea'], ['Pape_2244', 'idk']];
+      v.forEach(([n, s], i) => { const x = fx - 90 + i * 50; put(g, n, x, gy + 1, { a1: -150, a2: 8, dark: .5, rim: '#ffb0a0' }); say(g, x, gy - 46, s, clamp((b - 2 - i * .15) * 4), s === 'idk' ? '#40c8ff' : '#fff'); });
+      return;
+    }
+    for (let i = 0; i < 4; i++) { const x = fx + 20 + i * 24; put(g, 'Bot', x, gy + 1, { flip: 1, a1: -80, a2: 8, dark: .5, rim: '#ff3a3a', lx: -1 }); }
+    put(g, 'keibongo', fx - 20, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'tramonto', ia: -80, dark: .45, rim: '#9fffc0' });
+    put(g, 'nantag', fx - 60, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9 + 2)) * 30, a2: 8, item: 'alba', ia: -80, dark: .45, rim: '#ffc08a' });
+    say(g, fx, Math.round(H * .14), 'danno fastidio', clamp((b - 3.4) * 4), '#6ad0a0');
+  },
+  overgrowth(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    if (b < 1) { // a key attuning, its light in the sky
+      grad(g, W, H, [[0, '#0a0c18'], [.6, '#2a2a3a'], [1, '#4a3a2a']]); stars(g, W, gy * .7, t, 80);
+      g.drawImage(ground(S, 'g8o', '#3a5a2a', '#1a140c', 7), 0, 0);
+      const q = clamp(b * 1.5);
+      pillar(g, fx, 0, gy, 8 + q * 8, '#7aff5a', .3 + .5 * q);
+      gem(g, 'briar', fx, gy - 30 - Math.sin(t * 2) * 3, 16, t, q);
+      if (b > .7) say(g, fx, Math.round(H * .14), 'Somewhere below, something turned over in its sleep.', clamp((b - .75) * 5), '#ff9a8a');
+      return;
+    }
+    g.drawImage(leafWall(S), 0, 0);
+    glow(g, fx, gy - 60, 120, '#4aff2a', .18);
+    thorns(g, 0, W, gy, t);
+    const kx = fx - 40, nx = fx - 80, rim = '#c8ff8a';
+    const k = Math.floor(b), q = b % 1;
+    if (k === 1) {
+      ['Thorn', 'Thorn', 'Thorn', 'Thorn'].forEach((n, i) => { const x = fx + 10 + i * 22, dead = q > .3 + i * .15; if (!dead) put(g, n, x, gy + 1, { flip: 1, a1: -80, a2: 8, dark: .4, rim: '#c8ff8a', lx: -1 }); else if (q < .45 + i * .15) burst(g, x, gy - 26, (q - .3 - i * .15) / .15); });
+    } else if (k <= 4) {
+      const fall = k === 4 ? clamp((q - .3) * 3) : 0;
+      put(g, 'Morwen', fx + 50, gy + 1, { flip: 1, a1: -100 + Math.round(Math.sin(t * 6)) * 30, a2: 8, item: 'iron_sword', ia: -80, dark: .3, rim: '#d8ff6a', lx: -1, size: 1.6, rot: fall * 1.5, alpha: 1 - clamp((q - .7) * 3) * (k === 4 ? 1 : 0) });
+      glow(g, fx + 50, gy - 50, 60, '#9aff4a', .25);
+      if (k === 2) { burst(g, nx, gy - 30, (t * .7) % 1); burst(g, kx, gy - 30, (t * .7 + .5) % 1); }
+      if (k === 4 && q > .6) gem(g, 'briar', nx, gy - 74 - Math.sin(t * 2) * 3, 18, t, clamp((q - .6) * 4));
+    }
+    put(g, 'keibongo', kx, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'starsteel_sword', ia: -80, dark: .4, rim });
+    put(g, 'nantag', nx, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9 + 2)) * 30, a2: 8, item: 'alba', ia: -80, dark: .4, rim });
+    if (k === 3) { put(g, 'MMysticat', fx + 4, gy + 1, { flip: 1, a1: -150, a2: -150, dark: .3, rim: '#ffe0f0', lx: -1 }); say(g, fx + 4, gy - 46, 'aaaaaa', clamp((q - .5) * 4), '#e87ae8'); }
+  },
+  asleep(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    if (b < 1) {
+      grad(g, W, H, [[0, '#1a1438'], [.55, '#6a3a5a'], [gy / H, '#d88a5a'], [1, '#d88a5a']]);
+      g.drawImage(ground(S, 'g8a', '#5fa040', '#5a3e28', 5), 0, 0);
+      const q = (t * .5) % 1;
+      put(g, 'LuckyFirstGold', fx - 30, gy + 1, { a1: -90, a2: 8, item: 'golden_apple', dark: .35, rim: '#ffe08a' });
+      if (q < .6) put(g, 'MMysticat', fx + 30, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .3, rim: '#ffe0f0', lx: -1 }); else burst(g, fx + 30, gy - 26, (q - .6) / .4);
+      return;
+    }
+    if (b >= 2 && b < 3) { // the overworld: two creepers
+      grad(g, W, H, [[0, '#04050e'], [.6, '#101838'], [1, '#1c2448']]); stars(g, W, gy * .7, t, 90);
+      g.drawImage(ground(S, 'g8b', '#2a4a2a', '#1a1410', 12), 0, 0);
+      const q = clamp((b - 2) * 2), w = q < .5 ? 0 : 1;
+      creeper(g, fx + 20, gy + 1, 1, (t * 6) % 1 < .4); put(g, 'Aresbello10', fx - 20, gy + 1, { a1: -14, a2: 8, dark: .5, rim: '#c8d0ff' });
+      if ((t * .8) % 1 > .7) glow(g, fx, gy - 20, 70, '#fff0c0', .6);
+      skulls(g, fx, Math.round(H * .1), 1 + w);
+      return;
+    }
+    underworld(g, S, t);
+    const lx = fx - 10;
+    if (b < 2) { // HATE, and five at once
+      const q = (t * .5) % 1;
+      put(g, 'LuckyFirstGold', lx, gy + 1, { a1: -130 + q * 120, a2: 8, item: 'riftborn_sword', ia: -80, dark: .45, rim: '#ff6a6a' });
+      glow(g, lx, gy - 30, 50, '#c0101a', .4);
+      for (let i = 0; i < 5; i++) { const x = lx + 30 + i * 18; if (q < .5) put(g, 'Bot', x, gy + 1, { flip: 1, a1: -80, a2: 8, dark: .5, rim: '#ff3a3a', lx: -1 }); else burst(g, x, gy - 26, (q - .5) * 2); }
+      tag(g, lx, Math.round(H * .14), 'riftborn_sword', 'HATE', clamp((b - 1.1) * 4), '#ff6a6a');
+      return;
+    }
+    // armour going, and Hate asleep
+    put(g, 'LuckyFirstGold', lx, gy + 1, { a1: -14, a2: 8, dark: .5, rim: '#ffe08a' });
+    put(g, 'keibongo', fx + 40, gy + 1, { flip: 1, a1: -60, a2: 8, item: 'trial_key', dark: .45, rim: '#9fffc0', lx: -1 });
+    for (let i = 0; i < 3; i++) say(g, lx + 16 + i * 7, gy - 50 - i * 9 - (t * 6 % 9), 'z', .55, '#ff8a8a');
+    say(g, lx, Math.round(H * .14), 'We are cooked', clamp((b - 3.1) * 4) * (1 - clamp((b - 3.6) * 4)), '#ffe08a');
+    say(g, fx + 40, Math.round(H * .14), 'a keeper key', clamp((b - 3.6) * 4), '#5fe08d');
+  },
+  promise(g, S, t) {
+    const { W, H, fx, gy, b } = S;
+    if (b >= 1 && b < 2) {
+      underworld(g, S, t);
+      put(g, 'keibongo', fx + 20, gy + 1, { a1: -100 + Math.round(Math.sin(t * 9)) * 30, a2: 8, item: 'starsteel_sword', ia: -80, dark: .45, rim: '#9fffc0' });
+      const q = (t * .5) % 1;
+      if (q < .6) put(g, 'Pape_2244', fx + 60, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .5, rim: '#9ad8ff', lx: -1 }); else burst(g, fx + 60, gy - 26, (q - .6) / .4);
+      put(g, 'Bot', fx - 40, gy + 1, { a1: -80, a2: 8, item: 'netherite_ingot', dark: .5, rim: '#ff3a3a' });
+      tag(g, fx, Math.round(H * .14), 'starsteel_sword', '20', clamp((b - 1.1) * 4), '#5fe08d');
+      return;
+    }
+    grad(g, W, H, [[0, '#04050e'], [.6, '#101838'], [1, '#1c2448']]); stars(g, W, gy * .7, t, 90);
+    g.drawImage(ground(S, 'g8p', '#2a4a2a', '#1a1410', 8), 0, 0);
+    if (b < 1) { // a vault, and two going in
+      box(g, fx + 10, gy - 34, 30, 34, '#3a3a44'); box(g, fx + 10, gy - 34, 30, 2, '#6a6a7a'); box(g, fx + 18, gy - 24, 14, 24, '#0a0a10');
+      glow(g, fx + 25, gy - 12, 30, '#2fe0e8', .4);
+      put(g, 'Pape_2244', fx - 30, gy + 1, { a1: -60, a2: 8, item: 'ominous_trial_key', dark: .5, rim: '#9ad8ff' }); put(g, 'MikyTiratore', fx - 60, gy + 1, { a1: -14, a2: 8, dark: .5, rim: '#c0ffe0' });
+      say(g, fx, Math.round(H * .14), 'The wells taste of iron.', clamp((b - .5) * 4), '#ff9a8a');
+      return;
+    }
+    if (b < 3) { // the forge
+      glow(g, fx + 10, gy - 20, 70, '#ff8a2a', .35);
+      const q = (t * 2) % 1; anvil(g, fx + 10, gy, 2, 1);
+      put(g, 'Pape_2244', fx - 30, gy + 1, { a1: -130 + q * 90, a2: 8, item: 'mace', ia: -60, dark: .45, rim: '#ffb060' });
+      put(g, 'Aresbello10', fx + 60, gy + 1, { flip: 1, a1: -14, a2: 8, dark: .45, rim: '#ffb060', lx: -1 });
+      strike(g, fx + 10, gy - 28, q);
+      tag(g, fx + 10, Math.round(H * .14), 'netherite_chestplate', 'Flawless ×8', clamp((b - 2.1) * 4), '#ffd04a');
+      say(g, fx + 60, gy - 46, '-2146', clamp((b - 2.5) * 4), '#6ad0a0');
+      return;
+    }
+    if (b < 4) { // thrown out of a rift
+      const q = clamp((b - 3) * 2);
+      portal(g, fx + 30, gy, t, 9);
+      put(g, 'Aresbello10', fx + 30 - q * 70, gy + 1 - Math.sin(q * Math.PI) * 30, { a1: -160, a2: -150, dark: .45, rim: '#c88aff', rot: -q });
+      say(g, fx - 40, gy - 60, 'i was doing good', clamp((b - 3.5) * 4), '#7db4ff');
+      return;
+    }
+    // the promise, from the first day
+    put(g, 'Aresbello10', fx, gy + 1, { a1: -90, a2: 8, item: 'iron_sword', ia: -80, dark: .5, rim: '#7db4ff' });
+    glow(g, fx, gy - 30, 50, '#7db4ff', .25 + .1 * Math.sin(t * 2));
+    say(g, fx, Math.round(H * .14), 'soon I will strike', clamp((b - 4.2) * 4), '#7db4ff');
+    say(g, fx, Math.round(H * .24), 'where it hurts more', clamp((b - 4.5) * 4), '#7db4ff');
+  },
   // ── Day seven ──
   cover7(g, S, t) {
     const { W, H, wide, fx } = S, gy = Math.round(H * .8);
