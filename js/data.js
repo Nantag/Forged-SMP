@@ -884,6 +884,7 @@ export const RULES_GAME = L([
   '<b>Using an Elytra to run away is prohibited</b> (temp-ban and death).',
   'Max team size is 5. Every team must be created with the in-game team system; teams not registered in-game, or with extra members, will be punished.',
   'Killing a teammate for their bounty is not allowed.',
+  '<b>No throwing gems away to farm their vault.</b> Don\'t get rid of a gem on purpose (into the void, left on the ground, or through a friend) so its vault opens again for more loot. Losing one by accident or in a fight is fine. First time: the loot is taken back. After that: temp-ban.',
 ], [
   '<b>Il PvP è permesso ovunque</b> tranne nelle zone sicure segnalate (se ce ne sono). Niente lamentele se vieni ucciso o derubato.',
   '<b>Vietato barare</b>: niente hacked client, X-ray o mod che danno un vantaggio sleale. Niente minimappe o mappe di alcun tipo — i waypoint sono permessi. <b>Ban permanente.</b>',
@@ -897,6 +898,7 @@ export const RULES_GAME = L([
   '<b>È vietato usare le elitre per scappare</b> (ban temporaneo e morte).',
   'Massimo 5 persone per team. Ogni team va creato con il sistema di team in gioco; i team non registrati in gioco, o con membri in più, verranno puniti.',
   'È vietato uccidere un compagno di team per la sua taglia.',
+  '<b>Vietato buttare via le gemme per farmare il loro caveau.</b> Non liberarti apposta di una gemma (nel vuoto, lasciandola a terra o tramite un amico) per far riaprire il caveau e prendere altro bottino. Perderla per sbaglio o in combattimento va bene. La prima volta: il bottino viene tolto. Poi: ban temporaneo.',
 ], [
   '<b>PvP разрешено везде</b>, кроме явно обозначенных безопасных зон (если они есть). Никаких жалоб на то, что тебя убили или ограбили.',
   '<b>Никаких читов</b>, X-ray, взломанных клиентов и модов, дающих нечестное преимущество. Никаких миникарт и карт любого рода — вейпоинты разрешены. <b>Перманентный бан.</b>',
@@ -910,6 +912,7 @@ export const RULES_GAME = L([
   '<b>Убегать на элитрах запрещено</b> (временный бан и смерть).',
   'Максимальный размер команды — 5 человек. Каждую команду нужно создавать через внутриигровую систему команд; команды, не зарегистрированные в игре или с лишними участниками, будут наказаны.',
   'Убивать союзника ради награды за его голову запрещено.',
+  '<b>Запрещено выбрасывать самоцветы ради фарма их хранилищ.</b> Нельзя нарочно избавляться от самоцвета (в пустоту, оставив на земле или через друга), чтобы хранилище открылось снова и дало ещё добычи. Потерять его случайно или в бою — не нарушение. Первый раз: добычу забирают. Дальше: временный бан.',
 ]);
 
 // ── Credits (#/credits) ──────────────────────────────────────────────────────
