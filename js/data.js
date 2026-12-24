@@ -834,14 +834,17 @@ export const COMBAT_RULES = L([
   'Ender Pearl cooldown: <b>35 seconds</b>.',
   'Golden Apple cooldown: <b>1 second</b>.',
   '<b>Combat logging</b> spawns a Zombie in your place. Killing it counts exactly like killing you: it drops your loot and is a valid kill for your attacker.',
+  '<b>Limits per fight:</b> 3 Totems, 64 Golden Apples, 5 Enchanted Golden Apples and 16 Ender Pearls. It counts what you use, wherever it comes from (Ender Chest and Shulkers too). After that, Totems don\'t save you and the rest can\'t be used. Back to zero after <b>3 minutes</b> without a hit between you and another player, or when you die.',
 ], [
   'Cooldown delle Perle di ender: <b>35 secondi</b>.',
   'Cooldown delle Mele d\'oro: <b>1 secondo</b>.',
   '<b>Uscire in combattimento</b> fa comparire uno zombi al tuo posto. Ucciderlo vale esattamente come uccidere te: lascia il tuo bottino e conta come uccisione valida per chi ti attaccava.',
+  '<b>Limiti per combattimento:</b> 3 Totem, 64 Mele d\'oro, 5 Mele d\'oro incantate e 16 Perle di ender. Conta quello che usi, da qualunque parte arrivi (anche da Ender Chest e Shulker). Oltre il limite i Totem non ti salvano e il resto non si può usare. Si azzera dopo <b>3 minuti</b> senza colpi tra te e un altro giocatore, o quando muori.',
 ], [
   'Перезарядка эндер-жемчуга: <b>35 секунд</b>.',
   'Перезарядка золотого яблока: <b>1 секунда</b>.',
   '<b>Выход из игры в бою</b> оставляет на твоём месте зомби. Убить его — ровно то же самое, что убить тебя: выпадает твой лут, и атакующему засчитывается убийство.',
+  '<b>Лимиты на один бой:</b> 3 тотема, 64 золотых яблока, 5 зачарованных золотых яблок и 16 эндер-жемчужин. Считается то, что ты использовал, откуда бы оно ни взялось (эндер-сундук и шалкеры тоже). Сверх лимита тотемы не спасают, а остальное нельзя использовать. Счёт обнуляется через <b>3 минуты</b> без ударов между тобой и другим игроком или после смерти.',
 ]);
 
 // ── Rules ───────────────────────────────────────────────────────────────────

@@ -4,11 +4,11 @@ import {
   FORGE, TEAM_COMMANDS, TEAM_PERKS, BOUNTY_RULES, ITEM_GROUPS, COMMANDS, CONTROLS, FAQ,
   DIMENSIONS, MECHANICS, COMBAT_RULES, RULES_DISCORD, RULES_GAME, GEM_DAMAGE, WEAPON_STATS, CREDITS,
   BREWS, REAGENTS, BREW_STEPS, EVENTS,
-} from './data.js?v=20261222a';
-import { initFx, mountFx, sparks } from './fx.js?v=20261222a';
-import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261222a';
-import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261222a';
-import { SUPREME_PAGE, supremePage, mountSupreme, initSupreme, supremeRoll, supremeShelf, supremeCard } from './supreme.js?v=20261222a';
+} from './data.js?v=20261224b';
+import { initFx, mountFx, sparks } from './fx.js?v=20261224b';
+import { TEAR_PAGE, tearPage, initTears, closeTear } from './tear.js?v=20261224b';
+import { journalPage, mountJournal, askJournal, closeAsk } from './journal.js?v=20261224b';
+import { SUPREME_PAGE, supremePage, mountSupreme, initSupreme, supremeRoll, supremeShelf, supremeCard } from './supreme.js?v=20261224b';
 
 // ── Language ─────────────────────────────────────────────────────────────────
 // Every text is L(english, italian, russian). The first visit opens in the browser's own language
@@ -1216,7 +1216,7 @@ PAGES.rules = () => `
     <h3 class="sub">⚔️ ${u('inCombat')}</h3>
     <p class="muted">${u('inCombatT')}</p>
     <div class="grid g3 combat-tiles">
-      ${t(COMBAT_RULES).map((r, i) => `<div class="card combat-tile ct-${i}">${mcSlot(['ender_pearl', 'golden_apple', 'rotten_flesh'][i] || 'iron_sword', 34, i < 2 ? 'cd' : '')}<p>${r}</p></div>`).join('')}
+      ${t(COMBAT_RULES).map((r, i) => `<div class="card combat-tile ct-${i}"${i === 3 ? ' style="grid-column:1/-1"' : ''}>${mcSlot(['ender_pearl', 'golden_apple', 'rotten_flesh', 'totem_of_undying'][i] || 'iron_sword', 34, i < 2 ? 'cd' : '')}<p>${r}</p></div>`).join('')}
     </div>`, 'mechanics')}
 
   ${section(u('gameRules'), `<ol class="rules-list">${t(RULES_GAME).map(r => `<li>${r}</li>`).join('')}</ol>`, 'game')}
